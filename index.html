@@ -1,0 +1,8465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背单词 App 分类版</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #e8efff, #f8f8f8);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 0;
+      box-sizing: border-box;
+    }
+
+    .app {
+      width: min(410px, calc(100vw - 24px));
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+    }
+
+    .home-title {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #202124;
+    }
+
+    .home-subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .category-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .category-card {
+      border: none;
+      border-radius: 20px;
+      padding: 18px;
+      background: #f6f7f9;
+      color: #222;
+      text-align: left;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .category-card:hover {
+      background: #eef2ff;
+    }
+
+    .category-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .category-info {
+      font-size: 13px;
+      color: #777;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .category-label {
+      text-align: center;
+      color: #4a6cf7;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 8px;
+      background: #eee;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .bar-inner {
+      height: 100%;
+      width: 0%;
+      background: #4a6cf7;
+      transition: width 0.3s;
+    }
+
+    .image-box {
+      height: 170px;
+      border-radius: 22px;
+      background: #eef2ff;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 72px;
+      overflow: hidden;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .word {
+      font-size: 42px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #202124;
+      word-break: break-word;
+    }
+
+    .phonetic {
+      text-align: center;
+      color: #777;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .audio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #222;
+      color: white;
+      flex: 1;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .blue {
+      background: #4a6cf7;
+    }
+
+    .gray {
+      background: #ececec;
+      color: #222;
+    }
+
+    .red {
+      background: #ff5a5f;
+    }
+
+    .yellow {
+      background: #f6a623;
+    }
+
+    .green {
+      background: #27ae60;
+    }
+
+    .meaning-box {
+      background: #f6f7f9;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .meaning-title {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .meaning {
+      font-size: 24px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .hidden {
+      color: #aaa;
+      font-size: 18px;
+      font-weight: normal;
+    }
+
+    .example {
+      background: #f6f7f9;
+      border-radius: 18px;
+      padding: 16px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .example-en {
+      font-size: 16px;
+      color: #222;
+    }
+
+    .example-cn {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tip {
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+      margin-top: 16px;
+      min-height: 18px;
+    }
+
+    .finish {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .finish h2 {
+      margin-top: 0;
+    }
+
+    .stats {
+      background: #f6f7f9;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 16px 0;
+      line-height: 1.8;
+      color: #333;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- 首页：分类界面 -->
+    <div id="home">
+      <div class="home-title">背单词</div>
+      <div class="home-subtitle">请选择你要学习的词汇分类</div>
+
+      <div class="category-list" id="categoryList"></div>
+
+      <button class="blue" onclick="startAllWords()">学习全部词汇</button>
+
+      <div class="buttons">
+        <button class="gray" onclick="reviewWeakWords()">复习错词 / 模糊词</button>
+      </div>
+
+      <div class="buttons">
+        <button class="gray" onclick="clearProgress()">清除学习记录</button>
+      </div>
+
+      <div class="tip">当前词库：分类词汇</div>
+    </div>
+
+    <!-- 单词卡片界面 -->
+    <div id="card" style="display: none;">
+      <div class="top">
+        <div id="progressText">1 / 20</div>
+        <div id="statusText">今日学习</div>
+      </div>
+
+      <div class="category-label" id="currentCategoryText">海洋动物</div>
+
+      <div class="bar">
+        <div class="bar-inner" id="barInner"></div>
+      </div>
+
+      <div class="image-box" id="wordImage">🐬</div>
+
+      <div class="word" id="word">dolphin</div>
+      <div class="phonetic" id="phonetic">/ˈdɑːlfɪn/</div>
+
+      <div class="audio-row">
+        <button class="blue" onclick="speakWord()">英文单词读音</button>
+        <button class="blue" onclick="speakExample()">英文例句读音</button>
+        <button class="blue" onclick="speakChineseMeaning()">中文释义读音</button>
+        <button class="blue" onclick="speakChineseExample()">中文例句读音</button>
+      </div>
+
+      <div class="meaning-box">
+        <div class="meaning-title">中文释义</div>
+        <div class="meaning hidden" id="meaning">点击显示中文</div>
+      </div>
+
+      <div class="buttons">
+        <button class="gray" onclick="toggleMeaning()">显示 / 隐藏释义</button>
+      </div>
+
+      <div class="example">
+        <div class="example-en" id="exampleEn"></div>
+        <div class="example-cn hidden" id="exampleCn">点击显示中文翻译</div>
+      </div>
+
+      <div class="buttons">
+        <button class="red" onclick="markWord('不认识')">不认识</button>
+        <button class="yellow" onclick="markWord('模糊')">模糊</button>
+        <button class="green" onclick="markWord('认识')">认识</button>
+      </div>
+
+      <div class="buttons">
+        <button class="gray" onclick="prevWord()">上一个</button>
+        <button onclick="nextWord()">下一个</button>
+      </div>
+
+      <div class="buttons">
+        <button class="gray" onclick="showHome()">返回分类首页</button>
+      </div>
+
+      <div class="tip" id="tip">先看英文和图片，自己回忆，再点显示释义。</div>
+    </div>
+
+    <!-- 完成界面 -->
+    <div class="finish" id="finish">
+      <h2>这一组学完了 🎉</h2>
+      <p id="finishText">你已经完成当前词表。</p>
+
+      <div class="stats" id="stats"></div>
+
+      <button class="blue" onclick="restartCurrent()">重新学习当前词表</button>
+
+      <div class="buttons">
+        <button class="gray" onclick="reviewWeakWords()">复习错词 / 模糊词</button>
+      </div>
+
+      <div class="buttons">
+        <button class="gray" onclick="showHome()">返回分类首页</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const allWords = [
+  {
+    word: "dolphin",
+    phonetic: "/ˈdɑːlfɪn/",
+    chinese: "海豚",
+    example_en: "The dolphin jumped out of the water.",
+    example_cn: "海豚跳出了水面。",
+    image: "🐬",
+    category: "海洋动物"
+  },
+  {
+    word: "whale",
+    phonetic: "/weɪl/",
+    chinese: "鲸鱼",
+    example_en: "The whale is the largest animal in the ocean.",
+    example_cn: "鲸鱼是海洋中最大的动物。",
+    image: "🐋",
+    category: "海洋动物"
+  },
+  {
+    word: "shark",
+    phonetic: "/ʃɑːrk/",
+    chinese: "鲨鱼",
+    example_en: "A shark swam near the boat.",
+    example_cn: "一条鲨鱼游到了船附近。",
+    image: "🦈",
+    category: "海洋动物"
+  },
+  {
+    word: "eel",
+    phonetic: "/iːl/",
+    chinese: "海鳗",
+    example_en: "The eel hid under a rock.",
+    example_cn: "海鳗藏在一块石头下面。",
+    image: "🐍",
+    category: "海洋动物"
+  },
+  {
+    word: "seahorse",
+    phonetic: "/ˈsiːhɔːrs/",
+    chinese: "海马",
+    example_en: "The seahorse moved slowly in the water.",
+    example_cn: "海马在水中慢慢移动。",
+    image: "🐴",
+    category: "海洋动物"
+  },
+  {
+    word: "ray",
+    phonetic: "/reɪ/",
+    chinese: "鳐鱼",
+    example_en: "The ray glided over the sand.",
+    example_cn: "鳐鱼从沙地上方滑过。",
+    image: "🌊",
+    category: "海洋动物"
+  },
+  {
+    word: "swordfish",
+    phonetic: "/ˈsɔːrdfɪʃ/",
+    chinese: "剑鱼",
+    example_en: "The swordfish has a long sharp bill.",
+    example_cn: "剑鱼有一根又长又尖的吻部。",
+    image: "🐟",
+    category: "海洋动物"
+  },
+  {
+    word: "starfish",
+    phonetic: "/ˈstɑːrfɪʃ/",
+    chinese: "海星",
+    example_en: "The starfish lay on the beach.",
+    example_cn: "海星躺在沙滩上。",
+    image: "⭐",
+    category: "海洋动物"
+  },
+  {
+    word: "sea lion",
+    phonetic: "/ˈsiː laɪən/",
+    chinese: "海狮",
+    example_en: "The sea lion clapped its flippers.",
+    example_cn: "海狮拍打着它的鳍状肢。",
+    image: "🦭",
+    category: "海洋动物"
+  },
+  {
+    word: "seal",
+    phonetic: "/siːl/",
+    chinese: "海豹",
+    example_en: "The seal rested on the ice.",
+    example_cn: "海豹在冰面上休息。",
+    image: "🦭",
+    category: "海洋动物"
+  },
+  {
+    word: "walrus",
+    phonetic: "/ˈwɔːlrəs/",
+    chinese: "海象",
+    example_en: "The walrus has two long tusks.",
+    example_cn: "海象有两根长长的獠牙。",
+    image: "🦭",
+    category: "海洋动物"
+  },
+  {
+    word: "crab",
+    phonetic: "/kræb/",
+    chinese: "螃蟹",
+    example_en: "The crab walked sideways on the sand.",
+    example_cn: "螃蟹在沙地上横着走。",
+    image: "🦀",
+    category: "海洋动物"
+  },
+  {
+    word: "king crab",
+    phonetic: "/ˈkɪŋ kræb/",
+    chinese: "帝王蟹",
+    example_en: "The king crab has very long legs.",
+    example_cn: "帝王蟹有很长的腿。",
+    image: "🦀",
+    category: "海洋动物"
+  },
+  {
+    word: "lobster",
+    phonetic: "/ˈlɑːbstər/",
+    chinese: "龙虾",
+    example_en: "The lobster has two large claws.",
+    example_cn: "龙虾有两只大钳子。",
+    image: "🦞",
+    category: "海洋动物"
+  },
+  {
+    word: "octopus",
+    phonetic: "/ˈɑːktəpəs/",
+    chinese: "章鱼；八爪鱼",
+    example_en: "The octopus has eight arms.",
+    example_cn: "章鱼有八条腕足。",
+    image: "🐙",
+    category: "海洋动物"
+  },
+  {
+    word: "squid",
+    phonetic: "/skwɪd/",
+    chinese: "鱿鱼",
+    example_en: "The squid moved quickly through the water.",
+    example_cn: "鱿鱼在水中快速移动。",
+    image: "🦑",
+    category: "海洋动物"
+  },
+  {
+    word: "jellyfish",
+    phonetic: "/ˈdʒelifɪʃ/",
+    chinese: "水母",
+    example_en: "The jellyfish floated in the sea.",
+    example_cn: "水母漂浮在海里。",
+    image: "🪼",
+    category: "海洋动物"
+  },
+  {
+    word: "clownfish",
+    phonetic: "/ˈklaʊnfɪʃ/",
+    chinese: "小丑鱼",
+    example_en: "The clownfish lives near sea anemones.",
+    example_cn: "小丑鱼生活在海葵附近。",
+    image: "🐠",
+    category: "海洋动物"
+  },
+  {
+    word: "koi fish",
+    phonetic: "/ˈkɔɪ fɪʃ/",
+    chinese: "锦鲤",
+    example_en: "The koi fish swam in the pond.",
+    example_cn: "锦鲤在池塘里游动。",
+    image: "🐟",
+    category: "海洋动物"
+  },
+  {
+    word: "goldfish",
+    phonetic: "/ˈɡoʊldfɪʃ/",
+    chinese: "金鱼",
+    example_en: "The goldfish lives in a small tank.",
+    example_cn: "金鱼生活在一个小鱼缸里。",
+    image: "🐠",
+    category: "海洋动物"
+  },
+  {
+    word: "catfish",
+    phonetic: "/ˈkætfɪʃ/",
+    chinese: "鲶鱼",
+    example_en: "The catfish has long whiskers.",
+    example_cn: "鲶鱼有长长的须。",
+    image: "🐟",
+    category: "海洋动物"
+  },
+  {
+    word: "sponge",
+    phonetic: "/spʌndʒ/",
+    chinese: "海绵",
+    example_en: "The sponge lives on the sea floor.",
+    example_cn: "海绵生活在海底。",
+    image: "🧽",
+    category: "海洋动物"
+  },
+  {
+    word: "coral",
+    phonetic: "/ˈkɔːrəl/",
+    chinese: "珊瑚",
+    example_en: "Many small fish live near the coral.",
+    example_cn: "许多小鱼生活在珊瑚附近。",
+    image: "🪸",
+    category: "海洋动物"
+  },
+  {
+    word: "shrimp",
+    phonetic: "/ʃrɪmp/",
+    chinese: "虾",
+    example_en: "The shrimp swam near the coral reef.",
+    example_cn: "虾在珊瑚礁附近游动。",
+    image: "🦐",
+    category: "海洋动物"
+  },
+  {
+    word: "snail",
+    phonetic: "/sneɪl/",
+    chinese: "蜗牛",
+    example_en: "The snail moved slowly across the rock.",
+    example_cn: "蜗牛慢慢爬过石头。",
+    image: "🐌",
+    category: "海洋动物"
+  },
+  {
+    word: "shell",
+    phonetic: "/ʃel/",
+    chinese: "贝壳",
+    example_en: "She found a beautiful shell on the beach.",
+    example_cn: "她在海滩上发现了一个漂亮的贝壳。",
+    image: "🐚",
+    category: "海洋动物"
+  },
+  {
+    word: "mermaid",
+    phonetic: "/ˈmɜːrmeɪd/",
+    chinese: "美人鱼",
+    example_en: "The mermaid sang beside the sea.",
+    example_cn: "美人鱼在海边歌唱。",
+    image: "🧜‍♀️",
+    category: "海洋动物"
+  },
+  {
+    word: "giant salamander",
+    phonetic: "/ˈdʒaɪənt ˈsæləˌmændər/",
+    chinese: "娃娃鱼",
+    example_en: "The giant salamander lives in clean water.",
+    example_cn: "娃娃鱼生活在清洁的水中。",
+    image: "🦎",
+    category: "海洋动物"
+  },
+  {
+    word: "mussel",
+    phonetic: "/ˈmʌsəl/",
+    chinese: "青口；贻贝",
+    example_en: "The mussel clung to the rock.",
+    example_cn: "青口附着在岩石上。",
+    image: "🦪",
+    category: "海洋动物"
+  }
+,
+  {
+    word: "circle",
+    phonetic: "/ˈsɜːrkəl/",
+    chinese: "圆；圆形",
+    example_en: "Draw a circle on the paper.",
+    example_cn: "在纸上画一个圆。",
+    image: "⭕",
+    category: "形状"
+  },
+  {
+    word: "oval",
+    phonetic: "/ˈoʊvəl/",
+    chinese: "椭圆；椭圆形",
+    example_en: "The mirror is an oval shape.",
+    example_cn: "这面镜子是椭圆形的。",
+    image: "🥚",
+    category: "形状"
+  },
+  {
+    word: "square",
+    phonetic: "/skwer/",
+    chinese: "正方形；方块",
+    example_en: "The box has a square top.",
+    example_cn: "这个盒子的顶部是正方形的。",
+    image: "◼️",
+    category: "形状"
+  },
+  {
+    word: "rectangle",
+    phonetic: "/ˈrektæŋɡəl/",
+    chinese: "长方形；矩形",
+    example_en: "A door is usually a rectangle.",
+    example_cn: "门通常是长方形的。",
+    image: "▭",
+    category: "形状"
+  },
+  {
+    word: "triangle",
+    phonetic: "/ˈtraɪæŋɡəl/",
+    chinese: "三角形",
+    example_en: "A triangle has three sides.",
+    example_cn: "三角形有三条边。",
+    image: "🔺",
+    category: "形状"
+  },
+  {
+    word: "parallelogram",
+    phonetic: "/ˌpærəˈleləɡræm/",
+    chinese: "平行四边形",
+    example_en: "A parallelogram has two pairs of parallel sides.",
+    example_cn: "平行四边形有两组平行边。",
+    image: "▱",
+    category: "形状"
+  },
+  {
+    word: "trapezium",
+    phonetic: "/trəˈpiːziəm/",
+    chinese: "梯形",
+    example_en: "This shape is a trapezium.",
+    example_cn: "这个形状是梯形。",
+    image: "⏢",
+    category: "形状"
+  },
+  {
+    word: "pentagon",
+    phonetic: "/ˈpentəɡɑːn/",
+    chinese: "五边形",
+    example_en: "A pentagon has five sides.",
+    example_cn: "五边形有五条边。",
+    image: "⬟",
+    category: "形状"
+  },
+  {
+    word: "hexagon",
+    phonetic: "/ˈheksəɡɑːn/",
+    chinese: "六边形",
+    example_en: "A hexagon has six sides.",
+    example_cn: "六边形有六条边。",
+    image: "⬢",
+    category: "形状"
+  },
+  {
+    word: "octagon",
+    phonetic: "/ˈɑːktəɡɑːn/",
+    chinese: "八边形",
+    example_en: "A stop sign is an octagon.",
+    example_cn: "停车标志是八边形的。",
+    image: "🛑",
+    category: "形状"
+  },
+  {
+    word: "rhombus",
+    phonetic: "/ˈrɑːmbəs/",
+    chinese: "菱形",
+    example_en: "A rhombus has four equal sides.",
+    example_cn: "菱形有四条相等的边。",
+    image: "◆",
+    category: "形状"
+  },
+  {
+    word: "heart shape",
+    phonetic: "/ˈhɑːrt ʃeɪp/",
+    chinese: "心形",
+    example_en: "She drew a heart shape on the card.",
+    example_cn: "她在卡片上画了一个心形。",
+    image: "❤️",
+    category: "形状"
+  },
+  {
+    word: "star shape",
+    phonetic: "/ˈstɑːr ʃeɪp/",
+    chinese: "星形；星星形状",
+    example_en: "The cookie is a star shape.",
+    example_cn: "这块饼干是星星形状的。",
+    image: "⭐",
+    category: "形状"
+  },
+  {
+    word: "head",
+    phonetic: "/hed/",
+    chinese: "头",
+    example_en: "He put a hat on his head.",
+    example_cn: "他把帽子戴在头上。",
+    image: "👤",
+    category: "人体"
+  },
+  {
+    word: "neck",
+    phonetic: "/nek/",
+    chinese: "脖子；颈部",
+    example_en: "She wore a scarf around her neck.",
+    example_cn: "她在脖子上围了一条围巾。",
+    image: "🧣",
+    category: "人体"
+  },
+  {
+    word: "chest",
+    phonetic: "/tʃest/",
+    chinese: "胸部；胸膛",
+    example_en: "He crossed his arms over his chest.",
+    example_cn: "他把双臂交叉放在胸前。",
+    image: "👕",
+    category: "人体"
+  },
+  {
+    word: "waist",
+    phonetic: "/weɪst/",
+    chinese: "腰；腰部",
+    example_en: "The belt goes around the waist.",
+    example_cn: "皮带系在腰上。",
+    image: "👖",
+    category: "人体"
+  },
+  {
+    word: "navel",
+    phonetic: "/ˈneɪvəl/",
+    chinese: "肚脐",
+    example_en: "The navel is in the middle of the belly.",
+    example_cn: "肚脐在肚子的中间。",
+    image: "⭕",
+    category: "人体"
+  },
+  {
+    word: "hip",
+    phonetic: "/hɪp/",
+    chinese: "臀部；髋部；胯部",
+    example_en: "She put one hand on her hip.",
+    example_cn: "她把一只手放在胯上。",
+    image: "🦴",
+    category: "人体"
+  },
+  {
+    word: "thigh",
+    phonetic: "/θaɪ/",
+    chinese: "大腿",
+    example_en: "The thigh is the upper part of the leg.",
+    example_cn: "大腿是腿的上半部分。",
+    image: "🦵",
+    category: "人体"
+  },
+  {
+    word: "shin",
+    phonetic: "/ʃɪn/",
+    chinese: "小腿前侧；胫部",
+    example_en: "He hurt his shin while running.",
+    example_cn: "他跑步时伤到了小腿前侧。",
+    image: "🦵",
+    category: "人体"
+  },
+  {
+    word: "leg",
+    phonetic: "/leɡ/",
+    chinese: "腿",
+    example_en: "The dog hurt its leg.",
+    example_cn: "那只狗伤到了腿。",
+    image: "🦵",
+    category: "人体"
+  },
+  {
+    word: "knee",
+    phonetic: "/niː/",
+    chinese: "膝盖",
+    example_en: "He fell and hurt his knee.",
+    example_cn: "他摔倒了，伤到了膝盖。",
+    image: "🦵",
+    category: "人体"
+  },
+  {
+    word: "foot",
+    phonetic: "/fʊt/",
+    chinese: "脚",
+    example_en: "My left foot hurts.",
+    example_cn: "我的左脚疼。",
+    image: "🦶",
+    category: "人体"
+  },
+  {
+    word: "shoulder",
+    phonetic: "/ˈʃoʊldər/",
+    chinese: "肩膀",
+    example_en: "He carried the bag on his shoulder.",
+    example_cn: "他把包背在肩膀上。",
+    image: "🤷",
+    category: "人体"
+  },
+  {
+    word: "back",
+    phonetic: "/bæk/",
+    chinese: "背部；后背",
+    example_en: "My back feels tired today.",
+    example_cn: "我今天后背很累。",
+    image: "🚶",
+    category: "人体"
+  },
+  {
+    word: "arm",
+    phonetic: "/ɑːrm/",
+    chinese: "手臂",
+    example_en: "She raised her arm.",
+    example_cn: "她举起了手臂。",
+    image: "💪",
+    category: "人体"
+  },
+  {
+    word: "elbow",
+    phonetic: "/ˈelboʊ/",
+    chinese: "肘；肘部",
+    example_en: "He bent his elbow.",
+    example_cn: "他弯曲了肘部。",
+    image: "💪",
+    category: "人体"
+  },
+  {
+    word: "wrist",
+    phonetic: "/rɪst/",
+    chinese: "手腕",
+    example_en: "She wears a watch on her wrist.",
+    example_cn: "她的手腕上戴着一块手表。",
+    image: "⌚",
+    category: "人体"
+  },
+  {
+    word: "hand",
+    phonetic: "/hænd/",
+    chinese: "手；手掌",
+    example_en: "Please raise your hand.",
+    example_cn: "请举手。",
+    image: "✋",
+    category: "人体"
+  },
+  {
+    word: "ankle",
+    phonetic: "/ˈæŋkəl/",
+    chinese: "脚踝",
+    example_en: "He twisted his ankle.",
+    example_cn: "他扭伤了脚踝。",
+    image: "🦶",
+    category: "人体"
+  },
+  {
+    word: "heel",
+    phonetic: "/hiːl/",
+    chinese: "脚后跟",
+    example_en: "The back of your foot is called the heel.",
+    example_cn: "脚的后部叫脚后跟。",
+    image: "🦶",
+    category: "人体"
+  },
+  {
+    word: "skin",
+    phonetic: "/skɪn/",
+    chinese: "皮肤",
+    example_en: "The sun can hurt your skin.",
+    example_cn: "太阳可能会伤害你的皮肤。",
+    image: "🖐️",
+    category: "人体"
+  },
+  {
+    word: "face",
+    phonetic: "/feɪs/",
+    chinese: "脸；脸部",
+    example_en: "She has a smile on her face.",
+    example_cn: "她脸上带着微笑。",
+    image: "🙂",
+    category: "人体"
+  },
+  {
+    word: "hair",
+    phonetic: "/her/",
+    chinese: "头发",
+    example_en: "Her hair is very long.",
+    example_cn: "她的头发很长。",
+    image: "💇",
+    category: "人体"
+  },
+  {
+    word: "forehead",
+    phonetic: "/ˈfɔːrhed/",
+    chinese: "前额；额头",
+    example_en: "He touched his forehead.",
+    example_cn: "他摸了摸自己的额头。",
+    image: "🙂",
+    category: "人体"
+  },
+  {
+    word: "eyebrow",
+    phonetic: "/ˈaɪbraʊ/",
+    chinese: "眉毛",
+    example_en: "She raised one eyebrow.",
+    example_cn: "她挑起了一边眉毛。",
+    image: "🤨",
+    category: "人体"
+  },
+  {
+    word: "eye",
+    phonetic: "/aɪ/",
+    chinese: "眼睛",
+    example_en: "Close your eyes, please.",
+    example_cn: "请闭上眼睛。",
+    image: "👁️",
+    category: "人体"
+  },
+  {
+    word: "eyelash",
+    phonetic: "/ˈaɪlæʃ/",
+    chinese: "睫毛",
+    example_en: "An eyelash fell into her eye.",
+    example_cn: "一根睫毛掉进了她的眼睛里。",
+    image: "👁️",
+    category: "人体"
+  },
+  {
+    word: "ear",
+    phonetic: "/ɪr/",
+    chinese: "耳朵",
+    example_en: "He whispered in my ear.",
+    example_cn: "他在我耳边低声说话。",
+    image: "👂",
+    category: "人体"
+  },
+  {
+    word: "nose",
+    phonetic: "/noʊz/",
+    chinese: "鼻子",
+    example_en: "The dog has a wet nose.",
+    example_cn: "狗的鼻子是湿的。",
+    image: "👃",
+    category: "人体"
+  },
+  {
+    word: "mouth",
+    phonetic: "/maʊθ/",
+    chinese: "嘴；嘴巴",
+    example_en: "Open your mouth.",
+    example_cn: "张开你的嘴。",
+    image: "👄",
+    category: "人体"
+  },
+  {
+    word: "lip",
+    phonetic: "/lɪp/",
+    chinese: "嘴唇",
+    example_en: "She bit her lower lip.",
+    example_cn: "她咬了咬下嘴唇。",
+    image: "👄",
+    category: "人体"
+  },
+  {
+    word: "cheek",
+    phonetic: "/tʃiːk/",
+    chinese: "脸颊",
+    example_en: "The baby has soft cheeks.",
+    example_cn: "这个宝宝有柔软的脸颊。",
+    image: "😊",
+    category: "人体"
+  },
+  {
+    word: "nostril",
+    phonetic: "/ˈnɑːstrəl/",
+    chinese: "鼻孔",
+    example_en: "Air goes in through the nostrils.",
+    example_cn: "空气从鼻孔进入。",
+    image: "👃",
+    category: "人体"
+  },
+  {
+    word: "chin",
+    phonetic: "/tʃɪn/",
+    chinese: "下巴",
+    example_en: "He has a small scar on his chin.",
+    example_cn: "他的下巴上有一道小疤。",
+    image: "🙂",
+    category: "人体"
+  },
+  {
+    word: "wrinkle",
+    phonetic: "/ˈrɪŋkəl/",
+    chinese: "皱纹",
+    example_en: "There is a wrinkle near his eye.",
+    example_cn: "他的眼睛旁边有一道皱纹。",
+    image: "👵",
+    category: "人体"
+  },
+  {
+    word: "dimple",
+    phonetic: "/ˈdɪmpəl/",
+    chinese: "酒窝",
+    example_en: "She has a dimple when she smiles.",
+    example_cn: "她笑的时候有一个酒窝。",
+    image: "😊",
+    category: "人体"
+  },
+  {
+    word: "temple",
+    phonetic: "/ˈtempəl/",
+    chinese: "太阳穴",
+    example_en: "He rubbed his temple because of a headache.",
+    example_cn: "他因为头疼揉了揉太阳穴。",
+    image: "🧠",
+    category: "人体"
+  },
+  {
+    word: "finger",
+    phonetic: "/ˈfɪŋɡər/",
+    chinese: "手指",
+    example_en: "She pointed with her finger.",
+    example_cn: "她用手指指了指。",
+    image: "☝️",
+    category: "人体"
+  },
+  {
+    word: "toe",
+    phonetic: "/toʊ/",
+    chinese: "脚趾",
+    example_en: "I hurt my toe on the chair.",
+    example_cn: "我的脚趾撞到了椅子。",
+    image: "🦶",
+    category: "人体"
+  },
+  {
+    word: "nail",
+    phonetic: "/neɪl/",
+    chinese: "指甲；趾甲",
+    example_en: "She painted her nails red.",
+    example_cn: "她把指甲涂成了红色。",
+    image: "💅",
+    category: "人体"
+  },
+  {
+    word: "tongue",
+    phonetic: "/tʌŋ/",
+    chinese: "舌头",
+    example_en: "The tongue helps us taste food.",
+    example_cn: "舌头帮助我们品尝食物。",
+    image: "👅",
+    category: "人体"
+  },
+  {
+    word: "happy",
+    phonetic: "/ˈhæpi/",
+    chinese: "开心的；快乐的",
+    example_en: "The girl is happy today.",
+    example_cn: "这个女孩今天很开心。",
+    image: "😊",
+    category: "情绪"
+  },
+  {
+    word: "sad",
+    phonetic: "/sæd/",
+    chinese: "难过的；伤心的",
+    example_en: "He felt sad after hearing the news.",
+    example_cn: "听到这个消息后，他感到很难过。",
+    image: "😢",
+    category: "情绪"
+  },
+  {
+    word: "excited",
+    phonetic: "/ɪkˈsaɪtɪd/",
+    chinese: "兴奋的",
+    example_en: "The children are excited about the trip.",
+    example_cn: "孩子们对这次旅行很兴奋。",
+    image: "🤩",
+    category: "情绪"
+  },
+  {
+    word: "bored",
+    phonetic: "/bɔːrd/",
+    chinese: "无聊的",
+    example_en: "I felt bored during the long wait.",
+    example_cn: "漫长等待时，我感到很无聊。",
+    image: "😐",
+    category: "情绪"
+  },
+  {
+    word: "surprised",
+    phonetic: "/sərˈpraɪzd/",
+    chinese: "惊讶的",
+    example_en: "She was surprised by the gift.",
+    example_cn: "她对这份礼物感到很惊讶。",
+    image: "😮",
+    category: "情绪"
+  },
+  {
+    word: "scared",
+    phonetic: "/skerd/",
+    chinese: "害怕的",
+    example_en: "The boy was scared of the dark.",
+    example_cn: "这个男孩害怕黑暗。",
+    image: "😨",
+    category: "情绪"
+  },
+  {
+    word: "angry",
+    phonetic: "/ˈæŋɡri/",
+    chinese: "生气的",
+    example_en: "He was angry because his toy was broken.",
+    example_cn: "他的玩具坏了，所以他很生气。",
+    image: "😠",
+    category: "情绪"
+  },
+  {
+    word: "confused",
+    phonetic: "/kənˈfjuːzd/",
+    chinese: "困惑的",
+    example_en: "I was confused by the difficult question.",
+    example_cn: "这个难题让我很困惑。",
+    image: "😕",
+    category: "情绪"
+  },
+  {
+    word: "worried",
+    phonetic: "/ˈwɜːrid/",
+    chinese: "担心的",
+    example_en: "She was worried about the exam.",
+    example_cn: "她很担心这次考试。",
+    image: "😟",
+    category: "情绪"
+  },
+  {
+    word: "nervous",
+    phonetic: "/ˈnɜːrvəs/",
+    chinese: "紧张的",
+    example_en: "He felt nervous before the speech.",
+    example_cn: "演讲前他感到很紧张。",
+    image: "😬",
+    category: "情绪"
+  },
+  {
+    word: "proud",
+    phonetic: "/praʊd/",
+    chinese: "自豪的",
+    example_en: "She was proud of her son.",
+    example_cn: "她为自己的儿子感到自豪。",
+    image: "😌",
+    category: "情绪"
+  },
+  {
+    word: "confident",
+    phonetic: "/ˈkɑːnfɪdənt/",
+    chinese: "自信的",
+    example_en: "He is confident before the game.",
+    example_cn: "比赛前他很自信。",
+    image: "😎",
+    category: "情绪"
+  },
+  {
+    word: "embarrassed",
+    phonetic: "/ɪmˈbærəst/",
+    chinese: "尴尬的",
+    example_en: "She felt embarrassed after making a mistake.",
+    example_cn: "犯错后，她感到很尴尬。",
+    image: "😳",
+    category: "情绪"
+  },
+  {
+    word: "shy",
+    phonetic: "/ʃaɪ/",
+    chinese: "害羞的",
+    example_en: "The shy boy did not speak much.",
+    example_cn: "这个害羞的男孩不太说话。",
+    image: "☺️",
+    category: "情绪"
+  },
+  {
+    word: "upset",
+    phonetic: "/ʌpˈset/",
+    chinese: "心烦的；不高兴的",
+    example_en: "She was upset about the bad news.",
+    example_cn: "她因为这个坏消息而心烦。",
+    image: "😞",
+    category: "情绪"
+  },
+  {
+    word: "laugh",
+    phonetic: "/læf/",
+    chinese: "笑；大笑",
+    example_en: "The children laugh at the funny story.",
+    example_cn: "孩子们听到这个有趣的故事笑了。",
+    image: "😂",
+    category: "情绪"
+  },
+  {
+    word: "sigh",
+    phonetic: "/saɪ/",
+    chinese: "叹气",
+    example_en: "He gave a sigh after a long day.",
+    example_cn: "漫长的一天后，他叹了一口气。",
+    image: "😮‍💨",
+    category: "情绪"
+  },
+  {
+    word: "shout",
+    phonetic: "/ʃaʊt/",
+    chinese: "大喊",
+    example_en: "Please do not shout in the classroom.",
+    example_cn: "请不要在教室里大喊。",
+    image: "📣",
+    category: "情绪"
+  },
+  {
+    word: "shocked",
+    phonetic: "/ʃɑːkt/",
+    chinese: "震惊的",
+    example_en: "He was shocked by the loud noise.",
+    example_cn: "他被巨大的声音吓了一跳。",
+    image: "😱",
+    category: "情绪"
+  },
+  {
+    word: "cry",
+    phonetic: "/kraɪ/",
+    chinese: "哭",
+    example_en: "The baby began to cry.",
+    example_cn: "宝宝开始哭了。",
+    image: "😭",
+    category: "情绪"
+  },
+  {
+    word: "faint",
+    phonetic: "/feɪnt/",
+    chinese: "晕倒",
+    example_en: "She felt weak and almost fainted.",
+    example_cn: "她感到虚弱，差点晕倒。",
+    image: "😵",
+    category: "情绪"
+  },
+  {
+    word: "yawn",
+    phonetic: "/jɔːn/",
+    chinese: "打哈欠",
+    example_en: "I yawn when I feel sleepy.",
+    example_cn: "我困的时候会打哈欠。",
+    image: "🥱",
+    category: "情绪"
+  },
+  {
+    word: "spring",
+    phonetic: "/sprɪŋ/",
+    chinese: "春天",
+    example_en: "Flowers bloom in spring.",
+    example_cn: "花儿在春天开放。",
+    image: "🌸",
+    category: "季节天气"
+  },
+  {
+    word: "summer",
+    phonetic: "/ˈsʌmər/",
+    chinese: "夏天",
+    example_en: "It is hot in summer.",
+    example_cn: "夏天天气很热。",
+    image: "☀️",
+    category: "季节天气"
+  },
+  {
+    word: "autumn",
+    phonetic: "/ˈɔːtəm/",
+    chinese: "秋天",
+    example_en: "Leaves fall in autumn.",
+    example_cn: "树叶在秋天落下。",
+    image: "🍂",
+    category: "季节天气"
+  },
+  {
+    word: "winter",
+    phonetic: "/ˈwɪntər/",
+    chinese: "冬天",
+    example_en: "It often snows in winter.",
+    example_cn: "冬天经常下雪。",
+    image: "❄️",
+    category: "季节天气"
+  },
+  {
+    word: "rain",
+    phonetic: "/reɪn/",
+    chinese: "雨；下雨",
+    example_en: "The rain made the road wet.",
+    example_cn: "雨把道路弄湿了。",
+    image: "🌧️",
+    category: "季节天气"
+  },
+  {
+    word: "rainy",
+    phonetic: "/ˈreɪni/",
+    chinese: "下雨的；多雨的",
+    example_en: "It is a rainy day.",
+    example_cn: "今天是个下雨天。",
+    image: "🌧️",
+    category: "季节天气"
+  },
+  {
+    word: "wind",
+    phonetic: "/wɪnd/",
+    chinese: "风",
+    example_en: "The wind is strong today.",
+    example_cn: "今天风很大。",
+    image: "💨",
+    category: "季节天气"
+  },
+  {
+    word: "windy",
+    phonetic: "/ˈwɪndi/",
+    chinese: "有风的",
+    example_en: "It is windy outside.",
+    example_cn: "外面有风。",
+    image: "🌬️",
+    category: "季节天气"
+  },
+  {
+    word: "cloudy",
+    phonetic: "/ˈklaʊdi/",
+    chinese: "多云的",
+    example_en: "The sky is cloudy today.",
+    example_cn: "今天的天空多云。",
+    image: "☁️",
+    category: "季节天气"
+  },
+  {
+    word: "fog",
+    phonetic: "/fɔːɡ/",
+    chinese: "雾",
+    example_en: "The fog covered the road.",
+    example_cn: "雾遮住了道路。",
+    image: "🌫️",
+    category: "季节天气"
+  },
+  {
+    word: "snow",
+    phonetic: "/snoʊ/",
+    chinese: "雪；下雪",
+    example_en: "The snow covered the ground.",
+    example_cn: "雪覆盖了地面。",
+    image: "🌨️",
+    category: "季节天气"
+  },
+  {
+    word: "lightning",
+    phonetic: "/ˈlaɪtnɪŋ/",
+    chinese: "闪电",
+    example_en: "Lightning flashed across the sky.",
+    example_cn: "闪电划过天空。",
+    image: "⚡",
+    category: "季节天气"
+  },
+  {
+    word: "sunny",
+    phonetic: "/ˈsʌni/",
+    chinese: "晴朗的",
+    example_en: "It is sunny today.",
+    example_cn: "今天阳光明媚。",
+    image: "☀️",
+    category: "季节天气"
+  },
+  {
+    word: "sun",
+    phonetic: "/sʌn/",
+    chinese: "太阳",
+    example_en: "The sun is bright.",
+    example_cn: "太阳很明亮。",
+    image: "☀️",
+    category: "季节天气"
+  },
+  {
+    word: "sky",
+    phonetic: "/skaɪ/",
+    chinese: "天空",
+    example_en: "The sky is blue.",
+    example_cn: "天空是蓝色的。",
+    image: "🌌",
+    category: "季节天气"
+  },
+  {
+    word: "dew",
+    phonetic: "/duː/",
+    chinese: "露水",
+    example_en: "There is dew on the grass.",
+    example_cn: "草地上有露水。",
+    image: "💧",
+    category: "季节天气"
+  },
+  {
+    word: "frost",
+    phonetic: "/frɔːst/",
+    chinese: "霜",
+    example_en: "Frost covered the window.",
+    example_cn: "霜覆盖了窗户。",
+    image: "❄️",
+    category: "季节天气"
+  },
+  {
+    word: "mist",
+    phonetic: "/mɪst/",
+    chinese: "薄雾",
+    example_en: "Mist rose from the lake.",
+    example_cn: "薄雾从湖面升起。",
+    image: "🌫️",
+    category: "季节天气"
+  },
+  {
+    word: "rainbow",
+    phonetic: "/ˈreɪnboʊ/",
+    chinese: "彩虹",
+    example_en: "A rainbow appeared after the rain.",
+    example_cn: "雨后出现了一道彩虹。",
+    image: "🌈",
+    category: "季节天气"
+  },
+  {
+    word: "birthday",
+    phonetic: "/ˈbɜːrθdeɪ/",
+    chinese: "生日",
+    example_en: "Today is my birthday.",
+    example_cn: "今天是我的生日。",
+    image: "🎂",
+    category: "节日"
+  },
+  {
+    word: "New Year",
+    phonetic: "/ˌnuː ˈjɪr/",
+    chinese: "新年",
+    example_en: "We celebrate New Year with our family.",
+    example_cn: "我们和家人一起庆祝新年。",
+    image: "🎆",
+    category: "节日"
+  },
+  {
+    word: "Spring Festival",
+    phonetic: "/sprɪŋ ˈfestɪvəl/",
+    chinese: "春节",
+    example_en: "Spring Festival is an important holiday in China.",
+    example_cn: "春节是中国一个重要的节日。",
+    image: "🧧",
+    category: "节日"
+  },
+  {
+    word: "Lantern Festival",
+    phonetic: "/ˈlæntərn ˈfestɪvəl/",
+    chinese: "元宵节",
+    example_en: "People eat sweet dumplings during Lantern Festival.",
+    example_cn: "人们在元宵节吃汤圆。",
+    image: "🏮",
+    category: "节日"
+  },
+  {
+    word: "Tomb-Sweeping Day",
+    phonetic: "/tuːm ˈswiːpɪŋ deɪ/",
+    chinese: "清明节",
+    example_en: "People remember their ancestors on Tomb-Sweeping Day.",
+    example_cn: "人们在清明节纪念祖先。",
+    image: "🌿",
+    category: "节日"
+  },
+  {
+    word: "Dragon Boat Festival",
+    phonetic: "/ˈdræɡən boʊt ˈfestɪvəl/",
+    chinese: "端午节",
+    example_en: "People eat zongzi during Dragon Boat Festival.",
+    example_cn: "人们在端午节吃粽子。",
+    image: "🐉",
+    category: "节日"
+  },
+  {
+    word: "Qixi Festival",
+    phonetic: "/ˈtʃiːʃiː ˈfestɪvəl/",
+    chinese: "七夕节",
+    example_en: "Qixi Festival is also called Chinese Valentine's Day.",
+    example_cn: "七夕节也被称为中国情人节。",
+    image: "💞",
+    category: "节日"
+  },
+  {
+    word: "Mid-Autumn Festival",
+    phonetic: "/mɪd ˈɔːtəm ˈfestɪvəl/",
+    chinese: "中秋节",
+    example_en: "People eat mooncakes during Mid-Autumn Festival.",
+    example_cn: "人们在中秋节吃月饼。",
+    image: "🥮",
+    category: "节日"
+  },
+  {
+    word: "Double Ninth Festival",
+    phonetic: "/ˈdʌbəl naɪnθ ˈfestɪvəl/",
+    chinese: "重阳节",
+    example_en: "People climb mountains during Double Ninth Festival.",
+    example_cn: "人们在重阳节登高。",
+    image: "⛰️",
+    category: "节日"
+  },
+  {
+    word: "Valentine's Day",
+    phonetic: "/ˈvæləntaɪnz deɪ/",
+    chinese: "情人节",
+    example_en: "People give flowers on Valentine's Day.",
+    example_cn: "人们在情人节送花。",
+    image: "🌹",
+    category: "节日"
+  },
+  {
+    word: "Easter",
+    phonetic: "/ˈiːstər/",
+    chinese: "复活节",
+    example_en: "Children look for eggs on Easter.",
+    example_cn: "孩子们在复活节寻找彩蛋。",
+    image: "🐣",
+    category: "节日"
+  },
+  {
+    word: "April Fool's Day",
+    phonetic: "/ˈeɪprəl fuːlz deɪ/",
+    chinese: "愚人节",
+    example_en: "People play jokes on April Fool's Day.",
+    example_cn: "人们在愚人节开玩笑。",
+    image: "🤡",
+    category: "节日"
+  },
+  {
+    word: "Mother's Day",
+    phonetic: "/ˈmʌðərz deɪ/",
+    chinese: "母亲节",
+    example_en: "I gave my mother flowers on Mother's Day.",
+    example_cn: "我在母亲节送给妈妈鲜花。",
+    image: "💐",
+    category: "节日"
+  },
+  {
+    word: "Father's Day",
+    phonetic: "/ˈfɑːðərz deɪ/",
+    chinese: "父亲节",
+    example_en: "We made a card for Father's Day.",
+    example_cn: "我们为父亲节做了一张卡片。",
+    image: "👔",
+    category: "节日"
+  },
+  {
+    word: "Halloween",
+    phonetic: "/ˌhæloʊˈiːn/",
+    chinese: "万圣节",
+    example_en: "Children wear costumes on Halloween.",
+    example_cn: "孩子们在万圣节穿上服装。",
+    image: "🎃",
+    category: "节日"
+  },
+  {
+    word: "Thanksgiving Day",
+    phonetic: "/ˌθæŋksˈɡɪvɪŋ deɪ/",
+    chinese: "感恩节",
+    example_en: "Families eat turkey on Thanksgiving Day.",
+    example_cn: "家人们在感恩节吃火鸡。",
+    image: "🦃",
+    category: "节日"
+  },
+  {
+    word: "Christmas Day",
+    phonetic: "/ˈkrɪsməs deɪ/",
+    chinese: "圣诞节",
+    example_en: "Children get gifts on Christmas Day.",
+    example_cn: "孩子们在圣诞节收到礼物。",
+    image: "🎄",
+    category: "节日"
+  },
+  {
+    word: "Labor Day",
+    phonetic: "/ˈleɪbər deɪ/",
+    chinese: "劳动节",
+    example_en: "Labor Day is a holiday for workers.",
+    example_cn: "劳动节是劳动者的节日。",
+    image: "🛠️",
+    category: "节日"
+  },
+  {
+    word: "National Day",
+    phonetic: "/ˈnæʃənəl deɪ/",
+    chinese: "国庆节",
+    example_en: "We celebrate National Day in October.",
+    example_cn: "我们在十月庆祝国庆节。",
+    image: "🇨🇳",
+    category: "节日"
+  },
+  {
+    word: "Children's Day",
+    phonetic: "/ˈtʃɪldrənz deɪ/",
+    chinese: "儿童节",
+    example_en: "Children are happy on Children's Day.",
+    example_cn: "孩子们在儿童节很开心。",
+    image: "🎈",
+    category: "节日"
+  },
+  {
+    word: "ant",
+    phonetic: "/ænt/",
+    chinese: "蚂蚁",
+    example_en: "The ant carries food back home.",
+    example_cn: "蚂蚁把食物搬回家。",
+    image: "🐜",
+    category: "昆虫"
+  },
+  {
+    word: "termite",
+    phonetic: "/ˈtɜːrmaɪt/",
+    chinese: "白蚁",
+    example_en: "The termite lives in wood.",
+    example_cn: "白蚁生活在木头里。",
+    image: "🐜",
+    category: "昆虫"
+  },
+  {
+    word: "bee",
+    phonetic: "/biː/",
+    chinese: "蜜蜂",
+    example_en: "The bee flies from flower to flower.",
+    example_cn: "蜜蜂从一朵花飞到另一朵花。",
+    image: "🐝",
+    category: "昆虫"
+  },
+  {
+    word: "wasp",
+    phonetic: "/wɑːsp/",
+    chinese: "胡蜂；黄蜂",
+    example_en: "A wasp flew near the window.",
+    example_cn: "一只胡蜂飞到了窗户附近。",
+    image: "🐝",
+    category: "昆虫"
+  },
+  {
+    word: "beetle",
+    phonetic: "/ˈbiːtəl/",
+    chinese: "甲虫",
+    example_en: "The beetle crawled on the leaf.",
+    example_cn: "甲虫在树叶上爬。",
+    image: "🪲",
+    category: "昆虫"
+  },
+  {
+    word: "cockroach",
+    phonetic: "/ˈkɑːkroʊtʃ/",
+    chinese: "蟑螂",
+    example_en: "A cockroach ran across the floor.",
+    example_cn: "一只蟑螂从地板上跑过。",
+    image: "🪳",
+    category: "昆虫"
+  },
+  {
+    word: "moth",
+    phonetic: "/mɔːθ/",
+    chinese: "飞蛾",
+    example_en: "The moth flew toward the light.",
+    example_cn: "飞蛾朝着灯光飞去。",
+    image: "🦋",
+    category: "昆虫"
+  },
+  {
+    word: "butterfly",
+    phonetic: "/ˈbʌtərflaɪ/",
+    chinese: "蝴蝶",
+    example_en: "The butterfly landed on a flower.",
+    example_cn: "蝴蝶落在一朵花上。",
+    image: "🦋",
+    category: "昆虫"
+  },
+  {
+    word: "cocoon",
+    phonetic: "/kəˈkuːn/",
+    chinese: "茧",
+    example_en: "The caterpillar sleeps in a cocoon.",
+    example_cn: "毛毛虫在茧里睡觉。",
+    image: "🧵",
+    category: "昆虫"
+  },
+  {
+    word: "caterpillar",
+    phonetic: "/ˈkætərpɪlər/",
+    chinese: "毛毛虫",
+    example_en: "The caterpillar eats green leaves.",
+    example_cn: "毛毛虫吃绿色的叶子。",
+    image: "🐛",
+    category: "昆虫"
+  },
+  {
+    word: "cricket",
+    phonetic: "/ˈkrɪkɪt/",
+    chinese: "蟋蟀",
+    example_en: "The cricket sings at night.",
+    example_cn: "蟋蟀在夜里鸣叫。",
+    image: "🦗",
+    category: "昆虫"
+  },
+  {
+    word: "grasshopper",
+    phonetic: "/ˈɡræshɑːpər/",
+    chinese: "蝗虫；蚱蜢",
+    example_en: "The grasshopper jumped into the grass.",
+    example_cn: "蝗虫跳进了草丛里。",
+    image: "🦗",
+    category: "昆虫"
+  },
+  {
+    word: "mantis",
+    phonetic: "/ˈmæntɪs/",
+    chinese: "螳螂",
+    example_en: "The mantis has long front legs.",
+    example_cn: "螳螂有很长的前腿。",
+    image: "🦗",
+    category: "昆虫"
+  },
+  {
+    word: "scorpion",
+    phonetic: "/ˈskɔːrpiən/",
+    chinese: "蝎子",
+    example_en: "The scorpion has a curved tail.",
+    example_cn: "蝎子有一条弯曲的尾巴。",
+    image: "🦂",
+    category: "昆虫"
+  },
+  {
+    word: "centipede",
+    phonetic: "/ˈsentɪpiːd/",
+    chinese: "蜈蚣",
+    example_en: "The centipede has many legs.",
+    example_cn: "蜈蚣有很多条腿。",
+    image: "🐛",
+    category: "昆虫"
+  },
+  {
+    word: "dragonfly",
+    phonetic: "/ˈdræɡənflaɪ/",
+    chinese: "蜻蜓",
+    example_en: "The dragonfly flew over the pond.",
+    example_cn: "蜻蜓飞过池塘。",
+    image: "🪰",
+    category: "昆虫"
+  },
+  {
+    word: "fly",
+    phonetic: "/flaɪ/",
+    chinese: "苍蝇",
+    example_en: "A fly landed on the table.",
+    example_cn: "一只苍蝇落在桌子上。",
+    image: "🪰",
+    category: "昆虫"
+  },
+  {
+    word: "mosquito",
+    phonetic: "/məˈskiːtoʊ/",
+    chinese: "蚊子",
+    example_en: "A mosquito bit my arm.",
+    example_cn: "一只蚊子咬了我的手臂。",
+    image: "🦟",
+    category: "昆虫"
+  },
+  {
+    word: "ladybird",
+    phonetic: "/ˈleɪdibɜːrd/",
+    chinese: "瓢虫",
+    example_en: "The ladybird has red wings and black spots.",
+    example_cn: "瓢虫有红色的翅膀和黑色的斑点。",
+    image: "🐞",
+    category: "昆虫"
+  },
+  {
+    word: "spider",
+    phonetic: "/ˈspaɪdər/",
+    chinese: "蜘蛛",
+    example_en: "The spider made a web.",
+    example_cn: "蜘蛛织了一张网。",
+    image: "🕷️",
+    category: "昆虫"
+  },
+  {
+    word: "slug",
+    phonetic: "/slʌɡ/",
+    chinese: "蛞蝓；鼻涕虫",
+    example_en: "The slug moved slowly after the rain.",
+    example_cn: "雨后蛞蝓慢慢爬行。",
+    image: "🐌",
+    category: "昆虫"
+  },
+  {
+    word: "snail",
+    phonetic: "/sneɪl/",
+    chinese: "蜗牛",
+    example_en: "The snail carries a shell on its back.",
+    example_cn: "蜗牛背着一个壳。",
+    image: "🐌",
+    category: "昆虫"
+  },
+  {
+    word: "worm",
+    phonetic: "/wɜːrm/",
+    chinese: "蠕虫；虫子",
+    example_en: "The worm lives in the soil.",
+    example_cn: "蠕虫生活在泥土里。",
+    image: "🪱",
+    category: "昆虫"
+  },
+  {
+    word: "cicada",
+    phonetic: "/sɪˈkeɪdə/",
+    chinese: "蝉",
+    example_en: "The cicada sings loudly in summer.",
+    example_cn: "蝉在夏天大声鸣叫。",
+    image: "🪲",
+    category: "昆虫"
+  },
+  {
+    word: "flower",
+    phonetic: "/ˈflaʊər/",
+    chinese: "花",
+    example_en: "The flower smells sweet.",
+    example_cn: "这朵花闻起来很香。",
+    image: "🌸",
+    category: "花朵"
+  },
+  {
+    word: "petal",
+    phonetic: "/ˈpetəl/",
+    chinese: "花瓣",
+    example_en: "A rose has many soft petals.",
+    example_cn: "玫瑰有许多柔软的花瓣。",
+    image: "🌸",
+    category: "花朵"
+  },
+  {
+    word: "stem",
+    phonetic: "/stem/",
+    chinese: "花茎；茎",
+    example_en: "The stem holds up the flower.",
+    example_cn: "花茎支撑着花朵。",
+    image: "🌱",
+    category: "花朵"
+  },
+  {
+    word: "stalk",
+    phonetic: "/stɔːk/",
+    chinese: "花梗；茎",
+    example_en: "The flower grows on a long stalk.",
+    example_cn: "这朵花长在一根长长的花梗上。",
+    image: "🌿",
+    category: "花朵"
+  },
+  {
+    word: "daisy",
+    phonetic: "/ˈdeɪzi/",
+    chinese: "雏菊",
+    example_en: "A daisy has white petals.",
+    example_cn: "雏菊有白色的花瓣。",
+    image: "🌼",
+    category: "花朵"
+  },
+  {
+    word: "dandelion",
+    phonetic: "/ˈdændɪlaɪən/",
+    chinese: "蒲公英",
+    example_en: "The wind blew the dandelion seeds away.",
+    example_cn: "风把蒲公英的种子吹走了。",
+    image: "🌼",
+    category: "花朵"
+  },
+  {
+    word: "poppy",
+    phonetic: "/ˈpɑːpi/",
+    chinese: "罂粟",
+    example_en: "The poppy has bright red petals.",
+    example_cn: "罂粟有鲜红色的花瓣。",
+    image: "🌺",
+    category: "花朵"
+  },
+  {
+    word: "honeysuckle",
+    phonetic: "/ˈhʌnisʌkəl/",
+    chinese: "金银花",
+    example_en: "Honeysuckle flowers smell sweet.",
+    example_cn: "金银花闻起来很香。",
+    image: "🌼",
+    category: "花朵"
+  },
+  {
+    word: "sunflower",
+    phonetic: "/ˈsʌnflaʊər/",
+    chinese: "向日葵",
+    example_en: "The sunflower turns toward the sun.",
+    example_cn: "向日葵朝着太阳转。",
+    image: "🌻",
+    category: "花朵"
+  },
+  {
+    word: "bluebell",
+    phonetic: "/ˈbluːbel/",
+    chinese: "蓝铃花",
+    example_en: "Bluebells bloom in the forest.",
+    example_cn: "蓝铃花在森林里开放。",
+    image: "🔔",
+    category: "花朵"
+  },
+  {
+    word: "morning glory",
+    phonetic: "/ˈmɔːrnɪŋ ˈɡlɔːri/",
+    chinese: "牵牛花",
+    example_en: "Morning glory flowers open in the morning.",
+    example_cn: "牵牛花在早晨开放。",
+    image: "🌺",
+    category: "花朵"
+  },
+  {
+    word: "tulip",
+    phonetic: "/ˈtuːlɪp/",
+    chinese: "郁金香",
+    example_en: "The tulip is a beautiful spring flower.",
+    example_cn: "郁金香是一种美丽的春季花朵。",
+    image: "🌷",
+    category: "花朵"
+  },
+  {
+    word: "lily",
+    phonetic: "/ˈlɪli/",
+    chinese: "百合",
+    example_en: "The lily has a gentle smell.",
+    example_cn: "百合有淡淡的香味。",
+    image: "🌸",
+    category: "花朵"
+  },
+  {
+    word: "rose",
+    phonetic: "/roʊz/",
+    chinese: "玫瑰",
+    example_en: "He gave her a red rose.",
+    example_cn: "他送给她一朵红玫瑰。",
+    image: "🌹",
+    category: "花朵"
+  },
+  {
+    word: "carnation",
+    phonetic: "/kɑːrˈneɪʃən/",
+    chinese: "康乃馨",
+    example_en: "Carnations are often given on Mother's Day.",
+    example_cn: "康乃馨常在母亲节赠送。",
+    image: "🌸",
+    category: "花朵"
+  },
+  {
+    word: "jasmine",
+    phonetic: "/ˈdʒæzmɪn/",
+    chinese: "茉莉",
+    example_en: "Jasmine flowers smell very sweet.",
+    example_cn: "茉莉花闻起来很香。",
+    image: "🤍",
+    category: "花朵"
+  },
+  {
+    word: "peony",
+    phonetic: "/ˈpiːəni/",
+    chinese: "牡丹",
+    example_en: "The peony is a famous flower in China.",
+    example_cn: "牡丹是中国著名的花。",
+    image: "🌺",
+    category: "花朵"
+  },
+  {
+    word: "cherry blossom",
+    phonetic: "/ˈtʃeri ˈblɑːsəm/",
+    chinese: "樱花",
+    example_en: "Cherry blossoms bloom in spring.",
+    example_cn: "樱花在春天开放。",
+    image: "🌸",
+    category: "花朵"
+  },
+  {
+    word: "lotus",
+    phonetic: "/ˈloʊtəs/",
+    chinese: "荷花；莲花",
+    example_en: "The lotus grows in the water.",
+    example_cn: "荷花生长在水中。",
+    image: "🪷",
+    category: "花朵"
+  },
+  {
+    word: "orchid",
+    phonetic: "/ˈɔːrkɪd/",
+    chinese: "兰花",
+    example_en: "The orchid is elegant and beautiful.",
+    example_cn: "兰花优雅而美丽。",
+    image: "🌺",
+    category: "花朵"
+  },
+  {
+    word: "violet",
+    phonetic: "/ˈvaɪələt/",
+    chinese: "紫罗兰",
+    example_en: "The violet is a small purple flower.",
+    example_cn: "紫罗兰是一种小小的紫色花。",
+    image: "💜",
+    category: "花朵"
+  },
+  {
+    word: "lavender",
+    phonetic: "/ˈlævəndər/",
+    chinese: "薰衣草",
+    example_en: "Lavender smells calm and sweet.",
+    example_cn: "薰衣草闻起来宁静而香甜。",
+    image: "💜",
+    category: "花朵"
+  },
+  {
+    word: "narcissus",
+    phonetic: "/nɑːrˈsɪsəs/",
+    chinese: "水仙",
+    example_en: "The narcissus blooms in early spring.",
+    example_cn: "水仙在早春开放。",
+    image: "🌼",
+    category: "花朵"
+  },
+  {
+    word: "tree",
+    phonetic: "/triː/",
+    chinese: "树；树木",
+    example_en: "The tree gives us shade.",
+    example_cn: "这棵树给我们提供阴凉。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "branch",
+    phonetic: "/bræntʃ/",
+    chinese: "树枝",
+    example_en: "A bird sat on the branch.",
+    example_cn: "一只鸟停在树枝上。",
+    image: "🌿",
+    category: "植物"
+  },
+  {
+    word: "bark",
+    phonetic: "/bɑːrk/",
+    chinese: "树皮",
+    example_en: "The bark protects the tree.",
+    example_cn: "树皮保护树木。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "trunk",
+    phonetic: "/trʌŋk/",
+    chinese: "树干",
+    example_en: "The trunk of the tree is thick.",
+    example_cn: "这棵树的树干很粗。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "root",
+    phonetic: "/ruːt/",
+    chinese: "树根；根",
+    example_en: "Roots grow under the ground.",
+    example_cn: "树根长在地下。",
+    image: "🌱",
+    category: "植物"
+  },
+  {
+    word: "leaf",
+    phonetic: "/liːf/",
+    chinese: "树叶；叶子",
+    example_en: "A green leaf fell from the tree.",
+    example_cn: "一片绿叶从树上落下来。",
+    image: "🍃",
+    category: "植物"
+  },
+  {
+    word: "twig",
+    phonetic: "/twɪɡ/",
+    chinese: "细枝；小树枝",
+    example_en: "The bird picked up a small twig.",
+    example_cn: "小鸟叼起了一根细枝。",
+    image: "🌿",
+    category: "植物"
+  },
+  {
+    word: "willow",
+    phonetic: "/ˈwɪloʊ/",
+    chinese: "柳树",
+    example_en: "The willow grows near the river.",
+    example_cn: "柳树生长在河边。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "poplar",
+    phonetic: "/ˈpɑːplər/",
+    chinese: "杨树",
+    example_en: "The poplar tree is tall and straight.",
+    example_cn: "杨树又高又直。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "eucalyptus",
+    phonetic: "/ˌjuːkəˈlɪptəs/",
+    chinese: "桉树",
+    example_en: "Koalas eat eucalyptus leaves.",
+    example_cn: "考拉吃桉树叶。",
+    image: "🌿",
+    category: "植物"
+  },
+  {
+    word: "larch",
+    phonetic: "/lɑːrtʃ/",
+    chinese: "落叶松",
+    example_en: "The larch loses its needles in autumn.",
+    example_cn: "落叶松在秋天会落叶。",
+    image: "🌲",
+    category: "植物"
+  },
+  {
+    word: "beech",
+    phonetic: "/biːtʃ/",
+    chinese: "山毛榉",
+    example_en: "The beech tree has smooth bark.",
+    example_cn: "山毛榉有光滑的树皮。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "birch",
+    phonetic: "/bɜːrtʃ/",
+    chinese: "桦树",
+    example_en: "The birch tree has white bark.",
+    example_cn: "桦树有白色的树皮。",
+    image: "🌳",
+    category: "植物"
+  },
+  {
+    word: "pine",
+    phonetic: "/paɪn/",
+    chinese: "松树",
+    example_en: "The pine tree stays green in winter.",
+    example_cn: "松树在冬天仍然是绿色的。",
+    image: "🌲",
+    category: "植物"
+  },
+  {
+    word: "cedar",
+    phonetic: "/ˈsiːdər/",
+    chinese: "雪松",
+    example_en: "The cedar tree smells fresh.",
+    example_cn: "雪松闻起来很清新。",
+    image: "🌲",
+    category: "植物"
+  },
+  {
+    word: "maple",
+    phonetic: "/ˈmeɪpəl/",
+    chinese: "枫树",
+    example_en: "The maple leaves turn red in autumn.",
+    example_cn: "枫叶在秋天变红。",
+    image: "🍁",
+    category: "植物"
+  },
+  {
+    word: "palm",
+    phonetic: "/pɑːm/",
+    chinese: "棕榈树",
+    example_en: "The palm tree grows near the beach.",
+    example_cn: "棕榈树生长在海滩附近。",
+    image: "🌴",
+    category: "植物"
+  },
+  {
+    word: "color",
+    phonetic: "/ˈkʌlər/",
+    chinese: "颜色",
+    example_en: "What color is this flower?",
+    example_cn: "这朵花是什么颜色？",
+    image: "🎨",
+    category: "颜色"
+  },
+  {
+    word: "colorful",
+    phonetic: "/ˈkʌlərfəl/",
+    chinese: "色彩丰富的；五颜六色的",
+    example_en: "The bird has colorful feathers.",
+    example_cn: "这只鸟有五颜六色的羽毛。",
+    image: "🌈",
+    category: "颜色"
+  },
+  {
+    word: "red",
+    phonetic: "/red/",
+    chinese: "红色",
+    example_en: "The apple is red.",
+    example_cn: "这个苹果是红色的。",
+    image: "🟥",
+    category: "颜色"
+  },
+  {
+    word: "orange",
+    phonetic: "/ˈɔːrɪndʒ/",
+    chinese: "橙色；橙子",
+    example_en: "The pumpkin is orange.",
+    example_cn: "这个南瓜是橙色的。",
+    image: "🟧",
+    category: "颜色"
+  },
+  {
+    word: "yellow",
+    phonetic: "/ˈjeloʊ/",
+    chinese: "黄色",
+    example_en: "The banana is yellow.",
+    example_cn: "香蕉是黄色的。",
+    image: "🟨",
+    category: "颜色"
+  },
+  {
+    word: "green",
+    phonetic: "/ɡriːn/",
+    chinese: "绿色",
+    example_en: "The leaf is green.",
+    example_cn: "这片叶子是绿色的。",
+    image: "🟩",
+    category: "颜色"
+  },
+  {
+    word: "blue",
+    phonetic: "/bluː/",
+    chinese: "蓝色",
+    example_en: "The sky is blue.",
+    example_cn: "天空是蓝色的。",
+    image: "🟦",
+    category: "颜色"
+  },
+  {
+    word: "purple",
+    phonetic: "/ˈpɜːrpəl/",
+    chinese: "紫色",
+    example_en: "The grape is purple.",
+    example_cn: "葡萄是紫色的。",
+    image: "🟪",
+    category: "颜色"
+  },
+  {
+    word: "black",
+    phonetic: "/blæk/",
+    chinese: "黑色",
+    example_en: "The cat is black.",
+    example_cn: "这只猫是黑色的。",
+    image: "⬛",
+    category: "颜色"
+  },
+  {
+    word: "brown",
+    phonetic: "/braʊn/",
+    chinese: "棕色",
+    example_en: "The bear is brown.",
+    example_cn: "这只熊是棕色的。",
+    image: "🟫",
+    category: "颜色"
+  },
+  {
+    word: "white",
+    phonetic: "/waɪt/",
+    chinese: "白色",
+    example_en: "The snow is white.",
+    example_cn: "雪是白色的。",
+    image: "⬜",
+    category: "颜色"
+  },
+  {
+    word: "gold",
+    phonetic: "/ɡoʊld/",
+    chinese: "金色；黄金",
+    example_en: "The ring is gold.",
+    example_cn: "这枚戒指是金色的。",
+    image: "🏅",
+    category: "颜色"
+  },
+  {
+    word: "silver",
+    phonetic: "/ˈsɪlvər/",
+    chinese: "银色；银",
+    example_en: "The car is silver.",
+    example_cn: "这辆车是银色的。",
+    image: "🥈",
+    category: "颜色"
+  },
+  {
+    word: "pink",
+    phonetic: "/pɪŋk/",
+    chinese: "粉色",
+    example_en: "She has a pink bag.",
+    example_cn: "她有一个粉色的包。",
+    image: "🌸",
+    category: "颜色"
+  },
+  {
+    word: "violet",
+    phonetic: "/ˈvaɪələt/",
+    chinese: "紫罗兰色",
+    example_en: "The flower is violet.",
+    example_cn: "这朵花是紫罗兰色的。",
+    image: "💜",
+    category: "颜色"
+  },
+  {
+    word: "gray",
+    phonetic: "/ɡreɪ/",
+    chinese: "灰色",
+    example_en: "The cloud is gray.",
+    example_cn: "这朵云是灰色的。",
+    image: "◻️",
+    category: "颜色"
+  },
+  {
+    word: "truck",
+    phonetic: "/trʌk/",
+    chinese: "卡车",
+    example_en: "The truck carries heavy boxes.",
+    example_cn: "这辆卡车运送很重的箱子。",
+    image: "🚚",
+    category: "工程车"
+  },
+  {
+    word: "dump truck",
+    phonetic: "/ˈdʌmp trʌk/",
+    chinese: "自卸卡车；翻斗车",
+    example_en: "The dump truck carried sand to the site.",
+    example_cn: "自卸卡车把沙子运到工地。",
+    image: "🚛",
+    category: "工程车"
+  },
+  {
+    word: "tractor",
+    phonetic: "/ˈtræktər/",
+    chinese: "拖拉机",
+    example_en: "The tractor works on the farm.",
+    example_cn: "拖拉机在农场里工作。",
+    image: "🚜",
+    category: "工程车"
+  },
+  {
+    word: "crane",
+    phonetic: "/kreɪn/",
+    chinese: "起重机；吊车",
+    example_en: "The crane lifted a heavy beam.",
+    example_cn: "起重机吊起了一根很重的梁。",
+    image: "🏗️",
+    category: "工程车"
+  },
+  {
+    word: "excavator",
+    phonetic: "/ˈekskəveɪtər/",
+    chinese: "挖掘机",
+    example_en: "The excavator dug a deep hole.",
+    example_cn: "挖掘机挖了一个深坑。",
+    image: "🚜",
+    category: "工程车"
+  },
+  {
+    word: "bulldozer",
+    phonetic: "/ˈbʊldoʊzər/",
+    chinese: "推土机",
+    example_en: "The bulldozer pushed the soil away.",
+    example_cn: "推土机把泥土推走了。",
+    image: "🚜",
+    category: "工程车"
+  },
+  {
+    word: "concrete mixer truck",
+    phonetic: "/ˈkɑːnkriːt ˈmɪksər trʌk/",
+    chinese: "混凝土搅拌车",
+    example_en: "The concrete mixer truck arrived at the building site.",
+    example_cn: "混凝土搅拌车到达了建筑工地。",
+    image: "🚚",
+    category: "工程车"
+  },
+  {
+    word: "tow truck",
+    phonetic: "/ˈtoʊ trʌk/",
+    chinese: "拖车",
+    example_en: "The tow truck pulled the broken car away.",
+    example_cn: "拖车把坏掉的汽车拖走了。",
+    image: "🚛",
+    category: "工程车"
+  },
+  {
+    word: "garbage truck",
+    phonetic: "/ˈɡɑːrbɪdʒ trʌk/",
+    chinese: "垃圾车",
+    example_en: "The garbage truck collects trash every morning.",
+    example_cn: "垃圾车每天早上收垃圾。",
+    image: "🚚",
+    category: "工程车"
+  },
+  {
+    word: "water truck",
+    phonetic: "/ˈwɔːtər trʌk/",
+    chinese: "洒水车",
+    example_en: "The water truck sprayed water on the road.",
+    example_cn: "洒水车在路上洒水。",
+    image: "🚚",
+    category: "工程车"
+  },
+  {
+    word: "oil tanker truck",
+    phonetic: "/ɔɪl ˈtæŋkər trʌk/",
+    chinese: "油罐车",
+    example_en: "The oil tanker truck carries fuel.",
+    example_cn: "油罐车运输燃料。",
+    image: "🚛",
+    category: "工程车"
+  },
+  {
+    word: "loader",
+    phonetic: "/ˈloʊdər/",
+    chinese: "装载机",
+    example_en: "The loader moved rocks into the truck.",
+    example_cn: "装载机把石头装进卡车里。",
+    image: "🚜",
+    category: "工程车"
+  },
+  {
+    word: "road roller",
+    phonetic: "/ˈroʊd roʊlər/",
+    chinese: "压路机",
+    example_en: "The road roller flattened the road.",
+    example_cn: "压路机把道路压平了。",
+    image: "🚧",
+    category: "工程车"
+  },
+  {
+    word: "forklift",
+    phonetic: "/ˈfɔːrklɪft/",
+    chinese: "叉车",
+    example_en: "The forklift lifted the heavy boxes.",
+    example_cn: "叉车举起了沉重的箱子。",
+    image: "🏗️",
+    category: "工程车"
+  },
+  {
+    word: "wrecker",
+    phonetic: "/ˈrekər/",
+    chinese: "清障车",
+    example_en: "The wrecker moved the damaged car.",
+    example_cn: "清障车移走了受损的汽车。",
+    image: "🚛",
+    category: "工程车"
+  },
+  {
+    word: "shovel truck",
+    phonetic: "/ˈʃʌvəl trʌk/",
+    chinese: "铲运车",
+    example_en: "The shovel truck moved soil at the site.",
+    example_cn: "铲运车在工地上运送泥土。",
+    image: "🚜",
+    category: "工程车"
+  },
+  {
+    word: "drill rig",
+    phonetic: "/ˈdrɪl rɪɡ/",
+    chinese: "钻机",
+    example_en: "The drill rig made a hole in the ground.",
+    example_cn: "钻机在地面上钻了一个孔。",
+    image: "⚙️",
+    category: "工程车"
+  },
+  {
+    word: "fire truck",
+    phonetic: "/ˈfaɪər trʌk/",
+    chinese: "消防车",
+    example_en: "The fire truck rushed to the fire.",
+    example_cn: "消防车快速赶往火灾现场。",
+    image: "🚒",
+    category: "工程车"
+  },
+  {
+    word: "ambulance",
+    phonetic: "/ˈæmbjələns/",
+    chinese: "救护车",
+    example_en: "The ambulance took the patient to the hospital.",
+    example_cn: "救护车把病人送到了医院。",
+    image: "🚑",
+    category: "工程车"
+  },
+  {
+    word: "freight train",
+    phonetic: "/ˈfreɪt treɪn/",
+    chinese: "货运火车",
+    example_en: "The freight train carries goods across the country.",
+    example_cn: "货运火车把货物运往全国各地。",
+    image: "🚂",
+    category: "工程车"
+  },
+  {
+    word: "van",
+    phonetic: "/væn/",
+    chinese: "厢式货车；面包车",
+    example_en: "The van delivers packages every day.",
+    example_cn: "这辆厢式货车每天配送包裹。",
+    image: "🚐",
+    category: "工程车"
+  },
+  {
+    word: "camper van",
+    phonetic: "/ˈkæmpər væn/",
+    chinese: "露营车",
+    example_en: "They slept in a camper van by the lake.",
+    example_cn: "他们在湖边的露营车里睡觉。",
+    image: "🚐",
+    category: "工程车"
+  },
+  {
+    word: "police car",
+    phonetic: "/pəˈliːs kɑːr/",
+    chinese: "警车",
+    example_en: "The police car stopped near the school.",
+    example_cn: "警车停在学校附近。",
+    image: "🚓",
+    category: "工程车"
+  },
+  {
+    word: "fighter plane",
+    phonetic: "/ˈfaɪtər pleɪn/",
+    chinese: "战斗机",
+    example_en: "The fighter plane flew across the sky.",
+    example_cn: "战斗机飞过天空。",
+    image: "✈️",
+    category: "工程车"
+  },
+  {
+    word: "car",
+    phonetic: "/kɑːr/",
+    chinese: "汽车",
+    example_en: "My father drives a car to work.",
+    example_cn: "我爸爸开车去上班。",
+    image: "🚗",
+    category: "交通工具"
+  },
+  {
+    word: "bus",
+    phonetic: "/bʌs/",
+    chinese: "公交车",
+    example_en: "I take the bus to school.",
+    example_cn: "我坐公交车去学校。",
+    image: "🚌",
+    category: "交通工具"
+  },
+  {
+    word: "train",
+    phonetic: "/treɪn/",
+    chinese: "火车",
+    example_en: "The train arrived at the station.",
+    example_cn: "火车到达了车站。",
+    image: "🚆",
+    category: "交通工具"
+  },
+  {
+    word: "high-speed train",
+    phonetic: "/ˌhaɪ spiːd ˈtreɪn/",
+    chinese: "高铁",
+    example_en: "The high-speed train is very fast.",
+    example_cn: "高铁非常快。",
+    image: "🚄",
+    category: "交通工具"
+  },
+  {
+    word: "airplane",
+    phonetic: "/ˈerpleɪn/",
+    chinese: "飞机",
+    example_en: "The airplane flew above the clouds.",
+    example_cn: "飞机飞在云层上方。",
+    image: "✈️",
+    category: "交通工具"
+  },
+  {
+    word: "helicopter",
+    phonetic: "/ˈhelɪkɑːptər/",
+    chinese: "直升机",
+    example_en: "The helicopter landed on the roof.",
+    example_cn: "直升机降落在屋顶上。",
+    image: "🚁",
+    category: "交通工具"
+  },
+  {
+    word: "taxi",
+    phonetic: "/ˈtæksi/",
+    chinese: "出租车",
+    example_en: "We took a taxi to the hotel.",
+    example_cn: "我们坐出租车去了酒店。",
+    image: "🚕",
+    category: "交通工具"
+  },
+  {
+    word: "bike",
+    phonetic: "/baɪk/",
+    chinese: "自行车",
+    example_en: "He rides a bike in the park.",
+    example_cn: "他在公园里骑自行车。",
+    image: "🚲",
+    category: "交通工具"
+  },
+  {
+    word: "motorcycle",
+    phonetic: "/ˈmoʊtərsaɪkəl/",
+    chinese: "摩托车",
+    example_en: "The motorcycle is parked near the gate.",
+    example_cn: "摩托车停在大门附近。",
+    image: "🏍️",
+    category: "交通工具"
+  },
+  {
+    word: "electric bike",
+    phonetic: "/ɪˈlektrɪk baɪk/",
+    chinese: "电动车；电动自行车",
+    example_en: "She rides an electric bike to the market.",
+    example_cn: "她骑电动车去市场。",
+    image: "🛵",
+    category: "交通工具"
+  },
+  {
+    word: "subway",
+    phonetic: "/ˈsʌbweɪ/",
+    chinese: "地铁",
+    example_en: "The subway is crowded in the morning.",
+    example_cn: "早上的地铁很拥挤。",
+    image: "🚇",
+    category: "交通工具"
+  },
+  {
+    word: "boat",
+    phonetic: "/boʊt/",
+    chinese: "小船",
+    example_en: "A small boat floated on the lake.",
+    example_cn: "一艘小船漂在湖面上。",
+    image: "🚣",
+    category: "交通工具"
+  },
+  {
+    word: "ship",
+    phonetic: "/ʃɪp/",
+    chinese: "轮船；船",
+    example_en: "The ship sailed across the sea.",
+    example_cn: "轮船驶过大海。",
+    image: "🚢",
+    category: "交通工具"
+  },
+  {
+    word: "yacht",
+    phonetic: "/jɑːt/",
+    chinese: "游艇",
+    example_en: "The yacht moved slowly near the island.",
+    example_cn: "游艇在小岛附近缓缓前行。",
+    image: "🛥️",
+    category: "交通工具"
+  },
+  {
+    word: "speed boat",
+    phonetic: "/ˈspiːd boʊt/",
+    chinese: "快艇",
+    example_en: "The speed boat raced over the water.",
+    example_cn: "快艇在水面上飞驰。",
+    image: "🚤",
+    category: "交通工具"
+  },
+  {
+    word: "ferry",
+    phonetic: "/ˈferi/",
+    chinese: "渡轮",
+    example_en: "The ferry carried people across the river.",
+    example_cn: "渡轮把人们送过河。",
+    image: "⛴️",
+    category: "交通工具"
+  },
+  {
+    word: "submarine",
+    phonetic: "/ˌsʌbməˈriːn/",
+    chinese: "潜水艇",
+    example_en: "The submarine moved under the sea.",
+    example_cn: "潜水艇在海底移动。",
+    image: "🚢",
+    category: "交通工具"
+  },
+  {
+    word: "hot air balloon",
+    phonetic: "/ˌhɑːt er bəˈluːn/",
+    chinese: "热气球",
+    example_en: "The hot air balloon rose into the sky.",
+    example_cn: "热气球升上了天空。",
+    image: "🎈",
+    category: "交通工具"
+  },
+  {
+    word: "country",
+    phonetic: "/ˈkʌntri/",
+    chinese: "国家",
+    example_en: "China is a large country.",
+    example_cn: "中国是一个大国。",
+    image: "🌏",
+    category: "地点"
+  },
+  {
+    word: "capital",
+    phonetic: "/ˈkæpɪtəl/",
+    chinese: "首都",
+    example_en: "Beijing is the capital of China.",
+    example_cn: "北京是中国的首都。",
+    image: "🏛️",
+    category: "地点"
+  },
+  {
+    word: "province",
+    phonetic: "/ˈprɑːvɪns/",
+    chinese: "省份",
+    example_en: "Yunnan is a province in China.",
+    example_cn: "云南是中国的一个省份。",
+    image: "🗺️",
+    category: "地点"
+  },
+  {
+    word: "provincial capital",
+    phonetic: "/prəˈvɪnʃəl ˈkæpɪtəl/",
+    chinese: "省会",
+    example_en: "Kunming is the provincial capital of Yunnan.",
+    example_cn: "昆明是云南的省会。",
+    image: "🏙️",
+    category: "地点"
+  },
+  {
+    word: "city",
+    phonetic: "/ˈsɪti/",
+    chinese: "城市",
+    example_en: "Shanghai is a big city.",
+    example_cn: "上海是一座大城市。",
+    image: "🏙️",
+    category: "地点"
+  },
+  {
+    word: "countryside",
+    phonetic: "/ˈkʌntrisaɪd/",
+    chinese: "乡下；农村",
+    example_en: "My grandparents live in the countryside.",
+    example_cn: "我的祖父母住在乡下。",
+    image: "🌾",
+    category: "地点"
+  },
+  {
+    word: "town",
+    phonetic: "/taʊn/",
+    chinese: "乡镇；小镇",
+    example_en: "This town is quiet and beautiful.",
+    example_cn: "这个小镇安静又美丽。",
+    image: "🏘️",
+    category: "地点"
+  },
+  {
+    word: "village",
+    phonetic: "/ˈvɪlɪdʒ/",
+    chinese: "村庄",
+    example_en: "There is a small village near the mountain.",
+    example_cn: "山附近有一个小村庄。",
+    image: "🏡",
+    category: "地点"
+  },
+  {
+    word: "house",
+    phonetic: "/haʊs/",
+    chinese: "房子",
+    example_en: "They live in a small house.",
+    example_cn: "他们住在一所小房子里。",
+    image: "🏠",
+    category: "地点"
+  },
+  {
+    word: "building",
+    phonetic: "/ˈbɪldɪŋ/",
+    chinese: "大楼；建筑物",
+    example_en: "That building is very tall.",
+    example_cn: "那栋大楼很高。",
+    image: "🏢",
+    category: "地点"
+  },
+  {
+    word: "tower",
+    phonetic: "/ˈtaʊər/",
+    chinese: "塔",
+    example_en: "The tower stands in the center of the city.",
+    example_cn: "这座塔矗立在城市中心。",
+    image: "🗼",
+    category: "地点"
+  },
+  {
+    word: "bridge",
+    phonetic: "/brɪdʒ/",
+    chinese: "桥",
+    example_en: "The bridge crosses the river.",
+    example_cn: "这座桥横跨河流。",
+    image: "🌉",
+    category: "地点"
+  },
+  {
+    word: "tunnel",
+    phonetic: "/ˈtʌnəl/",
+    chinese: "隧道",
+    example_en: "The train went through a tunnel.",
+    example_cn: "火车穿过了一条隧道。",
+    image: "🚇",
+    category: "地点"
+  },
+  {
+    word: "overpass",
+    phonetic: "/ˈoʊvərpæs/",
+    chinese: "天桥；立交桥",
+    example_en: "We crossed the road on the overpass.",
+    example_cn: "我们从天桥上过了马路。",
+    image: "🌉",
+    category: "地点"
+  },
+  {
+    word: "highway",
+    phonetic: "/ˈhaɪweɪ/",
+    chinese: "高速路；公路",
+    example_en: "Cars move fast on the highway.",
+    example_cn: "汽车在高速路上快速行驶。",
+    image: "🛣️",
+    category: "地点"
+  },
+  {
+    word: "track",
+    phonetic: "/træk/",
+    chinese: "轨道；跑道",
+    example_en: "The train runs on the track.",
+    example_cn: "火车在轨道上行驶。",
+    image: "🛤️",
+    category: "地点"
+  },
+  {
+    word: "road",
+    phonetic: "/roʊd/",
+    chinese: "道路；路",
+    example_en: "The road is wide and clean.",
+    example_cn: "这条路又宽又干净。",
+    image: "🛣️",
+    category: "地点"
+  },
+  {
+    word: "street",
+    phonetic: "/striːt/",
+    chinese: "街道",
+    example_en: "There are many shops on this street.",
+    example_cn: "这条街上有很多商店。",
+    image: "🏙️",
+    category: "地点"
+  },
+  {
+    word: "park",
+    phonetic: "/pɑːrk/",
+    chinese: "公园",
+    example_en: "Children play in the park.",
+    example_cn: "孩子们在公园里玩。",
+    image: "🏞️",
+    category: "地点"
+  },
+  {
+    word: "amusement park",
+    phonetic: "/əˈmjuːzmənt pɑːrk/",
+    chinese: "游乐园",
+    example_en: "We went to the amusement park on Sunday.",
+    example_cn: "我们星期天去了游乐园。",
+    image: "🎡",
+    category: "地点"
+  },
+  {
+    word: "square",
+    phonetic: "/skwer/",
+    chinese: "广场",
+    example_en: "People dance in the square at night.",
+    example_cn: "人们晚上在广场上跳舞。",
+    image: "🏛️",
+    category: "地点"
+  },
+  {
+    word: "library",
+    phonetic: "/ˈlaɪbreri/",
+    chinese: "图书馆",
+    example_en: "I borrowed a book from the library.",
+    example_cn: "我从图书馆借了一本书。",
+    image: "📚",
+    category: "地点"
+  },
+  {
+    word: "museum",
+    phonetic: "/mjuˈziːəm/",
+    chinese: "博物馆",
+    example_en: "The museum has many old paintings.",
+    example_cn: "博物馆里有许多古老的画。",
+    image: "🏛️",
+    category: "地点"
+  },
+  {
+    word: "shop",
+    phonetic: "/ʃɑːp/",
+    chinese: "商店",
+    example_en: "She bought a toy in the shop.",
+    example_cn: "她在商店里买了一个玩具。",
+    image: "🏪",
+    category: "地点"
+  },
+  {
+    word: "zoo",
+    phonetic: "/zuː/",
+    chinese: "动物园",
+    example_en: "We saw lions at the zoo.",
+    example_cn: "我们在动物园看到了狮子。",
+    image: "🦁",
+    category: "地点"
+  },
+  {
+    word: "forest",
+    phonetic: "/ˈfɔːrɪst/",
+    chinese: "森林",
+    example_en: "Many animals live in the forest.",
+    example_cn: "许多动物生活在森林里。",
+    image: "🌲",
+    category: "地点"
+  },
+  {
+    word: "supermarket",
+    phonetic: "/ˈsuːpərmɑːrkɪt/",
+    chinese: "超市；商场",
+    example_en: "We buy food at the supermarket.",
+    example_cn: "我们在超市买食物。",
+    image: "🛒",
+    category: "地点"
+  },
+  {
+    word: "farmer's market",
+    phonetic: "/ˈfɑːrmərz ˈmɑːrkɪt/",
+    chinese: "农贸市场",
+    example_en: "Fresh vegetables are sold at the farmer's market.",
+    example_cn: "农贸市场里出售新鲜蔬菜。",
+    image: "🥬",
+    category: "地点"
+  },
+  {
+    word: "field",
+    phonetic: "/fiːld/",
+    chinese: "农田；田野",
+    example_en: "Farmers work in the field.",
+    example_cn: "农民在农田里劳作。",
+    image: "🌾",
+    category: "地点"
+  },
+  {
+    word: "factory",
+    phonetic: "/ˈfæktəri/",
+    chinese: "工厂",
+    example_en: "The factory makes cars.",
+    example_cn: "这家工厂制造汽车。",
+    image: "🏭",
+    category: "地点"
+  },
+  {
+    word: "pavilion",
+    phonetic: "/pəˈvɪliən/",
+    chinese: "亭子",
+    example_en: "There is a pavilion beside the lake.",
+    example_cn: "湖边有一座亭子。",
+    image: "⛩️",
+    category: "地点"
+  },
+  {
+    word: "streetlight",
+    phonetic: "/ˈstriːtlaɪt/",
+    chinese: "路灯",
+    example_en: "The streetlight turns on at night.",
+    example_cn: "路灯在夜晚亮起来。",
+    image: "💡",
+    category: "地点"
+  },
+  {
+    word: "telephone pole",
+    phonetic: "/ˈtelɪfoʊn poʊl/",
+    chinese: "电线杆；电话线杆",
+    example_en: "A bird sat on the telephone pole.",
+    example_cn: "一只鸟停在电线杆上。",
+    image: "🪵",
+    category: "地点"
+  },
+  {
+    word: "pond",
+    phonetic: "/pɑːnd/",
+    chinese: "池塘",
+    example_en: "Ducks swim in the pond.",
+    example_cn: "鸭子在池塘里游泳。",
+    image: "🦆",
+    category: "地点"
+  },
+  {
+    word: "lake",
+    phonetic: "/leɪk/",
+    chinese: "湖",
+    example_en: "The lake is calm and blue.",
+    example_cn: "湖面平静而湛蓝。",
+    image: "🏞️",
+    category: "地点"
+  },
+  {
+    word: "river",
+    phonetic: "/ˈrɪvər/",
+    chinese: "河流",
+    example_en: "The river runs through the city.",
+    example_cn: "这条河流穿过城市。",
+    image: "🏞️",
+    category: "地点"
+  },
+  {
+    word: "schoolbag",
+    phonetic: "/ˈskuːlbæɡ/",
+    chinese: "书包",
+    example_en: "I put my books in my schoolbag.",
+    example_cn: "我把书放进书包里。",
+    image: "🎒",
+    category: "文具"
+  },
+  {
+    word: "pencil box",
+    phonetic: "/ˈpensəl bɑːks/",
+    chinese: "铅笔盒",
+    example_en: "My pencil box is in my schoolbag.",
+    example_cn: "我的铅笔盒在书包里。",
+    image: "📦",
+    category: "文具"
+  },
+  {
+    word: "eraser",
+    phonetic: "/ɪˈreɪsər/",
+    chinese: "橡皮",
+    example_en: "Use an eraser to clean the mistake.",
+    example_cn: "用橡皮擦掉错误。",
+    image: "🧽",
+    category: "文具"
+  },
+  {
+    word: "ruler",
+    phonetic: "/ˈruːlər/",
+    chinese: "尺子",
+    example_en: "I use a ruler to draw a straight line.",
+    example_cn: "我用尺子画直线。",
+    image: "📏",
+    category: "文具"
+  },
+  {
+    word: "pen",
+    phonetic: "/pen/",
+    chinese: "钢笔；笔",
+    example_en: "I write with a pen.",
+    example_cn: "我用笔写字。",
+    image: "🖊️",
+    category: "文具"
+  },
+  {
+    word: "pencil",
+    phonetic: "/ˈpensəl/",
+    chinese: "铅笔",
+    example_en: "She draws a cat with a pencil.",
+    example_cn: "她用铅笔画了一只猫。",
+    image: "✏️",
+    category: "文具"
+  },
+  {
+    word: "sharpener",
+    phonetic: "/ˈʃɑːrpənər/",
+    chinese: "卷笔刀；转笔刀",
+    example_en: "I sharpen my pencil with a sharpener.",
+    example_cn: "我用卷笔刀削铅笔。",
+    image: "✏️",
+    category: "文具"
+  },
+  {
+    word: "stapler",
+    phonetic: "/ˈsteɪplər/",
+    chinese: "订书机",
+    example_en: "The stapler holds the papers together.",
+    example_cn: "订书机把纸订在一起。",
+    image: "📎",
+    category: "文具"
+  },
+  {
+    word: "book",
+    phonetic: "/bʊk/",
+    chinese: "书本",
+    example_en: "This book is very interesting.",
+    example_cn: "这本书很有趣。",
+    image: "📖",
+    category: "文具"
+  },
+  {
+    word: "paper clip",
+    phonetic: "/ˈpeɪpər klɪp/",
+    chinese: "回形针",
+    example_en: "A paper clip holds the papers together.",
+    example_cn: "回形针把纸夹在一起。",
+    image: "📎",
+    category: "文具"
+  },
+  {
+    word: "sticky note",
+    phonetic: "/ˈstɪki noʊt/",
+    chinese: "便利贴",
+    example_en: "I wrote a reminder on a sticky note.",
+    example_cn: "我在便利贴上写了一个提醒。",
+    image: "🗒️",
+    category: "文具"
+  },
+  {
+    word: "notebook",
+    phonetic: "/ˈnoʊtbʊk/",
+    chinese: "笔记本",
+    example_en: "I write new words in my notebook.",
+    example_cn: "我把新单词写在笔记本里。",
+    image: "📓",
+    category: "文具"
+  },
+  {
+    word: "ballpoint pen",
+    phonetic: "/ˈbɔːlpɔɪnt pen/",
+    chinese: "圆珠笔",
+    example_en: "He writes with a ballpoint pen.",
+    example_cn: "他用圆珠笔写字。",
+    image: "🖊️",
+    category: "文具"
+  },
+  {
+    word: "marker",
+    phonetic: "/ˈmɑːrkər/",
+    chinese: "马克笔",
+    example_en: "Use a marker to color the picture.",
+    example_cn: "用马克笔给图画上色。",
+    image: "🖍️",
+    category: "文具"
+  },
+  {
+    word: "crayon",
+    phonetic: "/ˈkreɪɑːn/",
+    chinese: "蜡笔",
+    example_en: "The child draws with a crayon.",
+    example_cn: "孩子用蜡笔画画。",
+    image: "🖍️",
+    category: "文具"
+  },
+  {
+    word: "watercolor pen",
+    phonetic: "/ˈwɔːtərkʌlər pen/",
+    chinese: "水彩笔",
+    example_en: "She colors the flower with a watercolor pen.",
+    example_cn: "她用水彩笔给花上色。",
+    image: "🖌️",
+    category: "文具"
+  },
+  {
+    word: "drawing paper",
+    phonetic: "/ˈdrɔːɪŋ ˈpeɪpər/",
+    chinese: "画纸",
+    example_en: "I need drawing paper for art class.",
+    example_cn: "美术课我需要画纸。",
+    image: "📄",
+    category: "文具"
+  },
+  {
+    word: "sketchbook",
+    phonetic: "/ˈsketʃbʊk/",
+    chinese: "速写本",
+    example_en: "The artist carries a sketchbook.",
+    example_cn: "画家随身带着一本速写本。",
+    image: "📒",
+    category: "文具"
+  },
+  {
+    word: "scissors",
+    phonetic: "/ˈsɪzərz/",
+    chinese: "剪刀",
+    example_en: "Use scissors to cut the paper.",
+    example_cn: "用剪刀剪纸。",
+    image: "✂️",
+    category: "文具"
+  },
+  {
+    word: "glue",
+    phonetic: "/ɡluː/",
+    chinese: "胶水",
+    example_en: "Glue the picture onto the paper.",
+    example_cn: "把图片粘到纸上。",
+    image: "🧴",
+    category: "文具"
+  },
+  {
+    word: "tape",
+    phonetic: "/teɪp/",
+    chinese: "胶带",
+    example_en: "Use tape to fix the box.",
+    example_cn: "用胶带固定盒子。",
+    image: "📦",
+    category: "文具"
+  },
+  {
+    word: "colored paper",
+    phonetic: "/ˈkʌlərd ˈpeɪpər/",
+    chinese: "彩色纸",
+    example_en: "We make cards with colored paper.",
+    example_cn: "我们用彩色纸做卡片。",
+    image: "🎨",
+    category: "文具"
+  },
+  {
+    word: "paintbrush",
+    phonetic: "/ˈpeɪntbrʌʃ/",
+    chinese: "画笔",
+    example_en: "The painter uses a paintbrush.",
+    example_cn: "画家使用画笔。",
+    image: "🖌️",
+    category: "文具"
+  },
+  {
+    word: "inkpad",
+    phonetic: "/ˈɪŋkpæd/",
+    chinese: "印泥",
+    example_en: "Press the stamp onto the inkpad.",
+    example_cn: "把印章按在印泥上。",
+    image: "🔴",
+    category: "文具"
+  },
+  {
+    word: "stamp",
+    phonetic: "/stæmp/",
+    chinese: "印章",
+    example_en: "The teacher put a stamp on my paper.",
+    example_cn: "老师在我的纸上盖了一个印章。",
+    image: "🔖",
+    category: "文具"
+  },
+  {
+    word: "ink",
+    phonetic: "/ɪŋk/",
+    chinese: "墨水",
+    example_en: "The pen is full of blue ink.",
+    example_cn: "这支笔里装满了蓝色墨水。",
+    image: "🖋️",
+    category: "文具"
+  },
+  {
+    word: "Chinese brush",
+    phonetic: "/ˌtʃaɪˈniːz brʌʃ/",
+    chinese: "毛笔",
+    example_en: "He writes calligraphy with a Chinese brush.",
+    example_cn: "他用毛笔写书法。",
+    image: "🖌️",
+    category: "文具"
+  },
+  {
+    word: "sticker",
+    phonetic: "/ˈstɪkər/",
+    chinese: "贴纸",
+    example_en: "She put a sticker on her notebook.",
+    example_cn: "她在笔记本上贴了一张贴纸。",
+    image: "🏷️",
+    category: "文具"
+  },
+  {
+    word: "computer",
+    phonetic: "/kəmˈpjuːtər/",
+    chinese: "电脑",
+    example_en: "I use a computer to study.",
+    example_cn: "我用电脑学习。",
+    image: "💻",
+    category: "电器"
+  },
+  {
+    word: "laptop",
+    phonetic: "/ˈlæptɑːp/",
+    chinese: "笔记本电脑",
+    example_en: "She carries her laptop to school.",
+    example_cn: "她把笔记本电脑带到学校。",
+    image: "💻",
+    category: "电器"
+  },
+  {
+    word: "TV",
+    phonetic: "/ˌtiː ˈviː/",
+    chinese: "电视",
+    example_en: "We watch TV after dinner.",
+    example_cn: "我们晚饭后看电视。",
+    image: "📺",
+    category: "电器"
+  },
+  {
+    word: "radio",
+    phonetic: "/ˈreɪdioʊ/",
+    chinese: "收音机；广播",
+    example_en: "My grandfather listens to the radio.",
+    example_cn: "我爷爷听收音机。",
+    image: "📻",
+    category: "电器"
+  },
+  {
+    word: "water heater",
+    phonetic: "/ˈwɔːtər ˈhiːtər/",
+    chinese: "热水器",
+    example_en: "The water heater makes hot water.",
+    example_cn: "热水器可以烧热水。",
+    image: "🚿",
+    category: "电器"
+  },
+  {
+    word: "fridge",
+    phonetic: "/frɪdʒ/",
+    chinese: "冰箱",
+    example_en: "Put the milk in the fridge.",
+    example_cn: "把牛奶放进冰箱。",
+    image: "🧊",
+    category: "电器"
+  },
+  {
+    word: "oven",
+    phonetic: "/ˈʌvən/",
+    chinese: "烤箱",
+    example_en: "The bread is in the oven.",
+    example_cn: "面包在烤箱里。",
+    image: "🍞",
+    category: "电器"
+  },
+  {
+    word: "stove",
+    phonetic: "/stoʊv/",
+    chinese: "炉灶",
+    example_en: "She cooks soup on the stove.",
+    example_cn: "她在炉灶上煮汤。",
+    image: "🔥",
+    category: "电器"
+  },
+  {
+    word: "microwave oven",
+    phonetic: "/ˈmaɪkroʊweɪv ˈʌvən/",
+    chinese: "微波炉",
+    example_en: "Heat the food in the microwave oven.",
+    example_cn: "把食物放进微波炉加热。",
+    image: "📦",
+    category: "电器"
+  },
+  {
+    word: "electric kettle",
+    phonetic: "/ɪˈlektrɪk ˈketəl/",
+    chinese: "电热水壶",
+    example_en: "The electric kettle boils water quickly.",
+    example_cn: "电热水壶烧水很快。",
+    image: "☕",
+    category: "电器"
+  },
+  {
+    word: "blender",
+    phonetic: "/ˈblendər/",
+    chinese: "搅拌机",
+    example_en: "The blender mixes fruit and milk.",
+    example_cn: "搅拌机把水果和牛奶混合在一起。",
+    image: "🥤",
+    category: "电器"
+  },
+  {
+    word: "sterilizer",
+    phonetic: "/ˈsterəlaɪzər/",
+    chinese: "消毒柜；消毒器",
+    example_en: "The sterilizer cleans the dishes.",
+    example_cn: "消毒柜给餐具消毒。",
+    image: "🧼",
+    category: "电器"
+  },
+  {
+    word: "router",
+    phonetic: "/ˈraʊtər/",
+    chinese: "路由器",
+    example_en: "The router gives us Wi-Fi.",
+    example_cn: "路由器给我们提供无线网络。",
+    image: "📶",
+    category: "电器"
+  },
+  {
+    word: "air conditioner",
+    phonetic: "/ˈer kəndɪʃənər/",
+    chinese: "空调",
+    example_en: "The air conditioner keeps the room cool.",
+    example_cn: "空调让房间保持凉爽。",
+    image: "❄️",
+    category: "电器"
+  },
+  {
+    word: "fan",
+    phonetic: "/fæn/",
+    chinese: "风扇",
+    example_en: "The fan is turning slowly.",
+    example_cn: "风扇正在慢慢转动。",
+    image: "🌀",
+    category: "电器"
+  },
+  {
+    word: "range hood",
+    phonetic: "/ˈreɪndʒ hʊd/",
+    chinese: "抽油烟机",
+    example_en: "The range hood removes smoke from the kitchen.",
+    example_cn: "抽油烟机把厨房里的油烟抽走。",
+    image: "🍳",
+    category: "电器"
+  },
+  {
+    word: "dishwasher",
+    phonetic: "/ˈdɪʃwɑːʃər/",
+    chinese: "洗碗机",
+    example_en: "The dishwasher cleans the plates.",
+    example_cn: "洗碗机清洗盘子。",
+    image: "🍽️",
+    category: "电器"
+  },
+  {
+    word: "remote control",
+    phonetic: "/rɪˈmoʊt kənˈtroʊl/",
+    chinese: "遥控器",
+    example_en: "I use the remote control to turn on the TV.",
+    example_cn: "我用遥控器打开电视。",
+    image: "🎮",
+    category: "电器"
+  },
+  {
+    word: "computer tower",
+    phonetic: "/kəmˈpjuːtər ˈtaʊər/",
+    chinese: "电脑主机",
+    example_en: "The computer tower is under the desk.",
+    example_cn: "电脑主机在书桌下面。",
+    image: "🖥️",
+    category: "电器"
+  },
+  {
+    word: "stereo",
+    phonetic: "/ˈsterioʊ/",
+    chinese: "音响",
+    example_en: "The stereo plays loud music.",
+    example_cn: "音响播放很大的音乐声。",
+    image: "🔊",
+    category: "电器"
+  },
+  {
+    word: "game controller",
+    phonetic: "/ˈɡeɪm kənˌtroʊlər/",
+    chinese: "游戏手柄",
+    example_en: "He plays games with a game controller.",
+    example_cn: "他用游戏手柄玩游戏。",
+    image: "🎮",
+    category: "电器"
+  },
+  {
+    word: "air purifier",
+    phonetic: "/ˈer ˌpjʊrɪfaɪər/",
+    chinese: "空气净化器",
+    example_en: "The air purifier makes the air cleaner.",
+    example_cn: "空气净化器让空气更干净。",
+    image: "🌬️",
+    category: "电器"
+  },
+  {
+    word: "rice cooker",
+    phonetic: "/ˈraɪs kʊkər/",
+    chinese: "电饭锅",
+    example_en: "The rice cooker cooks rice.",
+    example_cn: "电饭锅用来煮米饭。",
+    image: "🍚",
+    category: "电器"
+  },
+  {
+    word: "coffee maker",
+    phonetic: "/ˈkɔːfi ˈmeɪkər/",
+    chinese: "咖啡机",
+    example_en: "The coffee maker makes fresh coffee.",
+    example_cn: "咖啡机制作新鲜咖啡。",
+    image: "☕",
+    category: "电器"
+  },
+  {
+    word: "robot vacuum",
+    phonetic: "/ˈroʊbɑːt ˈvækjuːm/",
+    chinese: "扫地机器人",
+    example_en: "The robot vacuum cleans the floor.",
+    example_cn: "扫地机器人清洁地板。",
+    image: "🤖",
+    category: "电器"
+  },
+  {
+    word: "humidifier",
+    phonetic: "/hjuːˈmɪdɪfaɪər/",
+    chinese: "加湿器",
+    example_en: "The humidifier adds moisture to the air.",
+    example_cn: "加湿器给空气增加湿度。",
+    image: "💧",
+    category: "电器"
+  },
+  {
+    word: "radiator",
+    phonetic: "/ˈreɪdieɪtər/",
+    chinese: "暖气片；暖气炉",
+    example_en: "The radiator keeps the room warm.",
+    example_cn: "暖气片让房间保持温暖。",
+    image: "🔥",
+    category: "电器"
+  },
+  {
+    word: "furniture",
+    phonetic: "/ˈfɜːrnɪtʃər/",
+    chinese: "家具",
+    example_en: "The room has simple furniture.",
+    example_cn: "这个房间有简单的家具。",
+    image: "🪑",
+    category: "家具"
+  },
+  {
+    word: "bed",
+    phonetic: "/bed/",
+    chinese: "床",
+    example_en: "I sleep in my bed at night.",
+    example_cn: "我晚上睡在床上。",
+    image: "🛏️",
+    category: "家具"
+  },
+  {
+    word: "walk-in closet",
+    phonetic: "/ˌwɔːk ɪn ˈklɑːzɪt/",
+    chinese: "衣帽间",
+    example_en: "Her clothes are in the walk-in closet.",
+    example_cn: "她的衣服在衣帽间里。",
+    image: "👗",
+    category: "家具"
+  },
+  {
+    word: "closet",
+    phonetic: "/ˈklɑːzɪt/",
+    chinese: "衣柜",
+    example_en: "Hang your coat in the closet.",
+    example_cn: "把你的外套挂进衣柜里。",
+    image: "🚪",
+    category: "家具"
+  },
+  {
+    word: "bookshelf",
+    phonetic: "/ˈbʊkʃelf/",
+    chinese: "书柜；书架",
+    example_en: "There are many books on the bookshelf.",
+    example_cn: "书架上有很多书。",
+    image: "📚",
+    category: "家具"
+  },
+  {
+    word: "desk",
+    phonetic: "/desk/",
+    chinese: "书桌",
+    example_en: "I do my homework at my desk.",
+    example_cn: "我在书桌前做作业。",
+    image: "🪑",
+    category: "家具"
+  },
+  {
+    word: "table",
+    phonetic: "/ˈteɪbəl/",
+    chinese: "桌子",
+    example_en: "The plates are on the table.",
+    example_cn: "盘子在桌子上。",
+    image: "🪑",
+    category: "家具"
+  },
+  {
+    word: "sofa",
+    phonetic: "/ˈsoʊfə/",
+    chinese: "沙发",
+    example_en: "He sat on the sofa.",
+    example_cn: "他坐在沙发上。",
+    image: "🛋️",
+    category: "家具"
+  },
+  {
+    word: "chair",
+    phonetic: "/tʃer/",
+    chinese: "椅子",
+    example_en: "Please sit on the chair.",
+    example_cn: "请坐在椅子上。",
+    image: "🪑",
+    category: "家具"
+  },
+  {
+    word: "cupboard",
+    phonetic: "/ˈkʌbərd/",
+    chinese: "柜子；橱柜",
+    example_en: "The cups are in the cupboard.",
+    example_cn: "杯子在柜子里。",
+    image: "🗄️",
+    category: "家具"
+  },
+  {
+    word: "fish tank",
+    phonetic: "/ˈfɪʃ tæŋk/",
+    chinese: "鱼缸",
+    example_en: "There are goldfish in the fish tank.",
+    example_cn: "鱼缸里有金鱼。",
+    image: "🐠",
+    category: "家具"
+  },
+  {
+    word: "smartphone stand",
+    phonetic: "/ˈsmɑːrtfoʊn stænd/",
+    chinese: "手机支架",
+    example_en: "Put your phone on the smartphone stand.",
+    example_cn: "把手机放在手机支架上。",
+    image: "📱",
+    category: "家具"
+  },
+  {
+    word: "cushion",
+    phonetic: "/ˈkʊʃən/",
+    chinese: "坐垫；靠垫",
+    example_en: "The cushion is soft.",
+    example_cn: "这个坐垫很软。",
+    image: "🛋️",
+    category: "家具"
+  },
+  {
+    word: "throw pillow",
+    phonetic: "/ˈθroʊ ˌpɪloʊ/",
+    chinese: "靠枕；抱枕",
+    example_en: "There is a throw pillow on the sofa.",
+    example_cn: "沙发上有一个靠枕。",
+    image: "🛋️",
+    category: "家具"
+  },
+  {
+    word: "sofa cover",
+    phonetic: "/ˈsoʊfə ˈkʌvər/",
+    chinese: "沙发罩",
+    example_en: "The sofa cover keeps the sofa clean.",
+    example_cn: "沙发罩让沙发保持干净。",
+    image: "🛋️",
+    category: "家具"
+  },
+  {
+    word: "photo frame",
+    phonetic: "/ˈfoʊtoʊ freɪm/",
+    chinese: "相框",
+    example_en: "The photo frame is on the wall.",
+    example_cn: "相框挂在墙上。",
+    image: "🖼️",
+    category: "家具"
+  },
+  {
+    word: "photo album",
+    phonetic: "/ˈfoʊtoʊ ˈælbəm/",
+    chinese: "相册",
+    example_en: "We put old pictures in the photo album.",
+    example_cn: "我们把旧照片放进相册里。",
+    image: "📷",
+    category: "家具"
+  },
+  {
+    word: "curtain",
+    phonetic: "/ˈkɜːrtən/",
+    chinese: "窗帘",
+    example_en: "Open the curtain in the morning.",
+    example_cn: "早上把窗帘打开。",
+    image: "🪟",
+    category: "家具"
+  },
+  {
+    word: "ceiling",
+    phonetic: "/ˈsiːlɪŋ/",
+    chinese: "天花板",
+    example_en: "There is a light on the ceiling.",
+    example_cn: "天花板上有一盏灯。",
+    image: "💡",
+    category: "家具"
+  },
+  {
+    word: "mosquito net",
+    phonetic: "/məˈskiːtoʊ net/",
+    chinese: "蚊帐",
+    example_en: "The mosquito net keeps mosquitoes away.",
+    example_cn: "蚊帐可以挡住蚊子。",
+    image: "🛏️",
+    category: "家具"
+  },
+  {
+    word: "bed sheet",
+    phonetic: "/ˈbed ʃiːt/",
+    chinese: "床单",
+    example_en: "The bed sheet is clean and white.",
+    example_cn: "床单干净又洁白。",
+    image: "🛏️",
+    category: "家具"
+  },
+  {
+    word: "blanket",
+    phonetic: "/ˈblæŋkɪt/",
+    chinese: "毛毯；毯子",
+    example_en: "The blanket keeps me warm.",
+    example_cn: "毯子让我保持温暖。",
+    image: "🛏️",
+    category: "家具"
+  },
+  {
+    word: "switch",
+    phonetic: "/swɪtʃ/",
+    chinese: "开关",
+    example_en: "Turn off the switch before you leave.",
+    example_cn: "离开前关掉开关。",
+    image: "🔘",
+    category: "家具"
+  },
+  {
+    word: "mirror",
+    phonetic: "/ˈmɪrər/",
+    chinese: "镜子",
+    example_en: "She looked at herself in the mirror.",
+    example_cn: "她照了照镜子。",
+    image: "🪞",
+    category: "家具"
+  },
+  {
+    word: "window",
+    phonetic: "/ˈwɪndoʊ/",
+    chinese: "窗户",
+    example_en: "Open the window for fresh air.",
+    example_cn: "打开窗户通通风。",
+    image: "🪟",
+    category: "家具"
+  },
+  {
+    word: "door",
+    phonetic: "/dɔːr/",
+    chinese: "门",
+    example_en: "Please close the door.",
+    example_cn: "请关门。",
+    image: "🚪",
+    category: "家具"
+  },
+  {
+    word: "wooden floor",
+    phonetic: "/ˈwʊdən flɔːr/",
+    chinese: "木地板",
+    example_en: "The wooden floor is clean.",
+    example_cn: "木地板很干净。",
+    image: "🪵",
+    category: "家具"
+  },
+  {
+    word: "tile",
+    phonetic: "/taɪl/",
+    chinese: "瓷砖",
+    example_en: "The bathroom has white tiles.",
+    example_cn: "浴室里有白色瓷砖。",
+    image: "⬜",
+    category: "家具"
+  },
+  {
+    word: "brick",
+    phonetic: "/brɪk/",
+    chinese: "砖头",
+    example_en: "The wall is made of bricks.",
+    example_cn: "这面墙是用砖砌成的。",
+    image: "🧱",
+    category: "家具"
+  },
+  {
+    word: "wall",
+    phonetic: "/wɔːl/",
+    chinese: "墙壁",
+    example_en: "There is a picture on the wall.",
+    example_cn: "墙上有一幅画。",
+    image: "🧱",
+    category: "家具"
+  },
+  {
+    word: "room",
+    phonetic: "/ruːm/",
+    chinese: "房间",
+    example_en: "My room is small but clean.",
+    example_cn: "我的房间小但很干净。",
+    image: "🏠",
+    category: "家具"
+  },
+  {
+    word: "living room",
+    phonetic: "/ˈlɪvɪŋ ruːm/",
+    chinese: "客厅",
+    example_en: "We watch TV in the living room.",
+    example_cn: "我们在客厅看电视。",
+    image: "🛋️",
+    category: "家具"
+  },
+  {
+    word: "hall",
+    phonetic: "/hɔːl/",
+    chinese: "大厅；门厅",
+    example_en: "The hall is bright and wide.",
+    example_cn: "大厅明亮又宽敞。",
+    image: "🏛️",
+    category: "家具"
+  },
+  {
+    word: "kitchen",
+    phonetic: "/ˈkɪtʃən/",
+    chinese: "厨房",
+    example_en: "My mother cooks in the kitchen.",
+    example_cn: "我妈妈在厨房做饭。",
+    image: "🍳",
+    category: "家具"
+  },
+  {
+    word: "dining room",
+    phonetic: "/ˈdaɪnɪŋ ruːm/",
+    chinese: "餐厅",
+    example_en: "We eat dinner in the dining room.",
+    example_cn: "我们在餐厅吃晚饭。",
+    image: "🍽️",
+    category: "家具"
+  },
+  {
+    word: "washroom",
+    phonetic: "/ˈwɑːʃruːm/",
+    chinese: "厕所；洗手间",
+    example_en: "The washroom is next to the kitchen.",
+    example_cn: "洗手间在厨房旁边。",
+    image: "🚻",
+    category: "家具"
+  },
+  {
+    word: "passageway",
+    phonetic: "/ˈpæsɪdʒweɪ/",
+    chinese: "走廊；通道",
+    example_en: "The passageway leads to the bedroom.",
+    example_cn: "这条走廊通向卧室。",
+    image: "🚪",
+    category: "家具"
+  },
+  {
+    word: "laundry room",
+    phonetic: "/ˈlɔːndri ruːm/",
+    chinese: "洗衣房",
+    example_en: "The washing machine is in the laundry room.",
+    example_cn: "洗衣机在洗衣房里。",
+    image: "🧺",
+    category: "家具"
+  },
+  {
+    word: "exercise",
+    phonetic: "/ˈeksərsaɪz/",
+    chinese: "锻炼；运动",
+    example_en: "Exercise is good for your health.",
+    example_cn: "锻炼对你的健康有好处。",
+    image: "🏃",
+    category: "健身锻炼"
+  },
+  {
+    word: "workout",
+    phonetic: "/ˈwɜːrkaʊt/",
+    chinese: "锻炼；健身训练",
+    example_en: "I do a workout every morning.",
+    example_cn: "我每天早上做健身训练。",
+    image: "💪",
+    category: "健身锻炼"
+  },
+  {
+    word: "fitness",
+    phonetic: "/ˈfɪtnəs/",
+    chinese: "健身；体能",
+    example_en: "Fitness helps us stay strong.",
+    example_cn: "健身帮助我们保持强壮。",
+    image: "🏋️",
+    category: "健身锻炼"
+  },
+  {
+    word: "training",
+    phonetic: "/ˈtreɪnɪŋ/",
+    chinese: "训练",
+    example_en: "The team has training after school.",
+    example_cn: "这支队伍放学后进行训练。",
+    image: "🏃",
+    category: "健身锻炼"
+  },
+  {
+    word: "warm-up",
+    phonetic: "/ˈwɔːrm ʌp/",
+    chinese: "热身",
+    example_en: "Do a warm-up before exercise.",
+    example_cn: "运动前要做热身。",
+    image: "🤸",
+    category: "健身锻炼"
+  },
+  {
+    word: "cool-down",
+    phonetic: "/ˈkuːl daʊn/",
+    chinese: "放松；整理运动",
+    example_en: "A cool-down helps your body relax.",
+    example_cn: "放松运动能帮助身体恢复。",
+    image: "🧘",
+    category: "健身锻炼"
+  },
+  {
+    word: "stretch",
+    phonetic: "/stretʃ/",
+    chinese: "拉伸",
+    example_en: "Stretch your legs after running.",
+    example_cn: "跑步后拉伸你的腿。",
+    image: "🤸",
+    category: "健身锻炼"
+  },
+  {
+    word: "running",
+    phonetic: "/ˈrʌnɪŋ/",
+    chinese: "跑步",
+    example_en: "Running makes my body strong.",
+    example_cn: "跑步让我的身体更强壮。",
+    image: "🏃",
+    category: "健身锻炼"
+  },
+  {
+    word: "jogging",
+    phonetic: "/ˈdʒɑːɡɪŋ/",
+    chinese: "慢跑",
+    example_en: "My father goes jogging in the morning.",
+    example_cn: "我爸爸早上去慢跑。",
+    image: "🏃",
+    category: "健身锻炼"
+  },
+  {
+    word: "marathon",
+    phonetic: "/ˈmærəθɑːn/",
+    chinese: "马拉松",
+    example_en: "She finished a marathon last year.",
+    example_cn: "她去年跑完了一场马拉松。",
+    image: "🏅",
+    category: "健身锻炼"
+  },
+  {
+    word: "walking",
+    phonetic: "/ˈwɔːkɪŋ/",
+    chinese: "快走；散步",
+    example_en: "Walking after dinner is relaxing.",
+    example_cn: "晚饭后散步很放松。",
+    image: "🚶",
+    category: "健身锻炼"
+  },
+  {
+    word: "swimming",
+    phonetic: "/ˈswɪmɪŋ/",
+    chinese: "游泳",
+    example_en: "Swimming is my favorite sport.",
+    example_cn: "游泳是我最喜欢的运动。",
+    image: "🏊",
+    category: "健身锻炼"
+  },
+  {
+    word: "freestyle",
+    phonetic: "/ˈfriːstaɪl/",
+    chinese: "自由泳",
+    example_en: "He swims freestyle very fast.",
+    example_cn: "他自由泳游得很快。",
+    image: "🏊",
+    category: "健身锻炼"
+  },
+  {
+    word: "breaststroke",
+    phonetic: "/ˈbreststroʊk/",
+    chinese: "蛙泳",
+    example_en: "She is learning breaststroke.",
+    example_cn: "她正在学习蛙泳。",
+    image: "🏊",
+    category: "健身锻炼"
+  },
+  {
+    word: "butterfly stroke",
+    phonetic: "/ˈbʌtərflaɪ stroʊk/",
+    chinese: "蝶泳",
+    example_en: "The butterfly stroke is difficult.",
+    example_cn: "蝶泳很难。",
+    image: "🏊",
+    category: "健身锻炼"
+  },
+  {
+    word: "backstroke",
+    phonetic: "/ˈbækstroʊk/",
+    chinese: "仰泳",
+    example_en: "He practices backstroke in the pool.",
+    example_cn: "他在游泳池里练习仰泳。",
+    image: "🏊",
+    category: "健身锻炼"
+  },
+  {
+    word: "cycling",
+    phonetic: "/ˈsaɪklɪŋ/",
+    chinese: "骑行；骑自行车",
+    example_en: "Cycling is fun on a sunny day.",
+    example_cn: "晴天骑行很有趣。",
+    image: "🚴",
+    category: "健身锻炼"
+  },
+  {
+    word: "jump rope",
+    phonetic: "/ˈdʒʌmp roʊp/",
+    chinese: "跳绳",
+    example_en: "The children jump rope after class.",
+    example_cn: "孩子们课后跳绳。",
+    image: "🪢",
+    category: "健身锻炼"
+  },
+  {
+    word: "Zumba",
+    phonetic: "/ˈzʊmbə/",
+    chinese: "尊巴",
+    example_en: "Zumba is a fun dance workout.",
+    example_cn: "尊巴是一种有趣的舞蹈健身。",
+    image: "💃",
+    category: "健身锻炼"
+  },
+  {
+    word: "dance",
+    phonetic: "/dæns/",
+    chinese: "跳舞",
+    example_en: "They dance together after school.",
+    example_cn: "他们放学后一起跳舞。",
+    image: "💃",
+    category: "健身锻炼"
+  },
+  {
+    word: "rowing",
+    phonetic: "/ˈroʊɪŋ/",
+    chinese: "划船运动",
+    example_en: "Rowing needs strong arms.",
+    example_cn: "划船运动需要强壮的手臂。",
+    image: "🚣",
+    category: "健身锻炼"
+  },
+  {
+    word: "canoeing",
+    phonetic: "/kəˈnuːɪŋ/",
+    chinese: "划独木舟",
+    example_en: "Canoeing on the lake is exciting.",
+    example_cn: "在湖上划独木舟很刺激。",
+    image: "🛶",
+    category: "健身锻炼"
+  },
+  {
+    word: "hiking",
+    phonetic: "/ˈhaɪkɪŋ/",
+    chinese: "徒步；远足",
+    example_en: "We go hiking in the mountains.",
+    example_cn: "我们去山里徒步。",
+    image: "🥾",
+    category: "健身锻炼"
+  },
+  {
+    word: "basketball",
+    phonetic: "/ˈbæskɪtbɔːl/",
+    chinese: "篮球",
+    example_en: "He plays basketball after school.",
+    example_cn: "他放学后打篮球。",
+    image: "🏀",
+    category: "球类运动"
+  },
+  {
+    word: "soccer",
+    phonetic: "/ˈsɑːkər/",
+    chinese: "足球；英式足球",
+    example_en: "Soccer is popular around the world.",
+    example_cn: "足球在全世界都很受欢迎。",
+    image: "⚽",
+    category: "球类运动"
+  },
+  {
+    word: "rugby",
+    phonetic: "/ˈrʌɡbi/",
+    chinese: "橄榄球",
+    example_en: "Rugby players run and pass the ball.",
+    example_cn: "橄榄球运动员奔跑并传球。",
+    image: "🏉",
+    category: "球类运动"
+  },
+  {
+    word: "volleyball",
+    phonetic: "/ˈvɑːlibɔːl/",
+    chinese: "排球",
+    example_en: "We play volleyball on the playground.",
+    example_cn: "我们在操场上打排球。",
+    image: "🏐",
+    category: "球类运动"
+  },
+  {
+    word: "beach volleyball",
+    phonetic: "/ˈbiːtʃ ˈvɑːlibɔːl/",
+    chinese: "沙滩排球",
+    example_en: "They play beach volleyball by the sea.",
+    example_cn: "他们在海边打沙滩排球。",
+    image: "🏐",
+    category: "球类运动"
+  },
+  {
+    word: "tennis",
+    phonetic: "/ˈtenɪs/",
+    chinese: "网球",
+    example_en: "She plays tennis every weekend.",
+    example_cn: "她每个周末打网球。",
+    image: "🎾",
+    category: "球类运动"
+  },
+  {
+    word: "table tennis",
+    phonetic: "/ˈteɪbəl ˈtenɪs/",
+    chinese: "乒乓球",
+    example_en: "Table tennis is fast and fun.",
+    example_cn: "乒乓球又快又有趣。",
+    image: "🏓",
+    category: "球类运动"
+  },
+  {
+    word: "badminton",
+    phonetic: "/ˈbædmɪntən/",
+    chinese: "羽毛球",
+    example_en: "Badminton is easy to play in the park.",
+    example_cn: "羽毛球很适合在公园里打。",
+    image: "🏸",
+    category: "球类运动"
+  },
+  {
+    word: "baseball",
+    phonetic: "/ˈbeɪsbɔːl/",
+    chinese: "棒球",
+    example_en: "The boy hit the baseball.",
+    example_cn: "男孩击中了棒球。",
+    image: "⚾",
+    category: "球类运动"
+  },
+  {
+    word: "softball",
+    phonetic: "/ˈsɔːftbɔːl/",
+    chinese: "垒球",
+    example_en: "Softball is similar to baseball.",
+    example_cn: "垒球和棒球很相似。",
+    image: "🥎",
+    category: "球类运动"
+  },
+  {
+    word: "hockey",
+    phonetic: "/ˈhɑːki/",
+    chinese: "曲棍球",
+    example_en: "Hockey players use sticks to hit the ball.",
+    example_cn: "曲棍球运动员用球杆击球。",
+    image: "🏑",
+    category: "球类运动"
+  },
+  {
+    word: "ice hockey",
+    phonetic: "/ˈaɪs hɑːki/",
+    chinese: "冰球",
+    example_en: "Ice hockey is played on ice.",
+    example_cn: "冰球是在冰上进行的运动。",
+    image: "🏒",
+    category: "球类运动"
+  },
+  {
+    word: "golf",
+    phonetic: "/ɡɑːlf/",
+    chinese: "高尔夫",
+    example_en: "He plays golf on Sunday.",
+    example_cn: "他星期天打高尔夫。",
+    image: "⛳",
+    category: "球类运动"
+  },
+  {
+    word: "snooker",
+    phonetic: "/ˈsnuːkər/",
+    chinese: "斯诺克",
+    example_en: "Snooker is played on a large table.",
+    example_cn: "斯诺克是在一张大球桌上进行的。",
+    image: "🎱",
+    category: "球类运动"
+  },
+  {
+    word: "bowling",
+    phonetic: "/ˈboʊlɪŋ/",
+    chinese: "保龄球",
+    example_en: "We went bowling last night.",
+    example_cn: "我们昨晚去打保龄球了。",
+    image: "🎳",
+    category: "球类运动"
+  },
+  {
+    word: "handball",
+    phonetic: "/ˈhændbɔːl/",
+    chinese: "手球",
+    example_en: "Handball players throw the ball by hand.",
+    example_cn: "手球运动员用手投球。",
+    image: "🤾",
+    category: "球类运动"
+  },
+  {
+    word: "water polo",
+    phonetic: "/ˈwɔːtər ˈpoʊloʊ/",
+    chinese: "水球",
+    example_en: "Water polo is played in a pool.",
+    example_cn: "水球是在游泳池里进行的。",
+    image: "🤽",
+    category: "球类运动"
+  },
+  {
+    word: "jump",
+    phonetic: "/dʒʌmp/",
+    chinese: "跳",
+    example_en: "The boy can jump very high.",
+    example_cn: "这个男孩能跳得很高。",
+    image: "🦘",
+    category: "动作状态"
+  },
+  {
+    word: "run",
+    phonetic: "/rʌn/",
+    chinese: "跑",
+    example_en: "Run fast to catch the bus.",
+    example_cn: "快跑去赶公交车。",
+    image: "🏃",
+    category: "动作状态"
+  },
+  {
+    word: "walk",
+    phonetic: "/wɔːk/",
+    chinese: "走；步行",
+    example_en: "We walk to school every day.",
+    example_cn: "我们每天步行去学校。",
+    image: "🚶",
+    category: "动作状态"
+  },
+  {
+    word: "climb",
+    phonetic: "/klaɪm/",
+    chinese: "爬；攀登",
+    example_en: "The cat can climb the tree.",
+    example_cn: "猫会爬树。",
+    image: "🧗",
+    category: "动作状态"
+  },
+  {
+    word: "lift",
+    phonetic: "/lɪft/",
+    chinese: "举；抬",
+    example_en: "He can lift the heavy box.",
+    example_cn: "他能抬起这个重箱子。",
+    image: "🏋️",
+    category: "动作状态"
+  },
+  {
+    word: "strike",
+    phonetic: "/straɪk/",
+    chinese: "击打",
+    example_en: "The player struck the ball hard.",
+    example_cn: "运动员用力击打了球。",
+    image: "🥊",
+    category: "动作状态"
+  },
+  {
+    word: "kick",
+    phonetic: "/kɪk/",
+    chinese: "踢",
+    example_en: "He kicked the ball into the goal.",
+    example_cn: "他把球踢进了球门。",
+    image: "🦵",
+    category: "动作状态"
+  },
+  {
+    word: "pass",
+    phonetic: "/pæs/",
+    chinese: "传球；传递",
+    example_en: "Please pass the ball to me.",
+    example_cn: "请把球传给我。",
+    image: "🏀",
+    category: "动作状态"
+  },
+  {
+    word: "shoot",
+    phonetic: "/ʃuːt/",
+    chinese: "投篮；射门",
+    example_en: "He can shoot very well.",
+    example_cn: "他投篮很准。",
+    image: "🥅",
+    category: "动作状态"
+  },
+  {
+    word: "defend",
+    phonetic: "/dɪˈfend/",
+    chinese: "防守",
+    example_en: "The team must defend the goal.",
+    example_cn: "这支队伍必须防守球门。",
+    image: "🛡️",
+    category: "动作状态"
+  },
+  {
+    word: "attack",
+    phonetic: "/əˈtæk/",
+    chinese: "进攻",
+    example_en: "The players attack quickly.",
+    example_cn: "球员们快速进攻。",
+    image: "⚔️",
+    category: "动作状态"
+  },
+  {
+    word: "sprint",
+    phonetic: "/sprɪnt/",
+    chinese: "冲刺",
+    example_en: "She began to sprint near the finish line.",
+    example_cn: "她在终点线附近开始冲刺。",
+    image: "🏃",
+    category: "动作状态"
+  },
+  {
+    word: "jog",
+    phonetic: "/dʒɑːɡ/",
+    chinese: "慢跑",
+    example_en: "I jog in the park every morning.",
+    example_cn: "我每天早上在公园慢跑。",
+    image: "🏃",
+    category: "动作状态"
+  },
+  {
+    word: "stumble",
+    phonetic: "/ˈstʌmbəl/",
+    chinese: "绊倒；踉跄",
+    example_en: "He stumbled over a stone.",
+    example_cn: "他被一块石头绊了一下。",
+    image: "😵",
+    category: "动作状态"
+  },
+  {
+    word: "fall",
+    phonetic: "/fɔːl/",
+    chinese: "摔倒；落下",
+    example_en: "Be careful not to fall.",
+    example_cn: "小心不要摔倒。",
+    image: "🤕",
+    category: "动作状态"
+  },
+  {
+    word: "win",
+    phonetic: "/wɪn/",
+    chinese: "获胜；赢",
+    example_en: "Our team can win the game.",
+    example_cn: "我们队能赢得比赛。",
+    image: "🏆",
+    category: "动作状态"
+  },
+  {
+    word: "lose",
+    phonetic: "/luːz/",
+    chinese: "落败；输",
+    example_en: "Do not give up if you lose.",
+    example_cn: "输了也不要放弃。",
+    image: "😞",
+    category: "动作状态"
+  },
+  {
+    word: "draw",
+    phonetic: "/drɔː/",
+    chinese: "平局；打成平手",
+    example_en: "The game ended in a draw.",
+    example_cn: "这场比赛以平局结束。",
+    image: "🤝",
+    category: "动作状态"
+  },
+  {
+    word: "ride",
+    phonetic: "/raɪd/",
+    chinese: "骑；骑行",
+    example_en: "He can ride a bike.",
+    example_cn: "他会骑自行车。",
+    image: "🚴",
+    category: "动作状态"
+  },
+  {
+    word: "boxing",
+    phonetic: "/ˈbɑːksɪŋ/",
+    chinese: "拳击",
+    example_en: "Boxing needs strength and speed.",
+    example_cn: "拳击需要力量和速度。",
+    image: "🥊",
+    category: "运动"
+  },
+  {
+    word: "wrestling",
+    phonetic: "/ˈresəlɪŋ/",
+    chinese: "摔跤",
+    example_en: "Wrestling is a strong sport.",
+    example_cn: "摔跤是一项力量型运动。",
+    image: "🤼",
+    category: "运动"
+  },
+  {
+    word: "yoga",
+    phonetic: "/ˈjoʊɡə/",
+    chinese: "瑜伽",
+    example_en: "Yoga helps me relax.",
+    example_cn: "瑜伽帮助我放松。",
+    image: "🧘",
+    category: "运动"
+  },
+  {
+    word: "rock climbing",
+    phonetic: "/ˈrɑːk klaɪmɪŋ/",
+    chinese: "攀岩",
+    example_en: "Rock climbing needs strong hands.",
+    example_cn: "攀岩需要有力的手。",
+    image: "🧗",
+    category: "运动"
+  },
+  {
+    word: "surfing",
+    phonetic: "/ˈsɜːrfɪŋ/",
+    chinese: "冲浪",
+    example_en: "Surfing is exciting in big waves.",
+    example_cn: "在大浪中冲浪很刺激。",
+    image: "🏄",
+    category: "运动"
+  },
+  {
+    word: "roller skating",
+    phonetic: "/ˈroʊlər skeɪtɪŋ/",
+    chinese: "轮滑；溜旱冰",
+    example_en: "The girl likes roller skating.",
+    example_cn: "这个女孩喜欢轮滑。",
+    image: "🛼",
+    category: "运动"
+  },
+  {
+    word: "ice skating",
+    phonetic: "/ˈaɪs skeɪtɪŋ/",
+    chinese: "滑冰",
+    example_en: "Ice skating is fun in winter.",
+    example_cn: "冬天滑冰很有趣。",
+    image: "⛸️",
+    category: "运动"
+  },
+  {
+    word: "skiing",
+    phonetic: "/ˈskiːɪŋ/",
+    chinese: "滑雪",
+    example_en: "We go skiing in the mountains.",
+    example_cn: "我们去山里滑雪。",
+    image: "⛷️",
+    category: "运动"
+  },
+  {
+    word: "frisbee",
+    phonetic: "/ˈfrɪzbi/",
+    chinese: "飞盘",
+    example_en: "They play frisbee in the park.",
+    example_cn: "他们在公园里玩飞盘。",
+    image: "🥏",
+    category: "运动"
+  },
+  {
+    word: "kung fu",
+    phonetic: "/ˌkʌŋ ˈfuː/",
+    chinese: "功夫",
+    example_en: "He learns kung fu after school.",
+    example_cn: "他放学后学习功夫。",
+    image: "🥋",
+    category: "运动"
+  },
+  {
+    word: "fencing",
+    phonetic: "/ˈfensɪŋ/",
+    chinese: "击剑",
+    example_en: "Fencing uses a long thin sword.",
+    example_cn: "击剑使用细长的剑。",
+    image: "🤺",
+    category: "运动"
+  },
+  {
+    word: "long jump",
+    phonetic: "/ˈlɔːŋ dʒʌmp/",
+    chinese: "跳远",
+    example_en: "He won the long jump.",
+    example_cn: "他赢得了跳远比赛。",
+    image: "🏃",
+    category: "运动"
+  },
+  {
+    word: "high jump",
+    phonetic: "/ˈhaɪ dʒʌmp/",
+    chinese: "跳高",
+    example_en: "She practices the high jump.",
+    example_cn: "她练习跳高。",
+    image: "🏃",
+    category: "运动"
+  },
+  {
+    word: "weightlifting",
+    phonetic: "/ˈweɪtlɪftɪŋ/",
+    chinese: "举重",
+    example_en: "Weightlifting makes the arms strong.",
+    example_cn: "举重能让手臂更强壮。",
+    image: "🏋️",
+    category: "运动"
+  },
+  {
+    word: "squat",
+    phonetic: "/skwɑːt/",
+    chinese: "深蹲",
+    example_en: "Do ten squats every day.",
+    example_cn: "每天做十个深蹲。",
+    image: "🏋️",
+    category: "运动"
+  },
+  {
+    word: "push-up",
+    phonetic: "/ˈpʊʃ ʌp/",
+    chinese: "俯卧撑",
+    example_en: "He can do twenty push-ups.",
+    example_cn: "他能做二十个俯卧撑。",
+    image: "💪",
+    category: "运动"
+  },
+  {
+    word: "sit-up",
+    phonetic: "/ˈsɪt ʌp/",
+    chinese: "仰卧起坐",
+    example_en: "Sit-ups train the stomach muscles.",
+    example_cn: "仰卧起坐锻炼腹部肌肉。",
+    image: "💪",
+    category: "运动"
+  },
+  {
+    word: "judo",
+    phonetic: "/ˈdʒuːdoʊ/",
+    chinese: "柔道",
+    example_en: "Judo is a martial art from Japan.",
+    example_cn: "柔道是一种来自日本的武术运动。",
+    image: "🥋",
+    category: "运动"
+  },
+  {
+    word: "taekwondo",
+    phonetic: "/ˌtaɪkwɑːnˈdoʊ/",
+    chinese: "跆拳道",
+    example_en: "Taekwondo uses many kicks.",
+    example_cn: "跆拳道有很多踢腿动作。",
+    image: "🥋",
+    category: "运动"
+  },
+  {
+    word: "food",
+    phonetic: "/fuːd/",
+    chinese: "食物",
+    example_en: "We need food every day.",
+    example_cn: "我们每天都需要食物。",
+    image: "🍽️",
+    category: "食物"
+  },
+  {
+    word: "meal",
+    phonetic: "/miːl/",
+    chinese: "一餐；饭",
+    example_en: "Breakfast is my first meal of the day.",
+    example_cn: "早餐是我一天中的第一餐。",
+    image: "🍽️",
+    category: "食物"
+  },
+  {
+    word: "snack",
+    phonetic: "/snæk/",
+    chinese: "小吃；零食",
+    example_en: "I eat a snack after school.",
+    example_cn: "我放学后吃一点零食。",
+    image: "🍪",
+    category: "食物"
+  },
+  {
+    word: "breakfast",
+    phonetic: "/ˈbrekfəst/",
+    chinese: "早餐",
+    example_en: "I have eggs for breakfast.",
+    example_cn: "我早餐吃鸡蛋。",
+    image: "🍳",
+    category: "食物"
+  },
+  {
+    word: "lunch",
+    phonetic: "/lʌntʃ/",
+    chinese: "午餐",
+    example_en: "We have lunch at noon.",
+    example_cn: "我们中午吃午餐。",
+    image: "🍱",
+    category: "食物"
+  },
+  {
+    word: "dinner",
+    phonetic: "/ˈdɪnər/",
+    chinese: "晚餐",
+    example_en: "My family eats dinner together.",
+    example_cn: "我的家人一起吃晚餐。",
+    image: "🍽️",
+    category: "食物"
+  },
+  {
+    word: "midnight snack",
+    phonetic: "/ˈmɪdnaɪt snæk/",
+    chinese: "夜宵",
+    example_en: "He had a midnight snack before bed.",
+    example_cn: "他睡觉前吃了夜宵。",
+    image: "🌙",
+    category: "食物"
+  },
+  {
+    word: "fried egg",
+    phonetic: "/ˈfraɪd eɡ/",
+    chinese: "煎蛋",
+    example_en: "I like a fried egg with toast.",
+    example_cn: "我喜欢煎蛋配吐司。",
+    image: "🍳",
+    category: "食物"
+  },
+  {
+    word: "boiled egg",
+    phonetic: "/ˈbɔɪld eɡ/",
+    chinese: "水煮蛋",
+    example_en: "A boiled egg is easy to make.",
+    example_cn: "水煮蛋很容易做。",
+    image: "🥚",
+    category: "食物"
+  },
+  {
+    word: "toast",
+    phonetic: "/toʊst/",
+    chinese: "吐司",
+    example_en: "She eats toast with jam.",
+    example_cn: "她吃涂了果酱的吐司。",
+    image: "🍞",
+    category: "食物"
+  },
+  {
+    word: "bread",
+    phonetic: "/bred/",
+    chinese: "面包",
+    example_en: "The bread is soft and warm.",
+    example_cn: "这个面包又软又热。",
+    image: "🍞",
+    category: "食物"
+  },
+  {
+    word: "jam",
+    phonetic: "/dʒæm/",
+    chinese: "果酱",
+    example_en: "I put jam on my bread.",
+    example_cn: "我把果酱涂在面包上。",
+    image: "🍓",
+    category: "食物"
+  },
+  {
+    word: "sauce",
+    phonetic: "/sɔːs/",
+    chinese: "酱汁",
+    example_en: "This sauce tastes sweet.",
+    example_cn: "这个酱汁尝起来很甜。",
+    image: "🥫",
+    category: "食物"
+  },
+  {
+    word: "soup",
+    phonetic: "/suːp/",
+    chinese: "汤",
+    example_en: "The soup is hot.",
+    example_cn: "这碗汤很热。",
+    image: "🍲",
+    category: "食物"
+  },
+  {
+    word: "rice",
+    phonetic: "/raɪs/",
+    chinese: "米饭；大米",
+    example_en: "I eat rice for lunch.",
+    example_cn: "我午餐吃米饭。",
+    image: "🍚",
+    category: "食物"
+  },
+  {
+    word: "noodles",
+    phonetic: "/ˈnuːdəlz/",
+    chinese: "面条",
+    example_en: "The noodles are in the bowl.",
+    example_cn: "面条在碗里。",
+    image: "🍜",
+    category: "食物"
+  },
+  {
+    word: "cake",
+    phonetic: "/keɪk/",
+    chinese: "蛋糕",
+    example_en: "We eat cake on birthdays.",
+    example_cn: "我们生日时吃蛋糕。",
+    image: "🍰",
+    category: "食物"
+  },
+  {
+    word: "pancake",
+    phonetic: "/ˈpænkeɪk/",
+    chinese: "薄饼；煎饼",
+    example_en: "I like pancakes with honey.",
+    example_cn: "我喜欢蜂蜜煎饼。",
+    image: "🥞",
+    category: "食物"
+  },
+  {
+    word: "chips",
+    phonetic: "/tʃɪps/",
+    chinese: "薯片",
+    example_en: "Do not eat too many chips.",
+    example_cn: "不要吃太多薯片。",
+    image: "🍟",
+    category: "食物"
+  },
+  {
+    word: "cereal",
+    phonetic: "/ˈsɪriəl/",
+    chinese: "麦片",
+    example_en: "He eats cereal with milk.",
+    example_cn: "他吃牛奶麦片。",
+    image: "🥣",
+    category: "食物"
+  },
+  {
+    word: "sugar",
+    phonetic: "/ˈʃʊɡər/",
+    chinese: "白糖；糖",
+    example_en: "Please add some sugar to the tea.",
+    example_cn: "请往茶里加一点糖。",
+    image: "🍬",
+    category: "食物"
+  },
+  {
+    word: "vinegar",
+    phonetic: "/ˈvɪnɪɡər/",
+    chinese: "醋",
+    example_en: "Vinegar tastes sour.",
+    example_cn: "醋尝起来很酸。",
+    image: "🍶",
+    category: "食物"
+  },
+  {
+    word: "salt",
+    phonetic: "/sɔːlt/",
+    chinese: "盐；盐巴",
+    example_en: "Add a little salt to the soup.",
+    example_cn: "往汤里加一点盐。",
+    image: "🧂",
+    category: "食物"
+  },
+  {
+    word: "honey",
+    phonetic: "/ˈhʌni/",
+    chinese: "蜂蜜",
+    example_en: "Honey is sweet.",
+    example_cn: "蜂蜜很甜。",
+    image: "🍯",
+    category: "食物"
+  },
+  {
+    word: "pepper",
+    phonetic: "/ˈpepər/",
+    chinese: "胡椒",
+    example_en: "Pepper makes the food spicy.",
+    example_cn: "胡椒让食物有辣味。",
+    image: "🌶️",
+    category: "食物"
+  },
+  {
+    word: "salad",
+    phonetic: "/ˈsæləd/",
+    chinese: "沙拉",
+    example_en: "She eats a salad for lunch.",
+    example_cn: "她午餐吃沙拉。",
+    image: "🥗",
+    category: "食物"
+  },
+  {
+    word: "ham",
+    phonetic: "/hæm/",
+    chinese: "火腿",
+    example_en: "There is ham in the sandwich.",
+    example_cn: "三明治里有火腿。",
+    image: "🥪",
+    category: "食物"
+  },
+  {
+    word: "sausage",
+    phonetic: "/ˈsɔːsɪdʒ/",
+    chinese: "香肠；火腿肠",
+    example_en: "The sausage is hot and tasty.",
+    example_cn: "这根香肠又热又好吃。",
+    image: "🌭",
+    category: "食物"
+  },
+  {
+    word: "hamburger",
+    phonetic: "/ˈhæmbɜːrɡər/",
+    chinese: "汉堡包",
+    example_en: "He ordered a hamburger.",
+    example_cn: "他点了一个汉堡包。",
+    image: "🍔",
+    category: "食物"
+  },
+  {
+    word: "spaghetti",
+    phonetic: "/spəˈɡeti/",
+    chinese: "意大利面",
+    example_en: "Spaghetti is my favorite food.",
+    example_cn: "意大利面是我最喜欢的食物。",
+    image: "🍝",
+    category: "食物"
+  },
+  {
+    word: "pizza",
+    phonetic: "/ˈpiːtsə/",
+    chinese: "披萨",
+    example_en: "The pizza has cheese on top.",
+    example_cn: "披萨上面有奶酪。",
+    image: "🍕",
+    category: "食物"
+  },
+  {
+    word: "pudding",
+    phonetic: "/ˈpʊdɪŋ/",
+    chinese: "布丁",
+    example_en: "The pudding is soft and sweet.",
+    example_cn: "布丁又软又甜。",
+    image: "🍮",
+    category: "食物"
+  },
+  {
+    word: "pork",
+    phonetic: "/pɔːrk/",
+    chinese: "猪肉",
+    example_en: "Pork is used in many dishes.",
+    example_cn: "猪肉被用在很多菜里。",
+    image: "🥩",
+    category: "食物"
+  },
+  {
+    word: "fish",
+    phonetic: "/fɪʃ/",
+    chinese: "鱼；鱼肉",
+    example_en: "Fish is good for dinner.",
+    example_cn: "晚餐吃鱼不错。",
+    image: "🐟",
+    category: "食物"
+  },
+  {
+    word: "chicken",
+    phonetic: "/ˈtʃɪkɪn/",
+    chinese: "鸡肉；鸡",
+    example_en: "We had chicken for dinner.",
+    example_cn: "我们晚餐吃了鸡肉。",
+    image: "🍗",
+    category: "食物"
+  },
+  {
+    word: "mutton",
+    phonetic: "/ˈmʌtən/",
+    chinese: "羊肉",
+    example_en: "Mutton is popular in hot pot.",
+    example_cn: "羊肉在火锅里很受欢迎。",
+    image: "🥩",
+    category: "食物"
+  },
+  {
+    word: "beef",
+    phonetic: "/biːf/",
+    chinese: "牛肉",
+    example_en: "Beef noodles taste good.",
+    example_cn: "牛肉面很好吃。",
+    image: "🥩",
+    category: "食物"
+  },
+  {
+    word: "steak",
+    phonetic: "/steɪk/",
+    chinese: "牛排",
+    example_en: "He ordered a steak.",
+    example_cn: "他点了一份牛排。",
+    image: "🥩",
+    category: "食物"
+  },
+  {
+    word: "cola",
+    phonetic: "/ˈkoʊlə/",
+    chinese: "可乐",
+    example_en: "Cola is a sweet drink.",
+    example_cn: "可乐是一种甜饮料。",
+    image: "🥤",
+    category: "食物"
+  },
+  {
+    word: "juice",
+    phonetic: "/dʒuːs/",
+    chinese: "果汁",
+    example_en: "I like orange juice.",
+    example_cn: "我喜欢橙汁。",
+    image: "🧃",
+    category: "食物"
+  },
+  {
+    word: "lemonade",
+    phonetic: "/ˌleməˈneɪd/",
+    chinese: "柠檬水",
+    example_en: "Lemonade tastes sweet and sour.",
+    example_cn: "柠檬水尝起来酸酸甜甜。",
+    image: "🍋",
+    category: "食物"
+  },
+  {
+    word: "black tea",
+    phonetic: "/ˌblæk ˈtiː/",
+    chinese: "红茶",
+    example_en: "My mother drinks black tea in the afternoon.",
+    example_cn: "我妈妈下午喝红茶。",
+    image: "🍵",
+    category: "食物"
+  },
+  {
+    word: "green tea",
+    phonetic: "/ˌɡriːn ˈtiː/",
+    chinese: "绿茶",
+    example_en: "Green tea smells fresh.",
+    example_cn: "绿茶闻起来很清新。",
+    image: "🍵",
+    category: "食物"
+  },
+  {
+    word: "coffee",
+    phonetic: "/ˈkɔːfi/",
+    chinese: "咖啡",
+    example_en: "He drinks coffee in the morning.",
+    example_cn: "他早上喝咖啡。",
+    image: "☕",
+    category: "食物"
+  },
+  {
+    word: "milk tea",
+    phonetic: "/ˌmɪlk ˈtiː/",
+    chinese: "奶茶",
+    example_en: "She bought a cup of milk tea.",
+    example_cn: "她买了一杯奶茶。",
+    image: "🧋",
+    category: "食物"
+  },
+  {
+    word: "Sprite",
+    phonetic: "/spraɪt/",
+    chinese: "雪碧",
+    example_en: "Sprite is a fizzy drink.",
+    example_cn: "雪碧是一种汽水。",
+    image: "🥤",
+    category: "食物"
+  },
+  {
+    word: "mineral water",
+    phonetic: "/ˈmɪnərəl ˈwɔːtər/",
+    chinese: "矿泉水",
+    example_en: "I bought a bottle of mineral water.",
+    example_cn: "我买了一瓶矿泉水。",
+    image: "💧",
+    category: "食物"
+  },
+  {
+    word: "boiled water",
+    phonetic: "/ˈbɔɪld ˈwɔːtər/",
+    chinese: "开水；热水",
+    example_en: "Please drink some boiled water.",
+    example_cn: "请喝一点开水。",
+    image: "♨️",
+    category: "食物"
+  },
+  {
+    word: "jelly",
+    phonetic: "/ˈdʒeli/",
+    chinese: "果冻",
+    example_en: "The jelly is sweet and soft.",
+    example_cn: "果冻又甜又软。",
+    image: "🍮",
+    category: "食物"
+  },
+  {
+    word: "soy milk",
+    phonetic: "/ˌsɔɪ ˈmɪlk/",
+    chinese: "豆浆",
+    example_en: "I drink soy milk for breakfast.",
+    example_cn: "我早餐喝豆浆。",
+    image: "🥛",
+    category: "食物"
+  },
+  {
+    word: "milk",
+    phonetic: "/mɪlk/",
+    chinese: "牛奶",
+    example_en: "Milk is good for children.",
+    example_cn: "牛奶对孩子有好处。",
+    image: "🥛",
+    category: "食物"
+  },
+  {
+    word: "ice cream",
+    phonetic: "/ˈaɪs kriːm/",
+    chinese: "冰淇淋",
+    example_en: "The ice cream is cold and sweet.",
+    example_cn: "冰淇淋又冷又甜。",
+    image: "🍦",
+    category: "食物"
+  },
+  {
+    word: "waffle",
+    phonetic: "/ˈwɑːfəl/",
+    chinese: "华夫饼",
+    example_en: "A waffle tastes good with honey.",
+    example_cn: "华夫饼配蜂蜜很好吃。",
+    image: "🧇",
+    category: "食物"
+  },
+  {
+    word: "fried chicken",
+    phonetic: "/ˈfraɪd ˈtʃɪkɪn/",
+    chinese: "炸鸡",
+    example_en: "Fried chicken is crispy.",
+    example_cn: "炸鸡很酥脆。",
+    image: "🍗",
+    category: "食物"
+  },
+  {
+    word: "French fries",
+    phonetic: "/ˌfrentʃ ˈfraɪz/",
+    chinese: "薯条",
+    example_en: "French fries are made from potatoes.",
+    example_cn: "薯条是用土豆做的。",
+    image: "🍟",
+    category: "食物"
+  },
+  {
+    word: "sushi",
+    phonetic: "/ˈsuːʃi/",
+    chinese: "寿司",
+    example_en: "Sushi is a Japanese food.",
+    example_cn: "寿司是一种日本食物。",
+    image: "🍣",
+    category: "食物"
+  },
+  {
+    word: "salmon",
+    phonetic: "/ˈsæmən/",
+    chinese: "三文鱼",
+    example_en: "Salmon is often used in sushi.",
+    example_cn: "三文鱼常被用来做寿司。",
+    image: "🐟",
+    category: "食物"
+  },
+  {
+    word: "mashed potato",
+    phonetic: "/ˌmæʃt pəˈteɪtoʊ/",
+    chinese: "土豆泥",
+    example_en: "Mashed potato is soft and warm.",
+    example_cn: "土豆泥又软又热。",
+    image: "🥔",
+    category: "食物"
+  },
+  {
+    word: "tuna sushi",
+    phonetic: "/ˈtuːnə ˈsuːʃi/",
+    chinese: "金枪鱼寿司",
+    example_en: "Tuna sushi is popular in sushi restaurants.",
+    example_cn: "金枪鱼寿司在寿司店里很受欢迎。",
+    image: "🍣",
+    category: "食物"
+  },
+  {
+    word: "sashimi",
+    phonetic: "/sɑːˈʃiːmi/",
+    chinese: "生鱼片；刺身",
+    example_en: "Sashimi is fresh raw fish.",
+    example_cn: "刺身是新鲜的生鱼片。",
+    image: "🍣",
+    category: "食物"
+  },
+  {
+    word: "father",
+    phonetic: "/ˈfɑːðər/",
+    chinese: "父亲；爸爸",
+    example_en: "My father drives me to school.",
+    example_cn: "我父亲开车送我去学校。",
+    image: "👨",
+    category: "亲属称谓"
+  },
+  {
+    word: "daddy",
+    phonetic: "/ˈdædi/",
+    chinese: "爸爸",
+    example_en: "Daddy is reading a book to me.",
+    example_cn: "爸爸正在给我读书。",
+    image: "👨",
+    category: "亲属称谓"
+  },
+  {
+    word: "mother",
+    phonetic: "/ˈmʌðər/",
+    chinese: "母亲；妈妈",
+    example_en: "My mother cooks dinner for us.",
+    example_cn: "我妈妈给我们做晚饭。",
+    image: "👩",
+    category: "亲属称谓"
+  },
+  {
+    word: "mommy",
+    phonetic: "/ˈmɑːmi/",
+    chinese: "妈妈",
+    example_en: "Mommy gives me a hug.",
+    example_cn: "妈妈给了我一个拥抱。",
+    image: "👩",
+    category: "亲属称谓"
+  },
+  {
+    word: "sister",
+    phonetic: "/ˈsɪstər/",
+    chinese: "姐妹；姐姐；妹妹",
+    example_en: "My sister likes drawing.",
+    example_cn: "我的姐姐喜欢画画。",
+    image: "👧",
+    category: "亲属称谓"
+  },
+  {
+    word: "brother",
+    phonetic: "/ˈbrʌðər/",
+    chinese: "兄弟；哥哥；弟弟",
+    example_en: "My brother plays soccer after school.",
+    example_cn: "我的哥哥放学后踢足球。",
+    image: "👦",
+    category: "亲属称谓"
+  },
+  {
+    word: "grandpa",
+    phonetic: "/ˈɡrænpɑː/",
+    chinese: "爷爷；外公",
+    example_en: "Grandpa tells me a story.",
+    example_cn: "爷爷给我讲了一个故事。",
+    image: "👴",
+    category: "亲属称谓"
+  },
+  {
+    word: "grandma",
+    phonetic: "/ˈɡrænmɑː/",
+    chinese: "奶奶；外婆",
+    example_en: "Grandma makes soup for me.",
+    example_cn: "奶奶给我做汤。",
+    image: "👵",
+    category: "亲属称谓"
+  },
+  {
+    word: "cousin",
+    phonetic: "/ˈkʌzən/",
+    chinese: "堂兄弟姐妹；表兄弟姐妹",
+    example_en: "My cousin comes to visit us.",
+    example_cn: "我的表哥来拜访我们。",
+    image: "🧒",
+    category: "亲属称谓"
+  },
+  {
+    word: "uncle",
+    phonetic: "/ˈʌŋkəl/",
+    chinese: "叔叔；伯伯；舅舅；姑父；姨父",
+    example_en: "My uncle works in a hospital.",
+    example_cn: "我叔叔在医院工作。",
+    image: "👨",
+    category: "亲属称谓"
+  },
+  {
+    word: "aunt",
+    phonetic: "/ænt/",
+    chinese: "阿姨；姑姑；姨妈；伯母；舅妈",
+    example_en: "My aunt gives me a gift.",
+    example_cn: "我阿姨给了我一份礼物。",
+    image: "👩",
+    category: "亲属称谓"
+  },
+  {
+    word: "son",
+    phonetic: "/sʌn/",
+    chinese: "儿子",
+    example_en: "Their son is five years old.",
+    example_cn: "他们的儿子五岁了。",
+    image: "👦",
+    category: "亲属称谓"
+  },
+  {
+    word: "daughter",
+    phonetic: "/ˈdɔːtər/",
+    chinese: "女儿",
+    example_en: "Her daughter likes music.",
+    example_cn: "她的女儿喜欢音乐。",
+    image: "👧",
+    category: "亲属称谓"
+  },
+  {
+    word: "parent",
+    phonetic: "/ˈperənt/",
+    chinese: "父亲或母亲；家长",
+    example_en: "Each parent should sign the form.",
+    example_cn: "每位家长都应该签这张表。",
+    image: "👪",
+    category: "亲属称谓"
+  },
+  {
+    word: "grandparent",
+    phonetic: "/ˈɡrænperənt/",
+    chinese: "祖父；祖母；外祖父；外祖母",
+    example_en: "My grandparent lives in the countryside.",
+    example_cn: "我的祖辈住在乡下。",
+    image: "👴",
+    category: "亲属称谓"
+  },
+  {
+    word: "teacher",
+    phonetic: "/ˈtiːtʃər/",
+    chinese: "老师",
+    example_en: "The teacher writes on the board.",
+    example_cn: "老师在黑板上写字。",
+    image: "👩‍🏫",
+    category: "人物职业"
+  },
+  {
+    word: "doctor",
+    phonetic: "/ˈdɑːktər/",
+    chinese: "医生",
+    example_en: "The doctor helps sick people.",
+    example_cn: "医生帮助生病的人。",
+    image: "👨‍⚕️",
+    category: "人物职业"
+  },
+  {
+    word: "dentist",
+    phonetic: "/ˈdentɪst/",
+    chinese: "牙医",
+    example_en: "The dentist checks my teeth.",
+    example_cn: "牙医检查我的牙齿。",
+    image: "🦷",
+    category: "人物职业"
+  },
+  {
+    word: "police officer",
+    phonetic: "/pəˈliːs ˈɔːfɪsər/",
+    chinese: "警察",
+    example_en: "The police officer helps people cross the road.",
+    example_cn: "警察帮助人们过马路。",
+    image: "👮",
+    category: "人物职业"
+  },
+  {
+    word: "chef",
+    phonetic: "/ʃef/",
+    chinese: "厨师",
+    example_en: "The chef cooks delicious food.",
+    example_cn: "厨师做出美味的食物。",
+    image: "👨‍🍳",
+    category: "人物职业"
+  },
+  {
+    word: "driver",
+    phonetic: "/ˈdraɪvər/",
+    chinese: "司机",
+    example_en: "The driver stops the bus.",
+    example_cn: "司机停下了公交车。",
+    image: "🚗",
+    category: "人物职业"
+  },
+  {
+    word: "shopkeeper",
+    phonetic: "/ˈʃɑːpkiːpər/",
+    chinese: "商店店主",
+    example_en: "The shopkeeper sells toys.",
+    example_cn: "商店店主卖玩具。",
+    image: "🏪",
+    category: "人物职业"
+  },
+  {
+    word: "salesperson",
+    phonetic: "/ˈseɪlzˌpɜːrsən/",
+    chinese: "售货员；销售员",
+    example_en: "The salesperson shows me a new phone.",
+    example_cn: "售货员给我看了一部新手机。",
+    image: "🛍️",
+    category: "人物职业"
+  },
+  {
+    word: "actor",
+    phonetic: "/ˈæktər/",
+    chinese: "男演员；演员",
+    example_en: "The actor is in a movie.",
+    example_cn: "这个男演员出演了一部电影。",
+    image: "🎭",
+    category: "人物职业"
+  },
+  {
+    word: "actress",
+    phonetic: "/ˈæktrəs/",
+    chinese: "女演员",
+    example_en: "The actress sings in the show.",
+    example_cn: "这位女演员在节目里唱歌。",
+    image: "🎭",
+    category: "人物职业"
+  },
+  {
+    word: "dancer",
+    phonetic: "/ˈdænsər/",
+    chinese: "舞者",
+    example_en: "The dancer moves beautifully.",
+    example_cn: "这位舞者跳得很美。",
+    image: "💃",
+    category: "人物职业"
+  },
+  {
+    word: "writer",
+    phonetic: "/ˈraɪtər/",
+    chinese: "作家；作者",
+    example_en: "The writer writes stories for children.",
+    example_cn: "这位作家为孩子们写故事。",
+    image: "✍️",
+    category: "人物职业"
+  },
+  {
+    word: "postman",
+    phonetic: "/ˈpoʊstmən/",
+    chinese: "邮递员",
+    example_en: "The postman brings letters to our house.",
+    example_cn: "邮递员把信送到我们家。",
+    image: "📮",
+    category: "人物职业"
+  },
+  {
+    word: "painter",
+    phonetic: "/ˈpeɪntər/",
+    chinese: "画家；油漆工",
+    example_en: "The painter paints a beautiful flower.",
+    example_cn: "画家画了一朵漂亮的花。",
+    image: "🎨",
+    category: "人物职业"
+  },
+  {
+    word: "director",
+    phonetic: "/dəˈrektər/",
+    chinese: "导演；负责人",
+    example_en: "The director makes a movie.",
+    example_cn: "导演拍摄了一部电影。",
+    image: "🎬",
+    category: "人物职业"
+  },
+  {
+    word: "firefighter",
+    phonetic: "/ˈfaɪərfaɪtər/",
+    chinese: "消防员",
+    example_en: "The firefighter puts out the fire.",
+    example_cn: "消防员扑灭了火。",
+    image: "👨‍🚒",
+    category: "人物职业"
+  },
+  {
+    word: "worker",
+    phonetic: "/ˈwɜːrkər/",
+    chinese: "工人",
+    example_en: "The worker builds a house.",
+    example_cn: "工人建造房子。",
+    image: "👷",
+    category: "人物职业"
+  },
+  {
+    word: "farmer",
+    phonetic: "/ˈfɑːrmər/",
+    chinese: "农民",
+    example_en: "The farmer grows vegetables.",
+    example_cn: "农民种蔬菜。",
+    image: "👨‍🌾",
+    category: "人物职业"
+  },
+  {
+    word: "waiter",
+    phonetic: "/ˈweɪtər/",
+    chinese: "男服务员；服务员",
+    example_en: "The waiter brings us water.",
+    example_cn: "服务员给我们端来水。",
+    image: "🍽️",
+    category: "人物职业"
+  },
+  {
+    word: "waitress",
+    phonetic: "/ˈweɪtrəs/",
+    chinese: "女服务员",
+    example_en: "The waitress takes our order.",
+    example_cn: "女服务员为我们点餐。",
+    image: "🍽️",
+    category: "人物职业"
+  },
+  {
+    word: "singer",
+    phonetic: "/ˈsɪŋər/",
+    chinese: "歌手",
+    example_en: "The singer sings on the stage.",
+    example_cn: "歌手在舞台上唱歌。",
+    image: "🎤",
+    category: "人物职业"
+  },
+  {
+    word: "carpenter",
+    phonetic: "/ˈkɑːrpəntər/",
+    chinese: "木匠",
+    example_en: "The carpenter makes a wooden chair.",
+    example_cn: "木匠做了一把木椅子。",
+    image: "🪚",
+    category: "人物职业"
+  },
+  {
+    word: "astronaut",
+    phonetic: "/ˈæstrənɔːt/",
+    chinese: "宇航员",
+    example_en: "The astronaut works in space.",
+    example_cn: "宇航员在太空工作。",
+    image: "👨‍🚀",
+    category: "人物职业"
+  },
+  {
+    word: "referee",
+    phonetic: "/ˌrefəˈriː/",
+    chinese: "裁判",
+    example_en: "The referee watches the game carefully.",
+    example_cn: "裁判认真观看比赛。",
+    image: "🧑‍⚖️",
+    category: "人物职业"
+  },
+  {
+    word: "lawyer",
+    phonetic: "/ˈlɔːjər/",
+    chinese: "律师",
+    example_en: "The lawyer works in a court.",
+    example_cn: "律师在法庭工作。",
+    image: "⚖️",
+    category: "人物职业"
+  },
+  {
+    word: "artist",
+    phonetic: "/ˈɑːrtɪst/",
+    chinese: "艺术家",
+    example_en: "The artist draws a picture.",
+    example_cn: "艺术家画了一幅画。",
+    image: "🎨",
+    category: "人物职业"
+  },
+  {
+    word: "butcher",
+    phonetic: "/ˈbʊtʃər/",
+    chinese: "屠夫；肉贩",
+    example_en: "The butcher sells meat.",
+    example_cn: "肉贩卖肉。",
+    image: "🥩",
+    category: "人物职业"
+  },
+  {
+    word: "officer",
+    phonetic: "/ˈɔːfɪsər/",
+    chinese: "官员；军官；警官",
+    example_en: "The officer wears a uniform.",
+    example_cn: "这位官员穿着制服。",
+    image: "👮",
+    category: "人物职业"
+  },
+  {
+    word: "engineer",
+    phonetic: "/ˌendʒɪˈnɪr/",
+    chinese: "工程师",
+    example_en: "The engineer designs a bridge.",
+    example_cn: "工程师设计了一座桥。",
+    image: "👷",
+    category: "人物职业"
+  },
+  {
+    word: "accountant",
+    phonetic: "/əˈkaʊntənt/",
+    chinese: "会计",
+    example_en: "The accountant checks the money.",
+    example_cn: "会计核对账目。",
+    image: "🧮",
+    category: "人物职业"
+  },
+  {
+    word: "soldier",
+    phonetic: "/ˈsoʊldʒər/",
+    chinese: "士兵",
+    example_en: "The soldier protects the country.",
+    example_cn: "士兵保卫国家。",
+    image: "🪖",
+    category: "人物职业"
+  },
+  {
+    word: "chairman",
+    phonetic: "/ˈtʃermən/",
+    chinese: "主席；董事长",
+    example_en: "The chairman speaks at the meeting.",
+    example_cn: "主席在会议上讲话。",
+    image: "👔",
+    category: "人物职业"
+  },
+  {
+    word: "pilot",
+    phonetic: "/ˈpaɪlət/",
+    chinese: "飞行员",
+    example_en: "The pilot flies the plane.",
+    example_cn: "飞行员驾驶飞机。",
+    image: "👨‍✈️",
+    category: "人物职业"
+  },
+  {
+    word: "manager",
+    phonetic: "/ˈmænɪdʒər/",
+    chinese: "经理",
+    example_en: "The manager works in an office.",
+    example_cn: "经理在办公室工作。",
+    image: "👔",
+    category: "人物职业"
+  },
+  {
+    word: "boss",
+    phonetic: "/bɔːs/",
+    chinese: "老板",
+    example_en: "The boss talks to the workers.",
+    example_cn: "老板和工人们谈话。",
+    image: "💼",
+    category: "人物职业"
+  },
+  {
+    word: "businessman",
+    phonetic: "/ˈbɪznəsmæn/",
+    chinese: "商人；企业家",
+    example_en: "The businessman travels for work.",
+    example_cn: "这位商人因工作出差。",
+    image: "💼",
+    category: "人物职业"
+  },
+  {
+    word: "YouTuber",
+    phonetic: "/ˈjuːtuːbər/",
+    chinese: "视频博主；油管博主",
+    example_en: "The YouTuber makes videos online.",
+    example_cn: "这个视频博主在网上制作视频。",
+    image: "🎥",
+    category: "人物职业"
+  },
+  {
+    word: "athlete",
+    phonetic: "/ˈæθliːt/",
+    chinese: "运动员",
+    example_en: "The athlete trains every day.",
+    example_cn: "运动员每天训练。",
+    image: "🏃",
+    category: "人物职业"
+  },
+  {
+    word: "socks",
+    phonetic: "/sɑːks/",
+    chinese: "袜子",
+    example_en: "I wear clean socks every day.",
+    example_cn: "我每天穿干净的袜子。",
+    image: "🧦",
+    category: "服饰"
+  },
+  {
+    word: "pants",
+    phonetic: "/pænts/",
+    chinese: "裤子",
+    example_en: "These pants are too long for me.",
+    example_cn: "这条裤子对我来说太长了。",
+    image: "👖",
+    category: "服饰"
+  },
+  {
+    word: "clothes",
+    phonetic: "/kloʊðz/",
+    chinese: "衣服",
+    example_en: "Put your clothes in the closet.",
+    example_cn: "把你的衣服放进衣柜里。",
+    image: "👕",
+    category: "服饰"
+  },
+  {
+    word: "T-shirt",
+    phonetic: "/ˈtiː ʃɜːrt/",
+    chinese: "T恤",
+    example_en: "He wears a white T-shirt.",
+    example_cn: "他穿着一件白色T恤。",
+    image: "👕",
+    category: "服饰"
+  },
+  {
+    word: "shirt",
+    phonetic: "/ʃɜːrt/",
+    chinese: "衬衫",
+    example_en: "My father wears a blue shirt.",
+    example_cn: "我爸爸穿着一件蓝色衬衫。",
+    image: "👔",
+    category: "服饰"
+  },
+  {
+    word: "vest",
+    phonetic: "/vest/",
+    chinese: "背心",
+    example_en: "He wears a vest under his shirt.",
+    example_cn: "他在衬衫里面穿了一件背心。",
+    image: "🎽",
+    category: "服饰"
+  },
+  {
+    word: "jeans",
+    phonetic: "/dʒiːnz/",
+    chinese: "牛仔裤",
+    example_en: "She likes wearing jeans.",
+    example_cn: "她喜欢穿牛仔裤。",
+    image: "👖",
+    category: "服饰"
+  },
+  {
+    word: "tights",
+    phonetic: "/taɪts/",
+    chinese: "紧身裤袜",
+    example_en: "She wears tights in winter.",
+    example_cn: "她冬天穿紧身裤袜。",
+    image: "🧦",
+    category: "服饰"
+  },
+  {
+    word: "shorts",
+    phonetic: "/ʃɔːrts/",
+    chinese: "短裤",
+    example_en: "I wear shorts in summer.",
+    example_cn: "我夏天穿短裤。",
+    image: "🩳",
+    category: "服饰"
+  },
+  {
+    word: "skirt",
+    phonetic: "/skɜːrt/",
+    chinese: "短裙；裙子",
+    example_en: "She wears a red skirt.",
+    example_cn: "她穿着一条红裙子。",
+    image: "👗",
+    category: "服饰"
+  },
+  {
+    word: "dress",
+    phonetic: "/dres/",
+    chinese: "连衣裙",
+    example_en: "The dress is beautiful.",
+    example_cn: "这条连衣裙很漂亮。",
+    image: "👗",
+    category: "服饰"
+  },
+  {
+    word: "scarf",
+    phonetic: "/skɑːrf/",
+    chinese: "围巾",
+    example_en: "She wears a scarf around her neck.",
+    example_cn: "她脖子上围着一条围巾。",
+    image: "🧣",
+    category: "服饰"
+  },
+  {
+    word: "hoodie",
+    phonetic: "/ˈhʊdi/",
+    chinese: "卫衣；连帽衫",
+    example_en: "He wears a black hoodie.",
+    example_cn: "他穿着一件黑色卫衣。",
+    image: "🧥",
+    category: "服饰"
+  },
+  {
+    word: "jacket",
+    phonetic: "/ˈdʒækɪt/",
+    chinese: "夹克",
+    example_en: "Take your jacket when it is cold.",
+    example_cn: "天气冷的时候带上你的夹克。",
+    image: "🧥",
+    category: "服饰"
+  },
+  {
+    word: "coat",
+    phonetic: "/koʊt/",
+    chinese: "外套；大衣",
+    example_en: "This coat keeps me warm.",
+    example_cn: "这件外套让我保持温暖。",
+    image: "🧥",
+    category: "服饰"
+  },
+  {
+    word: "windbreaker",
+    phonetic: "/ˈwɪndbreɪkər/",
+    chinese: "风衣；防风夹克",
+    example_en: "A windbreaker protects me from the wind.",
+    example_cn: "风衣可以帮我挡风。",
+    image: "🧥",
+    category: "服饰"
+  },
+  {
+    word: "down coat",
+    phonetic: "/ˈdaʊn koʊt/",
+    chinese: "羽绒服",
+    example_en: "I wear a down coat in winter.",
+    example_cn: "我冬天穿羽绒服。",
+    image: "🧥",
+    category: "服饰"
+  },
+  {
+    word: "shoes",
+    phonetic: "/ʃuːz/",
+    chinese: "鞋子",
+    example_en: "Put on your shoes before going out.",
+    example_cn: "出门前穿上你的鞋子。",
+    image: "👞",
+    category: "服饰"
+  },
+  {
+    word: "sneakers",
+    phonetic: "/ˈsniːkərz/",
+    chinese: "运动鞋",
+    example_en: "He wears sneakers for running.",
+    example_cn: "他跑步时穿运动鞋。",
+    image: "👟",
+    category: "服饰"
+  },
+  {
+    word: "boots",
+    phonetic: "/buːts/",
+    chinese: "靴子",
+    example_en: "These boots are good for rainy days.",
+    example_cn: "这双靴子适合雨天穿。",
+    image: "🥾",
+    category: "服饰"
+  },
+  {
+    word: "sandals",
+    phonetic: "/ˈsændəlz/",
+    chinese: "凉鞋",
+    example_en: "She wears sandals in summer.",
+    example_cn: "她夏天穿凉鞋。",
+    image: "🩴",
+    category: "服饰"
+  },
+  {
+    word: "sweater",
+    phonetic: "/ˈswetər/",
+    chinese: "毛衣",
+    example_en: "This sweater is soft and warm.",
+    example_cn: "这件毛衣又软又暖和。",
+    image: "🧶",
+    category: "服饰"
+  },
+  {
+    word: "sleeve",
+    phonetic: "/sliːv/",
+    chinese: "袖子；袖口",
+    example_en: "The sleeve of my shirt is wet.",
+    example_cn: "我衬衫的袖子湿了。",
+    image: "👕",
+    category: "服饰"
+  },
+  {
+    word: "bra",
+    phonetic: "/brɑː/",
+    chinese: "胸罩",
+    example_en: "A bra is a kind of underwear.",
+    example_cn: "胸罩是一种内衣。",
+    image: "👙",
+    category: "服饰"
+  },
+  {
+    word: "underpants",
+    phonetic: "/ˈʌndərpænts/",
+    chinese: "内裤",
+    example_en: "Pack clean underpants for the trip.",
+    example_cn: "旅行时带上干净的内裤。",
+    image: "🩲",
+    category: "服饰"
+  },
+  {
+    word: "underwear",
+    phonetic: "/ˈʌndərwer/",
+    chinese: "内衣",
+    example_en: "Underwear should be clean and comfortable.",
+    example_cn: "内衣应该干净舒适。",
+    image: "🩲",
+    category: "服饰"
+  },
+  {
+    word: "stockings",
+    phonetic: "/ˈstɑːkɪŋz/",
+    chinese: "长袜；丝袜",
+    example_en: "She wears stockings with her dress.",
+    example_cn: "她穿连衣裙时搭配长袜。",
+    image: "🧦",
+    category: "服饰"
+  },
+  {
+    word: "slippers",
+    phonetic: "/ˈslɪpərz/",
+    chinese: "拖鞋",
+    example_en: "I wear slippers at home.",
+    example_cn: "我在家穿拖鞋。",
+    image: "🩴",
+    category: "服饰"
+  },
+  {
+    word: "leather shoes",
+    phonetic: "/ˈleðər ʃuːz/",
+    chinese: "皮鞋",
+    example_en: "He wears leather shoes to work.",
+    example_cn: "他上班穿皮鞋。",
+    image: "👞",
+    category: "服饰"
+  },
+  {
+    word: "high-heeled shoes",
+    phonetic: "/ˌhaɪ hiːld ˈʃuːz/",
+    chinese: "高跟鞋",
+    example_en: "She wears high-heeled shoes to the party.",
+    example_cn: "她穿高跟鞋去参加聚会。",
+    image: "👠",
+    category: "服饰"
+  },
+  {
+    word: "pajamas",
+    phonetic: "/pəˈdʒɑːməz/",
+    chinese: "睡衣",
+    example_en: "I put on my pajamas before bed.",
+    example_cn: "我睡觉前穿上睡衣。",
+    image: "🛌",
+    category: "服饰"
+  },
+  {
+    word: "tie",
+    phonetic: "/taɪ/",
+    chinese: "领带",
+    example_en: "He wears a tie with his suit.",
+    example_cn: "他穿西装时打领带。",
+    image: "👔",
+    category: "穿搭"
+  },
+  {
+    word: "handbag",
+    phonetic: "/ˈhændbæɡ/",
+    chinese: "手提包",
+    example_en: "She carries a handbag.",
+    example_cn: "她提着一个手提包。",
+    image: "👜",
+    category: "穿搭"
+  },
+  {
+    word: "backpack",
+    phonetic: "/ˈbækpæk/",
+    chinese: "背包",
+    example_en: "My backpack is full of books.",
+    example_cn: "我的背包里装满了书。",
+    image: "🎒",
+    category: "穿搭"
+  },
+  {
+    word: "schoolbag",
+    phonetic: "/ˈskuːlbæɡ/",
+    chinese: "书包",
+    example_en: "The schoolbag is on the chair.",
+    example_cn: "书包在椅子上。",
+    image: "🎒",
+    category: "穿搭"
+  },
+  {
+    word: "wallet",
+    phonetic: "/ˈwɑːlɪt/",
+    chinese: "钱包",
+    example_en: "He puts money in his wallet.",
+    example_cn: "他把钱放进钱包里。",
+    image: "👛",
+    category: "穿搭"
+  },
+  {
+    word: "briefcase",
+    phonetic: "/ˈbriːfkeɪs/",
+    chinese: "公文包",
+    example_en: "The manager carries a briefcase.",
+    example_cn: "经理提着一个公文包。",
+    image: "💼",
+    category: "穿搭"
+  },
+  {
+    word: "suitcase",
+    phonetic: "/ˈsuːtkeɪs/",
+    chinese: "行李箱",
+    example_en: "Pack your clothes in the suitcase.",
+    example_cn: "把你的衣服装进行李箱。",
+    image: "🧳",
+    category: "穿搭"
+  },
+  {
+    word: "shoulder bag",
+    phonetic: "/ˈʃoʊldər bæɡ/",
+    chinese: "肩包",
+    example_en: "She wears a shoulder bag.",
+    example_cn: "她背着一个肩包。",
+    image: "👜",
+    category: "穿搭"
+  },
+  {
+    word: "mitten",
+    phonetic: "/ˈmɪtən/",
+    chinese: "连指手套",
+    example_en: "The child wears a red mitten.",
+    example_cn: "这个孩子戴着一只红色连指手套。",
+    image: "🧤",
+    category: "穿搭"
+  },
+  {
+    word: "gloves",
+    phonetic: "/ɡlʌvz/",
+    chinese: "手套",
+    example_en: "Wear gloves when it is cold.",
+    example_cn: "天冷的时候戴手套。",
+    image: "🧤",
+    category: "穿搭"
+  },
+  {
+    word: "apron",
+    phonetic: "/ˈeɪprən/",
+    chinese: "围裙",
+    example_en: "The chef wears an apron.",
+    example_cn: "厨师穿着围裙。",
+    image: "👨‍🍳",
+    category: "穿搭"
+  },
+  {
+    word: "nappy",
+    phonetic: "/ˈnæpi/",
+    chinese: "尿布",
+    example_en: "The baby needs a clean nappy.",
+    example_cn: "宝宝需要一片干净的尿布。",
+    image: "👶",
+    category: "穿搭"
+  },
+  {
+    word: "raincoat",
+    phonetic: "/ˈreɪnkoʊt/",
+    chinese: "雨衣",
+    example_en: "Wear a raincoat on rainy days.",
+    example_cn: "下雨天穿雨衣。",
+    image: "🧥",
+    category: "穿搭"
+  },
+  {
+    word: "rain boots",
+    phonetic: "/ˈreɪn buːts/",
+    chinese: "雨鞋",
+    example_en: "The boy wears rain boots in the mud.",
+    example_cn: "这个男孩在泥地里穿雨鞋。",
+    image: "🥾",
+    category: "穿搭"
+  },
+  {
+    word: "umbrella",
+    phonetic: "/ʌmˈbrelə/",
+    chinese: "雨伞",
+    example_en: "Take an umbrella before you go out.",
+    example_cn: "出门前带上一把雨伞。",
+    image: "☂️",
+    category: "穿搭"
+  },
+  {
+    word: "cotton",
+    phonetic: "/ˈkɑːtən/",
+    chinese: "棉；棉花",
+    example_en: "This T-shirt is made of cotton.",
+    example_cn: "这件T恤是棉做的。",
+    image: "☁️",
+    category: "穿搭"
+  },
+  {
+    word: "fiber",
+    phonetic: "/ˈfaɪbər/",
+    chinese: "纤维",
+    example_en: "This cloth is made from natural fiber.",
+    example_cn: "这块布是由天然纤维制成的。",
+    image: "🧵",
+    category: "穿搭"
+  },
+  {
+    word: "wool",
+    phonetic: "/wʊl/",
+    chinese: "羊毛",
+    example_en: "The sweater is made of wool.",
+    example_cn: "这件毛衣是羊毛做的。",
+    image: "🧶",
+    category: "穿搭"
+  },
+  {
+    word: "cashmere",
+    phonetic: "/ˈkæʃmɪr/",
+    chinese: "羊绒",
+    example_en: "Cashmere feels soft and warm.",
+    example_cn: "羊绒摸起来柔软又温暖。",
+    image: "🧶",
+    category: "穿搭"
+  },
+  {
+    word: "feather",
+    phonetic: "/ˈfeðər/",
+    chinese: "羽毛",
+    example_en: "A feather is light and soft.",
+    example_cn: "羽毛又轻又软。",
+    image: "🪶",
+    category: "穿搭"
+  },
+  {
+    word: "belt",
+    phonetic: "/belt/",
+    chinese: "皮带；腰带",
+    example_en: "He wears a belt with his pants.",
+    example_cn: "他穿裤子时系皮带。",
+    image: "🧍",
+    category: "穿搭"
+  },
+  {
+    word: "buckle",
+    phonetic: "/ˈbʌkəl/",
+    chinese: "皮带扣；扣子",
+    example_en: "The buckle on the belt is silver.",
+    example_cn: "皮带上的扣子是银色的。",
+    image: "🔗",
+    category: "穿搭"
+  },
+  {
+    word: "zipper",
+    phonetic: "/ˈzɪpər/",
+    chinese: "拉链",
+    example_en: "The zipper on my jacket is broken.",
+    example_cn: "我夹克上的拉链坏了。",
+    image: "🤐",
+    category: "穿搭"
+  },
+  {
+    word: "button",
+    phonetic: "/ˈbʌtən/",
+    chinese: "纽扣",
+    example_en: "A button fell off my shirt.",
+    example_cn: "我衬衫上的一颗纽扣掉了。",
+    image: "🔘",
+    category: "穿搭"
+  },
+  {
+    word: "shoelace",
+    phonetic: "/ˈʃuːleɪs/",
+    chinese: "鞋带",
+    example_en: "Tie your shoelace before running.",
+    example_cn: "跑步前系好你的鞋带。",
+    image: "👟",
+    category: "穿搭"
+  },
+  {
+    word: "pocket",
+    phonetic: "/ˈpɑːkɪt/",
+    chinese: "口袋",
+    example_en: "He puts his keys in his pocket.",
+    example_cn: "他把钥匙放进口袋里。",
+    image: "👖",
+    category: "穿搭"
+  },
+  {
+    word: "cap",
+    phonetic: "/kæp/",
+    chinese: "鸭舌帽；帽子",
+    example_en: "He wears a cap in the sun.",
+    example_cn: "他在太阳下戴着一顶鸭舌帽。",
+    image: "🧢",
+    category: "穿搭"
+  },
+  {
+    word: "hat",
+    phonetic: "/hæt/",
+    chinese: "帽子",
+    example_en: "The hat is on the table.",
+    example_cn: "帽子在桌子上。",
+    image: "👒",
+    category: "穿搭"
+  },
+  {
+    word: "moon",
+    phonetic: "/muːn/",
+    chinese: "月亮",
+    example_en: "The moon is bright tonight.",
+    example_cn: "今晚的月亮很明亮。",
+    image: "🌙",
+    category: "时间表达"
+  },
+  {
+    word: "earth",
+    phonetic: "/ɜːrθ/",
+    chinese: "地球",
+    example_en: "The earth goes around the sun.",
+    example_cn: "地球绕着太阳转。",
+    image: "🌍",
+    category: "时间表达"
+  },
+  {
+    word: "morning",
+    phonetic: "/ˈmɔːrnɪŋ/",
+    chinese: "早上；上午",
+    example_en: "I brush my teeth in the morning.",
+    example_cn: "我早上刷牙。",
+    image: "🌅",
+    category: "时间表达"
+  },
+  {
+    word: "afternoon",
+    phonetic: "/ˌæftərˈnuːn/",
+    chinese: "下午",
+    example_en: "We play football in the afternoon.",
+    example_cn: "我们下午踢足球。",
+    image: "🌤️",
+    category: "时间表达"
+  },
+  {
+    word: "evening",
+    phonetic: "/ˈiːvnɪŋ/",
+    chinese: "傍晚；晚上",
+    example_en: "We have dinner in the evening.",
+    example_cn: "我们傍晚吃晚饭。",
+    image: "🌆",
+    category: "时间表达"
+  },
+  {
+    word: "day",
+    phonetic: "/deɪ/",
+    chinese: "日；一天；白天",
+    example_en: "A day has twenty-four hours.",
+    example_cn: "一天有二十四个小时。",
+    image: "☀️",
+    category: "时间表达"
+  },
+  {
+    word: "month",
+    phonetic: "/mʌnθ/",
+    chinese: "月；月份",
+    example_en: "There are twelve months in a year.",
+    example_cn: "一年有十二个月。",
+    image: "📅",
+    category: "时间表达"
+  },
+  {
+    word: "year",
+    phonetic: "/jɪr/",
+    chinese: "年",
+    example_en: "A year has twelve months.",
+    example_cn: "一年有十二个月。",
+    image: "🗓️",
+    category: "时间表达"
+  },
+  {
+    word: "week",
+    phonetic: "/wiːk/",
+    chinese: "周；星期",
+    example_en: "A week has seven days.",
+    example_cn: "一周有七天。",
+    image: "📆",
+    category: "时间表达"
+  },
+  {
+    word: "Monday",
+    phonetic: "/ˈmʌndeɪ/",
+    chinese: "星期一；周一",
+    example_en: "Monday is the first school day of the week.",
+    example_cn: "星期一是一周里的第一个上学日。",
+    image: "1️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Tuesday",
+    phonetic: "/ˈtuːzdeɪ/",
+    chinese: "星期二；周二",
+    example_en: "We have art class on Tuesday.",
+    example_cn: "我们星期二有美术课。",
+    image: "2️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Wednesday",
+    phonetic: "/ˈwenzdeɪ/",
+    chinese: "星期三；周三",
+    example_en: "Wednesday is in the middle of the week.",
+    example_cn: "星期三在一周的中间。",
+    image: "3️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Thursday",
+    phonetic: "/ˈθɜːrzdeɪ/",
+    chinese: "星期四；周四",
+    example_en: "I go swimming on Thursday.",
+    example_cn: "我星期四去游泳。",
+    image: "4️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Friday",
+    phonetic: "/ˈfraɪdeɪ/",
+    chinese: "星期五；周五",
+    example_en: "Friday is my favorite school day.",
+    example_cn: "星期五是我最喜欢的上学日。",
+    image: "5️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Saturday",
+    phonetic: "/ˈsætərdeɪ/",
+    chinese: "星期六；周六",
+    example_en: "We go to the park on Saturday.",
+    example_cn: "我们星期六去公园。",
+    image: "6️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "Sunday",
+    phonetic: "/ˈsʌndeɪ/",
+    chinese: "星期日；周日",
+    example_en: "Sunday is a good day to rest.",
+    example_cn: "星期日是休息的好日子。",
+    image: "7️⃣",
+    category: "时间表达"
+  },
+  {
+    word: "star",
+    phonetic: "/stɑːr/",
+    chinese: "星星",
+    example_en: "A star shines in the night sky.",
+    example_cn: "一颗星星在夜空中闪耀。",
+    image: "⭐",
+    category: "时间表达"
+  },
+  {
+    word: "planet",
+    phonetic: "/ˈplænɪt/",
+    chinese: "星球；行星",
+    example_en: "Mars is a red planet.",
+    example_cn: "火星是一颗红色的星球。",
+    image: "🪐",
+    category: "时间表达"
+  },
+  {
+    word: "space",
+    phonetic: "/speɪs/",
+    chinese: "宇宙；太空",
+    example_en: "Astronauts travel in space.",
+    example_cn: "宇航员在太空中旅行。",
+    image: "🌌",
+    category: "时间表达"
+  },
+  {
+    word: "spaceship",
+    phonetic: "/ˈspeɪsʃɪp/",
+    chinese: "飞船；宇宙飞船",
+    example_en: "The spaceship flew to the moon.",
+    example_cn: "宇宙飞船飞向月球。",
+    image: "🚀",
+    category: "时间表达"
+  },
+  {
+    word: "night",
+    phonetic: "/naɪt/",
+    chinese: "夜晚",
+    example_en: "The stars come out at night.",
+    example_cn: "星星在夜晚出现。",
+    image: "🌙",
+    category: "时间表达"
+  },
+  {
+    word: "good",
+    phonetic: "/ɡʊd/",
+    chinese: "好的",
+    example_en: "This is a good idea.",
+    example_cn: "这是一个好主意。",
+    image: "👍",
+    category: "反义词"
+  },
+  {
+    word: "bad",
+    phonetic: "/bæd/",
+    chinese: "坏的",
+    example_en: "Too much candy is bad for your teeth.",
+    example_cn: "吃太多糖对牙齿不好。",
+    image: "👎",
+    category: "反义词"
+  },
+  {
+    word: "top",
+    phonetic: "/tɑːp/",
+    chinese: "顶部；上面",
+    example_en: "The bird is on the top of the tree.",
+    example_cn: "鸟在树的顶部。",
+    image: "⬆️",
+    category: "反义词"
+  },
+  {
+    word: "bottom",
+    phonetic: "/ˈbɑːtəm/",
+    chinese: "底部；下面",
+    example_en: "The fish is at the bottom of the tank.",
+    example_cn: "鱼在鱼缸底部。",
+    image: "⬇️",
+    category: "反义词"
+  },
+  {
+    word: "over",
+    phonetic: "/ˈoʊvər/",
+    chinese: "超过；在……上方",
+    example_en: "The bird flew over the house.",
+    example_cn: "鸟飞过了房子上方。",
+    image: "🔼",
+    category: "反义词"
+  },
+  {
+    word: "under",
+    phonetic: "/ˈʌndər/",
+    chinese: "少于；在……下面",
+    example_en: "The cat is under the table.",
+    example_cn: "猫在桌子下面。",
+    image: "🔽",
+    category: "反义词"
+  },
+  {
+    word: "far",
+    phonetic: "/fɑːr/",
+    chinese: "远的；远",
+    example_en: "The school is far from my home.",
+    example_cn: "学校离我家很远。",
+    image: "🌄",
+    category: "反义词"
+  },
+  {
+    word: "near",
+    phonetic: "/nɪr/",
+    chinese: "近的；近",
+    example_en: "The park is near my house.",
+    example_cn: "公园离我家很近。",
+    image: "📍",
+    category: "反义词"
+  },
+  {
+    word: "wet",
+    phonetic: "/wet/",
+    chinese: "湿的",
+    example_en: "My shoes are wet after the rain.",
+    example_cn: "下雨后我的鞋湿了。",
+    image: "💧",
+    category: "反义词"
+  },
+  {
+    word: "dry",
+    phonetic: "/draɪ/",
+    chinese: "干的",
+    example_en: "The towel is dry now.",
+    example_cn: "毛巾现在干了。",
+    image: "☀️",
+    category: "反义词"
+  },
+  {
+    word: "open",
+    phonetic: "/ˈoʊpən/",
+    chinese: "打开；开着的",
+    example_en: "Please open the door.",
+    example_cn: "请打开门。",
+    image: "🚪",
+    category: "反义词"
+  },
+  {
+    word: "close",
+    phonetic: "/kloʊz/",
+    chinese: "关闭；关上",
+    example_en: "Please close the window.",
+    example_cn: "请关上窗户。",
+    image: "🚪",
+    category: "反义词"
+  },
+  {
+    word: "dirty",
+    phonetic: "/ˈdɜːrti/",
+    chinese: "脏的",
+    example_en: "His hands are dirty.",
+    example_cn: "他的手很脏。",
+    image: "🧼",
+    category: "反义词"
+  },
+  {
+    word: "clean",
+    phonetic: "/kliːn/",
+    chinese: "干净的；清洁",
+    example_en: "The room is clean.",
+    example_cn: "这个房间很干净。",
+    image: "✨",
+    category: "反义词"
+  },
+  {
+    word: "high",
+    phonetic: "/haɪ/",
+    chinese: "高的",
+    example_en: "The mountain is very high.",
+    example_cn: "这座山很高。",
+    image: "⛰️",
+    category: "反义词"
+  },
+  {
+    word: "low",
+    phonetic: "/loʊ/",
+    chinese: "低的",
+    example_en: "The table is low.",
+    example_cn: "这张桌子很低。",
+    image: "↘️",
+    category: "反义词"
+  },
+  {
+    word: "long",
+    phonetic: "/lɔːŋ/",
+    chinese: "长的",
+    example_en: "The snake is long.",
+    example_cn: "这条蛇很长。",
+    image: "📏",
+    category: "反义词"
+  },
+  {
+    word: "short",
+    phonetic: "/ʃɔːrt/",
+    chinese: "短的；矮的",
+    example_en: "This pencil is short.",
+    example_cn: "这支铅笔很短。",
+    image: "📐",
+    category: "反义词"
+  },
+  {
+    word: "fat",
+    phonetic: "/fæt/",
+    chinese: "胖的",
+    example_en: "The fat cat sleeps on the sofa.",
+    example_cn: "那只胖猫睡在沙发上。",
+    image: "🐱",
+    category: "反义词"
+  },
+  {
+    word: "thin",
+    phonetic: "/θɪn/",
+    chinese: "瘦的；薄的",
+    example_en: "The book is thin.",
+    example_cn: "这本书很薄。",
+    image: "📖",
+    category: "反义词"
+  },
+  {
+    word: "big",
+    phonetic: "/bɪɡ/",
+    chinese: "大的",
+    example_en: "The elephant is big.",
+    example_cn: "大象很大。",
+    image: "🐘",
+    category: "反义词"
+  },
+  {
+    word: "small",
+    phonetic: "/smɔːl/",
+    chinese: "小的",
+    example_en: "The mouse is small.",
+    example_cn: "老鼠很小。",
+    image: "🐭",
+    category: "反义词"
+  },
+  {
+    word: "left",
+    phonetic: "/left/",
+    chinese: "左；左边",
+    example_en: "Turn left at the corner.",
+    example_cn: "在拐角处向左转。",
+    image: "⬅️",
+    category: "反义词"
+  },
+  {
+    word: "right",
+    phonetic: "/raɪt/",
+    chinese: "右；右边",
+    example_en: "Turn right at the light.",
+    example_cn: "在红绿灯处向右转。",
+    image: "➡️",
+    category: "反义词"
+  },
+  {
+    word: "up",
+    phonetic: "/ʌp/",
+    chinese: "上；向上",
+    example_en: "Look up at the sky.",
+    example_cn: "抬头看看天空。",
+    image: "⬆️",
+    category: "反义词"
+  },
+  {
+    word: "down",
+    phonetic: "/daʊn/",
+    chinese: "下；向下",
+    example_en: "Sit down, please.",
+    example_cn: "请坐下。",
+    image: "⬇️",
+    category: "反义词"
+  },
+  {
+    word: "first",
+    phonetic: "/fɜːrst/",
+    chinese: "第一；最先的",
+    example_en: "She is the first student in line.",
+    example_cn: "她是队伍里的第一个学生。",
+    image: "1️⃣",
+    category: "反义词"
+  },
+  {
+    word: "last",
+    phonetic: "/læst/",
+    chinese: "最后；最后的",
+    example_en: "He is the last one to arrive.",
+    example_cn: "他是最后一个到的。",
+    image: "🔚",
+    category: "反义词"
+  },
+  {
+    word: "few",
+    phonetic: "/fjuː/",
+    chinese: "少的；几个",
+    example_en: "There are only a few apples.",
+    example_cn: "这里只有几个苹果。",
+    image: "🔢",
+    category: "反义词"
+  },
+  {
+    word: "many",
+    phonetic: "/ˈmeni/",
+    chinese: "多的；许多",
+    example_en: "There are many books on the shelf.",
+    example_cn: "书架上有很多书。",
+    image: "📚",
+    category: "反义词"
+  },
+  {
+    word: "in",
+    phonetic: "/ɪn/",
+    chinese: "在里面；里",
+    example_en: "The toy is in the box.",
+    example_cn: "玩具在盒子里。",
+    image: "📦",
+    category: "反义词"
+  },
+  {
+    word: "out",
+    phonetic: "/aʊt/",
+    chinese: "在外面；外",
+    example_en: "The dog is out of the house.",
+    example_cn: "狗在房子外面。",
+    image: "🚪",
+    category: "反义词"
+  },
+  {
+    word: "easy",
+    phonetic: "/ˈiːzi/",
+    chinese: "容易的",
+    example_en: "This question is easy.",
+    example_cn: "这个问题很容易。",
+    image: "✅",
+    category: "反义词"
+  },
+  {
+    word: "difficult",
+    phonetic: "/ˈdɪfɪkəlt/",
+    chinese: "困难的",
+    example_en: "This puzzle is difficult.",
+    example_cn: "这个谜题很困难。",
+    image: "🧩",
+    category: "反义词"
+  },
+  {
+    word: "front",
+    phonetic: "/frʌnt/",
+    chinese: "前面",
+    example_en: "The teacher stands in front of the class.",
+    example_cn: "老师站在全班前面。",
+    image: "↗️",
+    category: "反义词"
+  },
+  {
+    word: "back",
+    phonetic: "/bæk/",
+    chinese: "后面；背面",
+    example_en: "The garden is at the back of the house.",
+    example_cn: "花园在房子的后面。",
+    image: "↩️",
+    category: "反义词"
+  },
+  {
+    word: "empty",
+    phonetic: "/ˈempti/",
+    chinese: "空的",
+    example_en: "The bottle is empty.",
+    example_cn: "这个瓶子是空的。",
+    image: "🫙",
+    category: "反义词"
+  },
+  {
+    word: "full",
+    phonetic: "/fʊl/",
+    chinese: "满的",
+    example_en: "The cup is full of water.",
+    example_cn: "杯子里装满了水。",
+    image: "🥛",
+    category: "反义词"
+  },
+  {
+    word: "soft",
+    phonetic: "/sɔːft/",
+    chinese: "软的",
+    example_en: "The pillow is soft.",
+    example_cn: "这个枕头很软。",
+    image: "🛏️",
+    category: "反义词"
+  },
+  {
+    word: "hard",
+    phonetic: "/hɑːrd/",
+    chinese: "硬的；困难的",
+    example_en: "The rock is hard.",
+    example_cn: "这块石头很硬。",
+    image: "🪨",
+    category: "反义词"
+  },
+  {
+    word: "fast",
+    phonetic: "/fæst/",
+    chinese: "快的；快速地",
+    example_en: "The car is fast.",
+    example_cn: "这辆车很快。",
+    image: "🏎️",
+    category: "反义词"
+  },
+  {
+    word: "slow",
+    phonetic: "/sloʊ/",
+    chinese: "慢的；缓慢地",
+    example_en: "The turtle is slow.",
+    example_cn: "乌龟很慢。",
+    image: "🐢",
+    category: "反义词"
+  },
+  {
+    word: "cold",
+    phonetic: "/koʊld/",
+    chinese: "冷的",
+    example_en: "The water is cold.",
+    example_cn: "水是冷的。",
+    image: "🧊",
+    category: "反义词"
+  },
+  {
+    word: "hot",
+    phonetic: "/hɑːt/",
+    chinese: "热的",
+    example_en: "The soup is hot.",
+    example_cn: "这碗汤很热。",
+    image: "🔥",
+    category: "反义词"
+  },
+  {
+    word: "dead",
+    phonetic: "/ded/",
+    chinese: "死的；死去的",
+    example_en: "The dead leaf fell from the tree.",
+    example_cn: "枯叶从树上落下来。",
+    image: "🍂",
+    category: "反义词"
+  },
+  {
+    word: "alive",
+    phonetic: "/əˈlaɪv/",
+    chinese: "活着的",
+    example_en: "The fish is still alive.",
+    example_cn: "这条鱼还活着。",
+    image: "🐟",
+    category: "反义词"
+  },
+  {
+    word: "dark",
+    phonetic: "/dɑːrk/",
+    chinese: "暗的；黑暗的",
+    example_en: "The room is dark at night.",
+    example_cn: "房间在晚上很暗。",
+    image: "🌑",
+    category: "反义词"
+  },
+  {
+    word: "light",
+    phonetic: "/laɪt/",
+    chinese: "亮的；光",
+    example_en: "The room is full of light.",
+    example_cn: "房间里充满了光。",
+    image: "💡",
+    category: "反义词"
+  },
+  {
+    word: "smile",
+    phonetic: "/smaɪl/",
+    chinese: "微笑",
+    example_en: "She smiles at her friend.",
+    example_cn: "她对朋友微笑。",
+    image: "😊",
+    category: "动作1"
+  },
+  {
+    word: "cry",
+    phonetic: "/kraɪ/",
+    chinese: "哭；喊叫",
+    example_en: "The baby began to cry.",
+    example_cn: "宝宝开始哭了。",
+    image: "😭",
+    category: "动作1"
+  },
+  {
+    word: "think",
+    phonetic: "/θɪŋk/",
+    chinese: "想；思考",
+    example_en: "I need time to think.",
+    example_cn: "我需要时间思考。",
+    image: "🤔",
+    category: "动作1"
+  },
+  {
+    word: "listen",
+    phonetic: "/ˈlɪsən/",
+    chinese: "听",
+    example_en: "Listen to the teacher carefully.",
+    example_cn: "认真听老师讲课。",
+    image: "👂",
+    category: "动作1"
+  },
+  {
+    word: "laugh",
+    phonetic: "/læf/",
+    chinese: "大笑",
+    example_en: "The children laugh at the funny story.",
+    example_cn: "孩子们听到这个有趣的故事大笑。",
+    image: "😂",
+    category: "动作1"
+  },
+  {
+    word: "eat",
+    phonetic: "/iːt/",
+    chinese: "吃",
+    example_en: "I eat breakfast at home.",
+    example_cn: "我在家吃早餐。",
+    image: "🍽️",
+    category: "动作1"
+  },
+  {
+    word: "talk",
+    phonetic: "/tɔːk/",
+    chinese: "说；交谈",
+    example_en: "They talk after class.",
+    example_cn: "他们课后交谈。",
+    image: "💬",
+    category: "动作1"
+  },
+  {
+    word: "drink",
+    phonetic: "/drɪŋk/",
+    chinese: "喝",
+    example_en: "Drink some water after exercise.",
+    example_cn: "运动后喝点水。",
+    image: "🥤",
+    category: "动作1"
+  },
+  {
+    word: "wait",
+    phonetic: "/weɪt/",
+    chinese: "等；等待",
+    example_en: "Please wait for me.",
+    example_cn: "请等我。",
+    image: "⏳",
+    category: "动作1"
+  },
+  {
+    word: "cook",
+    phonetic: "/kʊk/",
+    chinese: "煮；做饭",
+    example_en: "My mother cooks dinner.",
+    example_cn: "我妈妈做晚饭。",
+    image: "🍳",
+    category: "动作1"
+  },
+  {
+    word: "hide",
+    phonetic: "/haɪd/",
+    chinese: "藏；躲藏",
+    example_en: "The cat hides under the bed.",
+    example_cn: "猫藏在床下面。",
+    image: "🙈",
+    category: "动作1"
+  },
+  {
+    word: "sweep",
+    phonetic: "/swiːp/",
+    chinese: "扫；打扫",
+    example_en: "He sweeps the floor every morning.",
+    example_cn: "他每天早上扫地。",
+    image: "🧹",
+    category: "动作1"
+  },
+  {
+    word: "sing",
+    phonetic: "/sɪŋ/",
+    chinese: "唱；唱歌",
+    example_en: "She likes to sing songs.",
+    example_cn: "她喜欢唱歌。",
+    image: "🎤",
+    category: "动作1"
+  },
+  {
+    word: "read",
+    phonetic: "/riːd/",
+    chinese: "读；阅读",
+    example_en: "I read a book before bed.",
+    example_cn: "我睡前读一本书。",
+    image: "📖",
+    category: "动作1"
+  },
+  {
+    word: "buy",
+    phonetic: "/baɪ/",
+    chinese: "买",
+    example_en: "I want to buy a new pencil.",
+    example_cn: "我想买一支新铅笔。",
+    image: "🛒",
+    category: "动作1"
+  },
+  {
+    word: "skip",
+    phonetic: "/skɪp/",
+    chinese: "跳过；蹦跳",
+    example_en: "Do not skip breakfast.",
+    example_cn: "不要不吃早餐。",
+    image: "⏭️",
+    category: "动作1"
+  },
+  {
+    word: "sit",
+    phonetic: "/sɪt/",
+    chinese: "坐",
+    example_en: "Please sit on the chair.",
+    example_cn: "请坐在椅子上。",
+    image: "🪑",
+    category: "动作1"
+  },
+  {
+    word: "stand",
+    phonetic: "/stænd/",
+    chinese: "站；站立",
+    example_en: "Stand up, please.",
+    example_cn: "请站起来。",
+    image: "🧍",
+    category: "动作1"
+  },
+  {
+    word: "play",
+    phonetic: "/pleɪ/",
+    chinese: "玩；玩耍",
+    example_en: "The children play in the park.",
+    example_cn: "孩子们在公园里玩。",
+    image: "🎮",
+    category: "动作1"
+  },
+  {
+    word: "crawl",
+    phonetic: "/krɔːl/",
+    chinese: "爬；匍匐前进",
+    example_en: "The baby can crawl on the floor.",
+    example_cn: "宝宝会在地板上爬。",
+    image: "👶",
+    category: "动作1"
+  },
+  {
+    word: "watch",
+    phonetic: "/wɑːtʃ/",
+    chinese: "看；观看",
+    example_en: "We watch TV after dinner.",
+    example_cn: "我们晚饭后看电视。",
+    image: "👀",
+    category: "动作1"
+  },
+  {
+    word: "climb",
+    phonetic: "/klaɪm/",
+    chinese: "爬；攀爬",
+    example_en: "The boy climbs the tree.",
+    example_cn: "男孩爬上树。",
+    image: "🧗",
+    category: "动作1"
+  },
+  {
+    word: "fight",
+    phonetic: "/faɪt/",
+    chinese: "打架；战斗",
+    example_en: "Do not fight with your friends.",
+    example_cn: "不要和朋友打架。",
+    image: "🥊",
+    category: "动作1"
+  },
+  {
+    word: "sleep",
+    phonetic: "/sliːp/",
+    chinese: "睡觉",
+    example_en: "I sleep early at night.",
+    example_cn: "我晚上早早睡觉。",
+    image: "😴",
+    category: "动作1"
+  },
+  {
+    word: "blow",
+    phonetic: "/bloʊ/",
+    chinese: "吹",
+    example_en: "The wind blows through the trees.",
+    example_cn: "风吹过树林。",
+    image: "🌬️",
+    category: "动作1"
+  },
+  {
+    word: "throw",
+    phonetic: "/θroʊ/",
+    chinese: "扔；投掷",
+    example_en: "Throw the ball to me.",
+    example_cn: "把球扔给我。",
+    image: "⚾",
+    category: "动作2"
+  },
+  {
+    word: "break",
+    phonetic: "/breɪk/",
+    chinese: "打破；弄坏",
+    example_en: "Do not break the glass.",
+    example_cn: "不要打破玻璃。",
+    image: "💔",
+    category: "动作2"
+  },
+  {
+    word: "draw",
+    phonetic: "/drɔː/",
+    chinese: "画；绘画",
+    example_en: "She can draw a cat.",
+    example_cn: "她会画一只猫。",
+    image: "✏️",
+    category: "动作2"
+  },
+  {
+    word: "write",
+    phonetic: "/raɪt/",
+    chinese: "写",
+    example_en: "Write your name on the paper.",
+    example_cn: "把你的名字写在纸上。",
+    image: "✍️",
+    category: "动作2"
+  },
+  {
+    word: "catch",
+    phonetic: "/kætʃ/",
+    chinese: "抓住；接住",
+    example_en: "Catch the ball with both hands.",
+    example_cn: "用双手接住球。",
+    image: "🤲",
+    category: "动作2"
+  },
+  {
+    word: "cut",
+    phonetic: "/kʌt/",
+    chinese: "切；剪",
+    example_en: "Cut the apple into pieces.",
+    example_cn: "把苹果切成块。",
+    image: "✂️",
+    category: "动作2"
+  },
+  {
+    word: "chop",
+    phonetic: "/tʃɑːp/",
+    chinese: "剁；砍",
+    example_en: "Chop the vegetables carefully.",
+    example_cn: "小心地剁蔬菜。",
+    image: "🔪",
+    category: "动作2"
+  },
+  {
+    word: "dig",
+    phonetic: "/dɪɡ/",
+    chinese: "挖",
+    example_en: "The dog likes to dig holes.",
+    example_cn: "狗喜欢挖洞。",
+    image: "⛏️",
+    category: "动作2"
+  },
+  {
+    word: "carry",
+    phonetic: "/ˈkæri/",
+    chinese: "搬；携带；带着",
+    example_en: "He carries a heavy bag.",
+    example_cn: "他背着一个很重的包。",
+    image: "🎒",
+    category: "动作2"
+  },
+  {
+    word: "make",
+    phonetic: "/meɪk/",
+    chinese: "做；制作",
+    example_en: "We make a cake together.",
+    example_cn: "我们一起做蛋糕。",
+    image: "🛠️",
+    category: "动作2"
+  },
+  {
+    word: "wash",
+    phonetic: "/wɑːʃ/",
+    chinese: "洗",
+    example_en: "Wash your hands before eating.",
+    example_cn: "吃饭前洗手。",
+    image: "🧼",
+    category: "动作2"
+  },
+  {
+    word: "knit",
+    phonetic: "/nɪt/",
+    chinese: "织；编织",
+    example_en: "Grandma can knit a sweater.",
+    example_cn: "奶奶会织毛衣。",
+    image: "🧶",
+    category: "动作2"
+  },
+  {
+    word: "take",
+    phonetic: "/teɪk/",
+    chinese: "拿；取；带走",
+    example_en: "Take your umbrella with you.",
+    example_cn: "带上你的雨伞。",
+    image: "🤲",
+    category: "动作2"
+  },
+  {
+    word: "sew",
+    phonetic: "/soʊ/",
+    chinese: "缝；缝纫",
+    example_en: "She can sew a button on a shirt.",
+    example_cn: "她会把纽扣缝到衬衫上。",
+    image: "🪡",
+    category: "动作2"
+  },
+  {
+    word: "jump",
+    phonetic: "/dʒʌmp/",
+    chinese: "跳",
+    example_en: "The rabbit can jump high.",
+    example_cn: "兔子能跳得很高。",
+    image: "🐇",
+    category: "动作2"
+  },
+  {
+    word: "dance",
+    phonetic: "/dæns/",
+    chinese: "跳舞",
+    example_en: "They dance to the music.",
+    example_cn: "他们随着音乐跳舞。",
+    image: "💃",
+    category: "动作2"
+  },
+  {
+    word: "push",
+    phonetic: "/pʊʃ/",
+    chinese: "推",
+    example_en: "Push the door open.",
+    example_cn: "把门推开。",
+    image: "➡️",
+    category: "动作2"
+  },
+  {
+    word: "pull",
+    phonetic: "/pʊl/",
+    chinese: "拉",
+    example_en: "Pull the rope hard.",
+    example_cn: "用力拉绳子。",
+    image: "⬅️",
+    category: "动作2"
+  },
+  {
+    word: "pick",
+    phonetic: "/pɪk/",
+    chinese: "捡；采摘；挑选",
+    example_en: "Pick up the paper from the floor.",
+    example_cn: "把地上的纸捡起来。",
+    image: "🤏",
+    category: "动作2"
+  },
+  {
+    word: "fall",
+    phonetic: "/fɔːl/",
+    chinese: "倒下；摔倒",
+    example_en: "Be careful not to fall.",
+    example_cn: "小心不要摔倒。",
+    image: "🤕",
+    category: "动作2"
+  },
+  {
+    word: "walk",
+    phonetic: "/wɔːk/",
+    chinese: "走；步行",
+    example_en: "We walk to school.",
+    example_cn: "我们步行去学校。",
+    image: "🚶",
+    category: "动作2"
+  },
+  {
+    word: "run",
+    phonetic: "/rʌn/",
+    chinese: "跑",
+    example_en: "Run fast to catch the bus.",
+    example_cn: "快跑去赶公交车。",
+    image: "🏃",
+    category: "动作2"
+  },
+  {
+    word: "illness",
+    phonetic: "/ˈɪlnəs/",
+    chinese: "疾病",
+    example_en: "The doctor treats the illness.",
+    example_cn: "医生治疗这种疾病。",
+    image: "🤒",
+    category: "医院相关"
+  },
+  {
+    word: "fever",
+    phonetic: "/ˈfiːvər/",
+    chinese: "发烧",
+    example_en: "The child has a fever.",
+    example_cn: "这个孩子发烧了。",
+    image: "🌡️",
+    category: "医院相关"
+  },
+  {
+    word: "cough",
+    phonetic: "/kɔːf/",
+    chinese: "咳嗽",
+    example_en: "He has a bad cough.",
+    example_cn: "他咳嗽得很厉害。",
+    image: "😷",
+    category: "医院相关"
+  },
+  {
+    word: "nosebleed",
+    phonetic: "/ˈnoʊzbliːd/",
+    chinese: "流鼻血",
+    example_en: "He had a nosebleed after falling down.",
+    example_cn: "他摔倒后流鼻血了。",
+    image: "👃",
+    category: "医院相关"
+  },
+  {
+    word: "headache",
+    phonetic: "/ˈhedeɪk/",
+    chinese: "头痛",
+    example_en: "I have a headache today.",
+    example_cn: "我今天头痛。",
+    image: "🤕",
+    category: "医院相关"
+  },
+  {
+    word: "sore throat",
+    phonetic: "/ˌsɔːr ˈθroʊt/",
+    chinese: "喉咙痛",
+    example_en: "She has a sore throat.",
+    example_cn: "她喉咙痛。",
+    image: "😷",
+    category: "医院相关"
+  },
+  {
+    word: "stomachache",
+    phonetic: "/ˈstʌməkˌeɪk/",
+    chinese: "胃痛；肚子痛",
+    example_en: "He has a stomachache after lunch.",
+    example_cn: "他午饭后肚子痛。",
+    image: "🤢",
+    category: "医院相关"
+  },
+  {
+    word: "sneeze",
+    phonetic: "/sniːz/",
+    chinese: "打喷嚏；喷嚏",
+    example_en: "I sneeze when I have a cold.",
+    example_cn: "我感冒时会打喷嚏。",
+    image: "🤧",
+    category: "医院相关"
+  },
+  {
+    word: "cold",
+    phonetic: "/koʊld/",
+    chinese: "感冒；冷的",
+    example_en: "He caught a cold yesterday.",
+    example_cn: "他昨天感冒了。",
+    image: "🤧",
+    category: "医院相关"
+  },
+  {
+    word: "flu",
+    phonetic: "/fluː/",
+    chinese: "流感",
+    example_en: "The flu can make people very tired.",
+    example_cn: "流感会让人非常疲倦。",
+    image: "🦠",
+    category: "医院相关"
+  },
+  {
+    word: "virus",
+    phonetic: "/ˈvaɪrəs/",
+    chinese: "病毒",
+    example_en: "A virus can make people sick.",
+    example_cn: "病毒会让人生病。",
+    image: "🦠",
+    category: "医院相关"
+  },
+  {
+    word: "pill",
+    phonetic: "/pɪl/",
+    chinese: "药丸",
+    example_en: "Take one pill after breakfast.",
+    example_cn: "早餐后吃一颗药丸。",
+    image: "💊",
+    category: "医院相关"
+  },
+  {
+    word: "medicine",
+    phonetic: "/ˈmedɪsən/",
+    chinese: "药；药物",
+    example_en: "The medicine helped me feel better.",
+    example_cn: "这种药让我感觉好些了。",
+    image: "💊",
+    category: "医院相关"
+  },
+  {
+    word: "germ",
+    phonetic: "/dʒɜːrm/",
+    chinese: "细菌；病菌",
+    example_en: "Wash your hands to remove germs.",
+    example_cn: "洗手可以去除细菌。",
+    image: "🦠",
+    category: "医院相关"
+  },
+  {
+    word: "infect",
+    phonetic: "/ɪnˈfekt/",
+    chinese: "感染",
+    example_en: "Dirty water can infect a wound.",
+    example_cn: "脏水可能会感染伤口。",
+    image: "🦠",
+    category: "医院相关"
+  },
+  {
+    word: "doctor",
+    phonetic: "/ˈdɑːktər/",
+    chinese: "医生",
+    example_en: "The doctor checks the patient.",
+    example_cn: "医生检查病人。",
+    image: "👨‍⚕️",
+    category: "医院相关"
+  },
+  {
+    word: "nurse",
+    phonetic: "/nɜːrs/",
+    chinese: "护士",
+    example_en: "The nurse takes care of the patient.",
+    example_cn: "护士照顾病人。",
+    image: "👩‍⚕️",
+    category: "医院相关"
+  },
+  {
+    word: "patient",
+    phonetic: "/ˈpeɪʃənt/",
+    chinese: "病人",
+    example_en: "The patient is resting in bed.",
+    example_cn: "病人正在床上休息。",
+    image: "🛏️",
+    category: "医院相关"
+  },
+  {
+    word: "prescription",
+    phonetic: "/prɪˈskrɪpʃən/",
+    chinese: "处方",
+    example_en: "The doctor wrote a prescription.",
+    example_cn: "医生开了一张处方。",
+    image: "📄",
+    category: "医院相关"
+  },
+  {
+    word: "stadiometer",
+    phonetic: "/ˌsteɪdiˈɑːmɪtər/",
+    chinese: "身高计",
+    example_en: "The nurse uses a stadiometer to measure height.",
+    example_cn: "护士用身高计测量身高。",
+    image: "📏",
+    category: "医院相关"
+  },
+  {
+    word: "scale",
+    phonetic: "/skeɪl/",
+    chinese: "体重秤",
+    example_en: "Stand on the scale to check your weight.",
+    example_cn: "站到体重秤上测体重。",
+    image: "⚖️",
+    category: "医院相关"
+  },
+  {
+    word: "blood pressure cuff",
+    phonetic: "/ˈblʌd ˌpreʃər kʌf/",
+    chinese: "血压计袖带；血压计",
+    example_en: "The nurse uses a blood pressure cuff.",
+    example_cn: "护士使用血压计测血压。",
+    image: "🩺",
+    category: "医院相关"
+  },
+  {
+    word: "stethoscope",
+    phonetic: "/ˈsteθəskoʊp/",
+    chinese: "听诊器",
+    example_en: "The doctor listens with a stethoscope.",
+    example_cn: "医生用听诊器听诊。",
+    image: "🩺",
+    category: "医院相关"
+  },
+  {
+    word: "operating room",
+    phonetic: "/ˈɑːpəreɪtɪŋ ruːm/",
+    chinese: "手术室",
+    example_en: "The doctors work in the operating room.",
+    example_cn: "医生们在手术室工作。",
+    image: "🏥",
+    category: "医院相关"
+  },
+  {
+    word: "waiting room",
+    phonetic: "/ˈweɪtɪŋ ruːm/",
+    chinese: "候诊室",
+    example_en: "People wait in the waiting room.",
+    example_cn: "人们在候诊室等待。",
+    image: "🪑",
+    category: "医院相关"
+  },
+  {
+    word: "sickroom",
+    phonetic: "/ˈsɪkruːm/",
+    chinese: "病房",
+    example_en: "The patient stays in the sickroom.",
+    example_cn: "病人住在病房里。",
+    image: "🛏️",
+    category: "医院相关"
+  },
+  {
+    word: "injury",
+    phonetic: "/ˈɪndʒəri/",
+    chinese: "受伤；创伤",
+    example_en: "He has a knee injury.",
+    example_cn: "他的膝盖受伤了。",
+    image: "🤕",
+    category: "医院相关"
+  },
+  {
+    word: "sprain",
+    phonetic: "/spreɪn/",
+    chinese: "扭伤",
+    example_en: "She has a sprain in her ankle.",
+    example_cn: "她的脚踝扭伤了。",
+    image: "🦶",
+    category: "医院相关"
+  },
+  {
+    word: "fracture",
+    phonetic: "/ˈfræktʃər/",
+    chinese: "骨折",
+    example_en: "The X-ray shows a fracture.",
+    example_cn: "X光片显示有骨折。",
+    image: "🦴",
+    category: "医院相关"
+  },
+  {
+    word: "sting",
+    phonetic: "/stɪŋ/",
+    chinese: "蛰；刺伤",
+    example_en: "A bee can sting your hand.",
+    example_cn: "蜜蜂可能会蛰你的手。",
+    image: "🐝",
+    category: "医院相关"
+  },
+  {
+    word: "bite",
+    phonetic: "/baɪt/",
+    chinese: "咬；咬伤",
+    example_en: "The dog may bite.",
+    example_cn: "这只狗可能会咬人。",
+    image: "🦷",
+    category: "医院相关"
+  },
+  {
+    word: "bump",
+    phonetic: "/bʌmp/",
+    chinese: "肿包；撞伤",
+    example_en: "He has a bump on his head.",
+    example_cn: "他头上有一个肿包。",
+    image: "🤕",
+    category: "医院相关"
+  },
+  {
+    word: "burn",
+    phonetic: "/bɜːrn/",
+    chinese: "烫伤；烧伤",
+    example_en: "Be careful not to burn your hand.",
+    example_cn: "小心不要烫伤手。",
+    image: "🔥",
+    category: "医院相关"
+  },
+  {
+    word: "pimple",
+    phonetic: "/ˈpɪmpəl/",
+    chinese: "痘痘",
+    example_en: "He has a small pimple on his face.",
+    example_cn: "他脸上有一颗小痘痘。",
+    image: "🙂",
+    category: "医院相关"
+  },
+  {
+    word: "blood test",
+    phonetic: "/ˈblʌd test/",
+    chinese: "验血",
+    example_en: "The doctor asked for a blood test.",
+    example_cn: "医生要求验血。",
+    image: "🩸",
+    category: "医院相关"
+  },
+  {
+    word: "wheelchair",
+    phonetic: "/ˈwiːltʃer/",
+    chinese: "轮椅",
+    example_en: "The patient uses a wheelchair.",
+    example_cn: "病人使用轮椅。",
+    image: "♿",
+    category: "医院相关"
+  },
+  {
+    word: "hospital",
+    phonetic: "/ˈhɑːspɪtəl/",
+    chinese: "医院",
+    example_en: "The ambulance goes to the hospital.",
+    example_cn: "救护车开往医院。",
+    image: "🏥",
+    category: "医院相关"
+  },
+  {
+    word: "clinic",
+    phonetic: "/ˈklɪnɪk/",
+    chinese: "诊所",
+    example_en: "The clinic is near my home.",
+    example_cn: "诊所在我家附近。",
+    image: "🏥",
+    category: "医院相关"
+  },
+  {
+    word: "ambulance",
+    phonetic: "/ˈæmbjələns/",
+    chinese: "救护车",
+    example_en: "The ambulance took the patient to the hospital.",
+    example_cn: "救护车把病人送到医院。",
+    image: "🚑",
+    category: "医院相关"
+  },
+  {
+    word: "comb",
+    phonetic: "/koʊm/",
+    chinese: "梳子",
+    example_en: "I use a comb to brush my hair.",
+    example_cn: "我用梳子梳头发。",
+    image: "💇",
+    category: "洗护用品"
+  },
+  {
+    word: "shampoo",
+    phonetic: "/ʃæmˈpuː/",
+    chinese: "洗发水",
+    example_en: "I wash my hair with shampoo.",
+    example_cn: "我用洗发水洗头。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "hair conditioner",
+    phonetic: "/ˈher kəndɪʃənər/",
+    chinese: "护发素",
+    example_en: "Hair conditioner makes hair soft.",
+    example_cn: "护发素让头发变柔顺。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "hair spray",
+    phonetic: "/ˈher spreɪ/",
+    chinese: "定型喷雾；定型水",
+    example_en: "She uses hair spray before the show.",
+    example_cn: "她演出前使用定型喷雾。",
+    image: "💨",
+    category: "洗护用品"
+  },
+  {
+    word: "scissors",
+    phonetic: "/ˈsɪzərz/",
+    chinese: "剪刀",
+    example_en: "The barber uses scissors to cut hair.",
+    example_cn: "理发师用剪刀剪头发。",
+    image: "✂️",
+    category: "洗护用品"
+  },
+  {
+    word: "hair band",
+    phonetic: "/ˈher bænd/",
+    chinese: "发箍；发带",
+    example_en: "She wears a hair band.",
+    example_cn: "她戴着一个发箍。",
+    image: "🎀",
+    category: "洗护用品"
+  },
+  {
+    word: "hairpin",
+    phonetic: "/ˈherpɪn/",
+    chinese: "发夹",
+    example_en: "She puts a hairpin in her hair.",
+    example_cn: "她在头发上夹了一个发夹。",
+    image: "📎",
+    category: "洗护用品"
+  },
+  {
+    word: "body wash",
+    phonetic: "/ˈbɑːdi wɑːʃ/",
+    chinese: "沐浴露",
+    example_en: "I use body wash in the shower.",
+    example_cn: "我洗澡时使用沐浴露。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "cleanser",
+    phonetic: "/ˈklenzər/",
+    chinese: "洗面奶；洁面乳",
+    example_en: "She washes her face with cleanser.",
+    example_cn: "她用洗面奶洗脸。",
+    image: "🧼",
+    category: "洗护用品"
+  },
+  {
+    word: "soap",
+    phonetic: "/soʊp/",
+    chinese: "肥皂",
+    example_en: "Wash your hands with soap.",
+    example_cn: "用肥皂洗手。",
+    image: "🧼",
+    category: "洗护用品"
+  },
+  {
+    word: "makeup",
+    phonetic: "/ˈmeɪkʌp/",
+    chinese: "化妆品；妆容",
+    example_en: "She puts on makeup before going out.",
+    example_cn: "她出门前化妆。",
+    image: "💄",
+    category: "洗护用品"
+  },
+  {
+    word: "hand soap",
+    phonetic: "/ˈhænd soʊp/",
+    chinese: "洗手液",
+    example_en: "Use hand soap to wash your hands.",
+    example_cn: "用洗手液洗手。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "toothpaste",
+    phonetic: "/ˈtuːθpeɪst/",
+    chinese: "牙膏",
+    example_en: "Put toothpaste on your toothbrush.",
+    example_cn: "把牙膏挤到牙刷上。",
+    image: "🪥",
+    category: "洗护用品"
+  },
+  {
+    word: "toothbrush",
+    phonetic: "/ˈtuːθbrʌʃ/",
+    chinese: "牙刷",
+    example_en: "I use a toothbrush every morning.",
+    example_cn: "我每天早上使用牙刷。",
+    image: "🪥",
+    category: "洗护用品"
+  },
+  {
+    word: "dental floss",
+    phonetic: "/ˈdentəl flɑːs/",
+    chinese: "牙线",
+    example_en: "Dental floss cleans between the teeth.",
+    example_cn: "牙线可以清洁牙缝。",
+    image: "🦷",
+    category: "洗护用品"
+  },
+  {
+    word: "toothpick",
+    phonetic: "/ˈtuːθpɪk/",
+    chinese: "牙签",
+    example_en: "He uses a toothpick after dinner.",
+    example_cn: "他晚饭后使用牙签。",
+    image: "🦷",
+    category: "洗护用品"
+  },
+  {
+    word: "cup",
+    phonetic: "/kʌp/",
+    chinese: "杯子",
+    example_en: "This cup is for brushing teeth.",
+    example_cn: "这个杯子是用来刷牙的。",
+    image: "🥤",
+    category: "洗护用品"
+  },
+  {
+    word: "hair dye",
+    phonetic: "/ˈher daɪ/",
+    chinese: "染发剂",
+    example_en: "Hair dye can change hair color.",
+    example_cn: "染发剂可以改变头发颜色。",
+    image: "💇",
+    category: "洗护用品"
+  },
+  {
+    word: "eyeshadow",
+    phonetic: "/ˈaɪʃædoʊ/",
+    chinese: "眼影",
+    example_en: "She uses purple eyeshadow.",
+    example_cn: "她使用紫色眼影。",
+    image: "👁️",
+    category: "洗护用品"
+  },
+  {
+    word: "eyeliner",
+    phonetic: "/ˈaɪlaɪnər/",
+    chinese: "眼线",
+    example_en: "Eyeliner makes the eyes look clear.",
+    example_cn: "眼线让眼睛看起来更清晰。",
+    image: "👁️",
+    category: "洗护用品"
+  },
+  {
+    word: "mascara",
+    phonetic: "/mæˈskærə/",
+    chinese: "睫毛膏",
+    example_en: "Mascara makes eyelashes look longer.",
+    example_cn: "睫毛膏让睫毛看起来更长。",
+    image: "👁️",
+    category: "洗护用品"
+  },
+  {
+    word: "foundation",
+    phonetic: "/faʊnˈdeɪʃən/",
+    chinese: "粉底",
+    example_en: "Foundation is used on the face.",
+    example_cn: "粉底用在脸上。",
+    image: "💄",
+    category: "洗护用品"
+  },
+  {
+    word: "lipstick",
+    phonetic: "/ˈlɪpstɪk/",
+    chinese: "口红",
+    example_en: "She wears red lipstick.",
+    example_cn: "她涂着红色口红。",
+    image: "💄",
+    category: "洗护用品"
+  },
+  {
+    word: "face powder",
+    phonetic: "/ˈfeɪs paʊdər/",
+    chinese: "粉饼；面部散粉",
+    example_en: "Face powder keeps the face dry.",
+    example_cn: "粉饼让脸部保持干爽。",
+    image: "💄",
+    category: "洗护用品"
+  },
+  {
+    word: "perfume",
+    phonetic: "/pərˈfjuːm/",
+    chinese: "香水",
+    example_en: "The perfume smells sweet.",
+    example_cn: "这瓶香水闻起来很香。",
+    image: "🌸",
+    category: "洗护用品"
+  },
+  {
+    word: "curly hair",
+    phonetic: "/ˈkɜːrli her/",
+    chinese: "卷发",
+    example_en: "She has curly hair.",
+    example_cn: "她有一头卷发。",
+    image: "💇",
+    category: "洗护用品"
+  },
+  {
+    word: "perm",
+    phonetic: "/pɜːrm/",
+    chinese: "烫发",
+    example_en: "She got a perm at the salon.",
+    example_cn: "她在美发店烫了头发。",
+    image: "💇",
+    category: "洗护用品"
+  },
+  {
+    word: "dye",
+    phonetic: "/daɪ/",
+    chinese: "染；染发",
+    example_en: "He wants to dye his hair brown.",
+    example_cn: "他想把头发染成棕色。",
+    image: "🎨",
+    category: "洗护用品"
+  },
+  {
+    word: "trim",
+    phonetic: "/trɪm/",
+    chinese: "修剪",
+    example_en: "The barber trims my hair.",
+    example_cn: "理发师给我修剪头发。",
+    image: "✂️",
+    category: "洗护用品"
+  },
+  {
+    word: "body cream",
+    phonetic: "/ˈbɑːdi kriːm/",
+    chinese: "身体乳",
+    example_en: "Body cream keeps skin soft.",
+    example_cn: "身体乳让皮肤保持柔软。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "face cream",
+    phonetic: "/ˈfeɪs kriːm/",
+    chinese: "面霜",
+    example_en: "She uses face cream at night.",
+    example_cn: "她晚上使用面霜。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "hand cream",
+    phonetic: "/ˈhænd kriːm/",
+    chinese: "护手霜",
+    example_en: "Hand cream helps dry hands.",
+    example_cn: "护手霜可以缓解手部干燥。",
+    image: "🧴",
+    category: "洗护用品"
+  },
+  {
+    word: "washing powder",
+    phonetic: "/ˈwɑːʃɪŋ paʊdər/",
+    chinese: "洗衣粉",
+    example_en: "Washing powder cleans dirty clothes.",
+    example_cn: "洗衣粉可以清洗脏衣服。",
+    image: "🧺",
+    category: "洗护用品"
+  },
+  {
+    word: "freeze",
+    phonetic: "/friːz/",
+    chinese: "冷冻",
+    example_en: "Freeze the meat in the fridge.",
+    example_cn: "把肉放进冰箱冷冻。",
+    image: "🧊",
+    category: "厨房用品"
+  },
+  {
+    word: "defrost",
+    phonetic: "/diːˈfrɔːst/",
+    chinese: "解冻",
+    example_en: "Defrost the fish before cooking.",
+    example_cn: "做饭前先把鱼解冻。",
+    image: "🧊",
+    category: "厨房用品"
+  },
+  {
+    word: "peel",
+    phonetic: "/piːl/",
+    chinese: "削皮；剥皮",
+    example_en: "Peel the apple before eating it.",
+    example_cn: "吃苹果前先削皮。",
+    image: "🍎",
+    category: "厨房用品"
+  },
+  {
+    word: "slice",
+    phonetic: "/slaɪs/",
+    chinese: "切片",
+    example_en: "Slice the bread carefully.",
+    example_cn: "小心地把面包切片。",
+    image: "🍞",
+    category: "厨房用品"
+  },
+  {
+    word: "mix",
+    phonetic: "/mɪks/",
+    chinese: "搅拌；混合",
+    example_en: "Mix the eggs and milk together.",
+    example_cn: "把鸡蛋和牛奶搅拌在一起。",
+    image: "🥣",
+    category: "厨房用品"
+  },
+  {
+    word: "fry",
+    phonetic: "/fraɪ/",
+    chinese: "煎；炸",
+    example_en: "Fry the egg in a pan.",
+    example_cn: "在锅里煎鸡蛋。",
+    image: "🍳",
+    category: "厨房用品"
+  },
+  {
+    word: "stir",
+    phonetic: "/stɜːr/",
+    chinese: "搅动；搅拌",
+    example_en: "Stir the soup with a spoon.",
+    example_cn: "用勺子搅拌汤。",
+    image: "🥄",
+    category: "厨房用品"
+  },
+  {
+    word: "chopping board",
+    phonetic: "/ˈtʃɑːpɪŋ bɔːrd/",
+    chinese: "案板；砧板",
+    example_en: "Cut the vegetables on the chopping board.",
+    example_cn: "在案板上切蔬菜。",
+    image: "🔪",
+    category: "厨房用品"
+  },
+  {
+    word: "kitchen knife",
+    phonetic: "/ˈkɪtʃən naɪf/",
+    chinese: "菜刀；厨房刀",
+    example_en: "Use a kitchen knife carefully.",
+    example_cn: "小心使用菜刀。",
+    image: "🔪",
+    category: "厨房用品"
+  },
+  {
+    word: "table",
+    phonetic: "/ˈteɪbəl/",
+    chinese: "桌子",
+    example_en: "Put the bowl on the table.",
+    example_cn: "把碗放在桌子上。",
+    image: "🍽️",
+    category: "厨房用品"
+  },
+  {
+    word: "chair",
+    phonetic: "/tʃer/",
+    chinese: "椅子",
+    example_en: "Sit on the chair for dinner.",
+    example_cn: "坐在椅子上吃晚饭。",
+    image: "🪑",
+    category: "厨房用品"
+  },
+  {
+    word: "teapot",
+    phonetic: "/ˈtiːpɑːt/",
+    chinese: "茶壶",
+    example_en: "The teapot is full of hot tea.",
+    example_cn: "茶壶里装满了热茶。",
+    image: "🫖",
+    category: "厨房用品"
+  },
+  {
+    word: "teaspoon",
+    phonetic: "/ˈtiːspuːn/",
+    chinese: "小茶匙；小汤勺",
+    example_en: "Add one teaspoon of sugar.",
+    example_cn: "加一小茶匙糖。",
+    image: "🥄",
+    category: "厨房用品"
+  },
+  {
+    word: "switch",
+    phonetic: "/swɪtʃ/",
+    chinese: "开关",
+    example_en: "Turn off the switch after cooking.",
+    example_cn: "做完饭后关掉开关。",
+    image: "🔘",
+    category: "厨房用品"
+  },
+  {
+    word: "vacuum cleaner",
+    phonetic: "/ˈvækjuːm ˈkliːnər/",
+    chinese: "吸尘器",
+    example_en: "The vacuum cleaner cleans the floor.",
+    example_cn: "吸尘器清洁地板。",
+    image: "🧹",
+    category: "厨房用品"
+  },
+  {
+    word: "saucepan",
+    phonetic: "/ˈsɔːspæn/",
+    chinese: "汤锅；深平底锅",
+    example_en: "Heat the soup in a saucepan.",
+    example_cn: "在汤锅里加热汤。",
+    image: "🍲",
+    category: "厨房用品"
+  },
+  {
+    word: "fork",
+    phonetic: "/fɔːrk/",
+    chinese: "叉子",
+    example_en: "Use a fork to eat the salad.",
+    example_cn: "用叉子吃沙拉。",
+    image: "🍴",
+    category: "厨房用品"
+  },
+  {
+    word: "apron",
+    phonetic: "/ˈeɪprən/",
+    chinese: "围裙",
+    example_en: "Wear an apron when you cook.",
+    example_cn: "做饭时穿上围裙。",
+    image: "👨‍🍳",
+    category: "厨房用品"
+  },
+  {
+    word: "rubbish",
+    phonetic: "/ˈrʌbɪʃ/",
+    chinese: "垃圾",
+    example_en: "Put the rubbish in the bin.",
+    example_cn: "把垃圾放进垃圾桶。",
+    image: "🗑️",
+    category: "厨房用品"
+  },
+  {
+    word: "cup",
+    phonetic: "/kʌp/",
+    chinese: "杯子",
+    example_en: "Pour water into the cup.",
+    example_cn: "把水倒进杯子里。",
+    image: "🥤",
+    category: "厨房用品"
+  },
+  {
+    word: "glass",
+    phonetic: "/ɡlæs/",
+    chinese: "玻璃杯",
+    example_en: "The glass is full of juice.",
+    example_cn: "玻璃杯里装满了果汁。",
+    image: "🥛",
+    category: "厨房用品"
+  },
+  {
+    word: "match",
+    phonetic: "/mætʃ/",
+    chinese: "火柴",
+    example_en: "A match can start a fire.",
+    example_cn: "火柴可以点火。",
+    image: "🔥",
+    category: "厨房用品"
+  },
+  {
+    word: "bowl",
+    phonetic: "/boʊl/",
+    chinese: "碗",
+    example_en: "The noodles are in the bowl.",
+    example_cn: "面条在碗里。",
+    image: "🥣",
+    category: "厨房用品"
+  },
+  {
+    word: "plate",
+    phonetic: "/pleɪt/",
+    chinese: "盘子",
+    example_en: "Put the cake on the plate.",
+    example_cn: "把蛋糕放在盘子上。",
+    image: "🍽️",
+    category: "厨房用品"
+  },
+  {
+    word: "wok",
+    phonetic: "/wɑːk/",
+    chinese: "炒锅",
+    example_en: "My mother cooks vegetables in a wok.",
+    example_cn: "我妈妈用炒锅炒蔬菜。",
+    image: "🍳",
+    category: "厨房用品"
+  },
+  {
+    word: "drawer",
+    phonetic: "/ˈdrɔːər/",
+    chinese: "抽屉",
+    example_en: "The spoons are in the drawer.",
+    example_cn: "勺子在抽屉里。",
+    image: "🗄️",
+    category: "厨房用品"
+  },
+  {
+    word: "dustpan",
+    phonetic: "/ˈdʌstpæn/",
+    chinese: "簸箕",
+    example_en: "Use the dustpan to collect the dust.",
+    example_cn: "用簸箕把灰尘收起来。",
+    image: "🧹",
+    category: "厨房用品"
+  },
+  {
+    word: "dustbin",
+    phonetic: "/ˈdʌstbɪn/",
+    chinese: "垃圾桶",
+    example_en: "Throw the rubbish into the dustbin.",
+    example_cn: "把垃圾扔进垃圾桶。",
+    image: "🗑️",
+    category: "厨房用品"
+  },
+  {
+    word: "broom",
+    phonetic: "/bruːm/",
+    chinese: "扫帚",
+    example_en: "Use a broom to sweep the floor.",
+    example_cn: "用扫帚扫地。",
+    image: "🧹",
+    category: "厨房用品"
+  },
+  {
+    word: "mop",
+    phonetic: "/mɑːp/",
+    chinese: "拖把",
+    example_en: "Use a mop to clean the floor.",
+    example_cn: "用拖把清洁地板。",
+    image: "🧽",
+    category: "厨房用品"
+  },
+  {
+    word: "kettle",
+    phonetic: "/ˈketəl/",
+    chinese: "热水壶",
+    example_en: "The kettle boils water.",
+    example_cn: "热水壶烧水。",
+    image: "🫖",
+    category: "厨房用品"
+  },
+  {
+    word: "sink",
+    phonetic: "/sɪŋk/",
+    chinese: "水池；洗碗池",
+    example_en: "Wash the dishes in the sink.",
+    example_cn: "在水池里洗碗。",
+    image: "🚰",
+    category: "厨房用品"
+  },
+  {
+    word: "key",
+    phonetic: "/kiː/",
+    chinese: "钥匙",
+    example_en: "The key is on the table.",
+    example_cn: "钥匙在桌子上。",
+    image: "🔑",
+    category: "厨房用品"
+  },
+  {
+    word: "tap",
+    phonetic: "/tæp/",
+    chinese: "水龙头",
+    example_en: "Turn off the tap after washing.",
+    example_cn: "洗完后关掉水龙头。",
+    image: "🚰",
+    category: "厨房用品"
+  },
+  {
+    word: "chopsticks",
+    phonetic: "/ˈtʃɑːpstɪks/",
+    chinese: "筷子",
+    example_en: "We use chopsticks to eat noodles.",
+    example_cn: "我们用筷子吃面条。",
+    image: "🥢",
+    category: "厨房用品"
+  }
+];
+
+    let words = [];
+    let currentIndex = 0;
+    let showChinese = false;
+    let currentCategory = "全部词汇";
+    let currentMode = "all";
+
+    function getWordKey(item) {
+      return (item.category || "未分类") + "__" + item.word;
+    }
+
+    function showHome() {
+      speechSynthesis.cancel();
+
+      document.getElementById("home").style.display = "block";
+      document.getElementById("card").style.display = "none";
+      document.getElementById("finish").style.display = "none";
+
+      renderCategories();
+    }
+
+    function renderCategories() {
+      const categoryList = document.getElementById("categoryList");
+      categoryList.innerHTML = "";
+
+      const categories = [...new Set(allWords.map(item => item.category || "未分类"))];
+
+      categories.forEach(category => {
+        const count = allWords.filter(item => item.category === category).length;
+
+        const card = document.createElement("button");
+        card.className = "category-card";
+        card.onclick = () => startCategory(category);
+
+        card.innerHTML = `
+          <div class="category-name">${category}</div>
+          <div class="category-info">共 ${count} 个单词，点击开始学习</div>
+        `;
+
+        categoryList.appendChild(card);
+      });
+    }
+
+    function startCategory(category) {
+      words = allWords.filter(item => item.category === category);
+      currentCategory = category;
+      currentMode = "category";
+      currentIndex = 0;
+      showChinese = false;
+
+      renderWord();
+    }
+
+    function startAllWords() {
+      words = [...allWords];
+      currentCategory = "全部词汇";
+      currentMode = "all";
+      currentIndex = 0;
+      showChinese = false;
+
+      renderWord();
+    }
+
+    function renderWord() {
+      if (words.length === 0) {
+        showFinish();
+        return;
+      }
+
+      if (currentIndex >= words.length) {
+        showFinish();
+        return;
+      }
+
+      const item = words[currentIndex];
+
+      document.getElementById("home").style.display = "none";
+      document.getElementById("card").style.display = "block";
+      document.getElementById("finish").style.display = "none";
+
+      document.getElementById("word").textContent = item.word;
+      document.getElementById("phonetic").textContent = item.phonetic;
+      renderImage(item.image, item.word);
+      document.getElementById("exampleEn").textContent = item.example_en;
+      document.getElementById("currentCategoryText").textContent = currentCategory;
+
+      const saved = localStorage.getItem("word_status_" + getWordKey(item));
+      document.getElementById("statusText").textContent = saved ? saved : "今日学习";
+
+      document.getElementById("progressText").textContent =
+        `${currentIndex + 1} / ${words.length}`;
+
+      const percent = (currentIndex / words.length) * 100;
+      document.getElementById("barInner").style.width = percent + "%";
+
+      showChinese = false;
+      updateChineseVisibility();
+    }
+
+    function renderImage(imageValue, altText) {
+      const box = document.getElementById("wordImage");
+
+      if (!imageValue) {
+        box.textContent = "🖼️";
+        return;
+      }
+
+      const isImageFile =
+        imageValue.startsWith("http") ||
+        imageValue.startsWith("data:image") ||
+        /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(imageValue);
+
+      if (isImageFile) {
+        box.innerHTML = `<img src="${imageValue}" alt="${altText}" onerror="this.parentElement.textContent='🖼️'">`;
+      } else {
+        box.textContent = imageValue;
+      }
+    }
+
+    function updateChineseVisibility() {
+      const item = words[currentIndex];
+
+      const meaning = document.getElementById("meaning");
+      const exampleCn = document.getElementById("exampleCn");
+
+      if (showChinese) {
+        meaning.textContent = item.chinese;
+        meaning.classList.remove("hidden");
+
+        exampleCn.textContent = item.example_cn;
+        exampleCn.classList.remove("hidden");
+      } else {
+        meaning.textContent = "点击显示中文";
+        meaning.classList.add("hidden");
+
+        exampleCn.textContent = "点击显示中文翻译";
+        exampleCn.classList.add("hidden");
+      }
+    }
+
+    function toggleMeaning() {
+      showChinese = !showChinese;
+      updateChineseVisibility();
+    }
+
+    function speak(text, lang = "en-US", rate = 0.85) {
+      speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = rate;
+      utterance.pitch = 1;
+
+      speechSynthesis.speak(utterance);
+    }
+
+    function speakWord() {
+      speak(words[currentIndex].word, "en-US", 0.85);
+    }
+
+    function speakExample() {
+      speak(words[currentIndex].example_en, "en-US", 0.85);
+    }
+
+    function speakChineseMeaning() {
+      speak(words[currentIndex].chinese, "zh-CN", 0.9);
+    }
+
+    function speakChineseExample() {
+      speak(words[currentIndex].example_cn, "zh-CN", 0.9);
+    }
+
+    function markWord(status) {
+      const item = words[currentIndex];
+
+      localStorage.setItem("word_status_" + getWordKey(item), status);
+      localStorage.setItem("word_last_time_" + getWordKey(item), new Date().toLocaleString());
+
+      document.getElementById("statusText").textContent = status;
+      document.getElementById("tip").textContent =
+        `你把 ${item.word} 标记为：${status}`;
+
+      setTimeout(() => {
+        currentIndex++;
+        renderWord();
+      }, 500);
+    }
+
+    function nextWord() {
+      currentIndex++;
+
+      if (currentIndex >= words.length) {
+        showFinish();
+      } else {
+        renderWord();
+      }
+    }
+
+    function prevWord() {
+      currentIndex--;
+
+      if (currentIndex < 0) {
+        currentIndex = 0;
+      }
+
+      renderWord();
+    }
+
+    function showFinish() {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("card").style.display = "none";
+      document.getElementById("finish").style.display = "block";
+
+      document.getElementById("finishText").textContent =
+        `你已经完成：${currentCategory}`;
+
+      let known = 0;
+      let vague = 0;
+      let unknown = 0;
+      let unlearned = 0;
+
+      words.forEach(item => {
+        const status = localStorage.getItem("word_status_" + getWordKey(item));
+
+        if (status === "认识") {
+          known++;
+        } else if (status === "模糊") {
+          vague++;
+        } else if (status === "不认识") {
+          unknown++;
+        } else {
+          unlearned++;
+        }
+      });
+
+      document.getElementById("stats").innerHTML = `
+        当前词表：${currentCategory}<br>
+        单词总数：${words.length} 个<br>
+        认识：${known} 个<br>
+        模糊：${vague} 个<br>
+        不认识：${unknown} 个<br>
+        未学习：${unlearned} 个
+      `;
+    }
+
+    function restartCurrent() {
+      currentIndex = 0;
+      showChinese = false;
+      renderWord();
+    }
+
+    function reviewWeakWords() {
+      const weakWords = allWords.filter(item => {
+        const status = localStorage.getItem("word_status_" + getWordKey(item));
+        return status === "不认识" || status === "模糊";
+      });
+
+      if (weakWords.length === 0) {
+        alert("目前没有错词或模糊词。你可以先学习一轮。");
+        return;
+      }
+
+      words = weakWords;
+      currentCategory = "错词 / 模糊词复习";
+      currentMode = "review";
+      currentIndex = 0;
+      showChinese = false;
+
+      renderWord();
+    }
+
+    function clearProgress() {
+      const confirmClear = confirm("确定要清除所有学习记录吗？");
+
+      if (!confirmClear) {
+        return;
+      }
+
+      allWords.forEach(item => {
+        localStorage.removeItem("word_status_" + getWordKey(item));
+        localStorage.removeItem("word_last_time_" + getWordKey(item));
+      });
+
+      alert("学习记录已清除。");
+      showHome();
+    }
+
+    showHome();
+  </script>
+</body>
+</html>
